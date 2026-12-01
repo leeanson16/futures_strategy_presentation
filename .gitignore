@@ -4,5 +4,5 @@ __pycache__/
 .Python
 .DS_Store
 *.xlsx~
-private/
+
 bk/

@@ -1,0 +1,15 @@
+Strat 4 Jumbo portfolio (Appendix C) — data check
+=================================================
+
+Appendix C Jumbo instruments: 102
+Copied into private/jumbo_data/prices: 98
+Still missing: 4
+
+Missing:
+  - LIW (5-year US ERIS Swap): US 5y ERIS swap futures — instrumentconfig entry exists but no adjusted/multiple price CSV.
+  - N1U (10-year US Swap): US 10y swap futures — instrumentconfig entry exists but no adjusted/multiple price CSV.
+  - NIFTY (Indian NIFTY): Indian NIFTY — listed in instrumentconfig but no price CSV in this dataset.
+  - RY (EUR/JPY): EUR/JPY FX futures — no matching series in adjusted/multiple prices.
+
+Source: https://github.com/leeanson16/futures_trading_strategies (data/futures/)
+See private/jumbo_data/README.txt and meta/mapping_appendix_c_to_pst.csv

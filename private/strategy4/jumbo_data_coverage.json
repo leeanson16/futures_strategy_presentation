@@ -1,0 +1,58 @@
+{
+  "enough_data_for_jumbo_strat4_backtest": false,
+  "jumbo_instruments_required": 102,
+  "copied_price_series": 98,
+  "missing_count": 4,
+  "data_location": "private/jumbo_data/prices/",
+  "fx_location": "private/jumbo_data/fx/",
+  "mapping_csv": "private/jumbo_data/meta/mapping_appendix_c_to_pst.csv",
+  "missing_instruments": [
+    {
+      "market_code": "LIW",
+      "appendix_name": "5-year US ERIS Swap",
+      "currency": "USD",
+      "reason": "US 5y ERIS swap futures \u2014 instrumentconfig entry exists but no adjusted/multiple price CSV."
+    },
+    {
+      "market_code": "N1U",
+      "appendix_name": "10-year US Swap",
+      "currency": "USD",
+      "reason": "US 10y swap futures \u2014 instrumentconfig entry exists but no adjusted/multiple price CSV."
+    },
+    {
+      "market_code": "NIFTY",
+      "appendix_name": "Indian NIFTY",
+      "currency": "USD",
+      "reason": "Indian NIFTY \u2014 listed in instrumentconfig but no price CSV in this dataset."
+    },
+    {
+      "market_code": "RY",
+      "appendix_name": "EUR/JPY",
+      "currency": "JPY",
+      "reason": "EUR/JPY FX futures \u2014 no matching series in adjusted/multiple prices."
+    }
+  ],
+  "substitutes": [
+    {
+      "market_code": "GE",
+      "pst_instrument": "SOFR",
+      "note": "Mapped to SOFR (Eurodollar not in source dataset; SOFR is the post-LIBOR replacement series)."
+    },
+    {
+      "market_code": "MYM",
+      "pst_instrument": "DOW_mini",
+      "note": "Mapped to DOW_mini (DOW_micro not available)."
+    },
+    {
+      "market_code": "M2K",
+      "pst_instrument": "RUSSELL_mini",
+      "note": "Mapped to RUSSELL_mini (RUSSELL_micro not available)."
+    },
+    {
+      "market_code": "RP",
+      "pst_instrument": "GBPEUR",
+      "note": "Mapped to GBPEUR futures (EURGBP not available; quote is GBP per EUR)."
+    }
+  ],
+  "note": "Copied 98/102 Appendix C markets from GitHub futures_trading_strategies into AFTS-shaped CSVs under private/jumbo_data/. Strat4 still needs handcrafted weights + rolling IDM + $50m capital wiring to match the book Jumbo test."
+}

@@ -1,0 +1,4 @@
+Patched copy of chapter3.py for running under current pandas/matplotlib.
+Root chapter3.py left unchanged.
+Fixes: TkAgg->Agg; calculate_stats(perc_return, MONTH); instrument_risk.iloc[-1]; current_price.iloc[-1]; capital as Series for returns.
+Data: repo-root sp500.csv

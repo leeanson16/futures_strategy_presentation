@@ -1,0 +1,5 @@
+Strategy 4 = chapter4.py (multi-instrument portfolio with IDM/weights).
+Also related (not run here): chapter4_handcrafting.py, chapter4_static_instrument_selection.py.
+Data: sp500.csv + us10.csv at repo root.
+Root chapter4.py left unchanged.
+Is Strat 4 used? Yes — chapter4 helpers are imported by chapters 5–30 and tactic4.py.

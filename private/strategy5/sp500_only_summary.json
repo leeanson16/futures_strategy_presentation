@@ -1,0 +1,45 @@
+{
+  "strategy": "Strategy five \u2014 S&P futures only",
+  "enough_data": true,
+  "instrument": "sp500",
+  "data_start": "1982-09-14",
+  "data_end": "2022-09-30",
+  "data_rows": 10188,
+  "parameters": {
+    "multiplier": 5,
+    "risk_target_tau": 0.2,
+    "capital": 1000000,
+    "idm": 1.0,
+    "weight": 1.0,
+    "cost_per_contract": 0.875,
+    "ewmac": {
+      "fast_span": 16,
+      "slow_span": 64
+    }
+  },
+  "filter": {
+    "pct_time_flat": 29.727076379344197,
+    "final_filtered_position": 0.0,
+    "final_avg_position": 54.851067501562135
+  },
+  "stats_natural": {
+    "ann_mean": 0.06739601146236138,
+    "ann_std": 0.15742849028403866,
+    "sharpe_ratio": 0.4281055566293169,
+    "skew": -0.9218540639471126,
+    "avg_drawdown": 0.14952236768231392,
+    "max_drawdown": 0.5404374603918494,
+    "quant_ratio_lower": 1.1807046371796324,
+    "quant_ratio_upper": 1.1807046371796324
+  },
+  "stats_monthly": {
+    "ann_mean": 0.0668946572970521,
+    "ann_std": 0.14065254114700382,
+    "sharpe_ratio": 0.47560219496593925,
+    "skew": -0.0015754846294198357,
+    "avg_drawdown": 0.12587376368769188,
+    "max_drawdown": 0.4995104995443551,
+    "quant_ratio_lower": 0.9162877172655924,
+    "quant_ratio_upper": 0.9162877172655924
+  }
+}

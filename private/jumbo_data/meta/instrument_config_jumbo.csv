@@ -1,0 +1,99 @@
+instrument,pst_instrument,market_code,multiplier,currency,asset_class,fx_rate,per_block_cost,percentage_cost,per_trade_cost,region,description
+us2,US2,ZT,2000.0,USD,Bond,1.0,1.51,0.0,0.0,US,US 2 year bond note
+us3,US3,Z3N,2000.0,USD,Bond,1.0,1.52,0.0,0.0,US,US 3 year bond note
+us5,US5,ZF,1000.0,USD,Bond,1.0,1.51,0.0,0.0,US,US 5 year bond note
+us10,US10,ZN,1000.0,USD,Bond,1.0,1.67,0.0,0.0,US,US 10 year bond note
+us10u,US10U,TN,1000.0,USD,Bond,1.0,1.67,0.0,0.0,US,Ultra 10-Year US Treasury Note
+us20,US20,ZB,1000.0,USD,Bond,1.0,1.74,0.0,0.0,US,US 20 year bond
+us30,US30,UB,1000.0,USD,Bond,1.0,1.82,0.0,0.0,US,Ultra Treasury Bond
+sofr,SOFR,GE,2500.0,USD,Bond,1.0,2.12,0.0,0.0,US,Secured Overnight Financing Rate 3-month average of rates
+oat,OAT,OAT,1000.0,EUR,Bond,,2.0,0.0,0.0,EMEA,French 10 year bond OAT
+shatz,SHATZ,GBS,1000.0,EUR,Bond,,2.0,0.0,0.0,EMEA,German 2 year bond Schatz
+bobl,BOBL,GBM,1000.0,EUR,Bond,,2.0,0.0,0.0,EMEA,German 5 year bond Bobl
+bund,BUND,GBL,1000.0,EUR,Bond,,2.0,0.0,0.0,EMEA,German 10 year bond Bund
+buxl,BUXL,GBX,1000.0,EUR,Bond,,2.0,0.0,0.0,EMEA,German Buxl 15 to 30 year bond
+btp3,BTP3,BTS,1000.0,EUR,Bond,,2.0,0.0,0.0,EMEA,Short-Term Euro-BTP Italian Government Bond
+btp,BTP,BTP,1000.0,EUR,Bond,,2.0,0.0,0.0,EMEA,Italian 10 year bond BTP
+jgb,JGB,JGB,1000000.0,JPY,Bond,,500.0,0.0,0.0,ASIA,Standardized 6% 10-Year Japanese Government Bond
+kr3,KR3,3KTB,1000000.0,KRW,Bond,,0.0,4e-05,0.0,ASIA,Korean 3 year bond
+kr10,KR10,FLKTB,1000000.0,KRW,Bond,,0.0,4e-05,0.0,ASIA,Korean 10 year bond
+bono,BONO,FBON,1000.0,EUR,Bond,,2.0,0.0,0.0,EMEA,ES 10 year bonds
+dow_mini,DOW_mini,MYM,5.0,USD,Equity,1.0,2.25,0.0,0.0,US,Mini Sized Dow Jones Industrial Average $5
+nasdaq_micro,NASDAQ_micro,MNQ,2.0,USD,Equity,1.0,0.62,0.0,0.0,US,NASDAQ micro
+r1000,R1000,RSV,50.0,USD,Equity,1.0,2.2,0.0,0.0,US,E-Mini Russell 1000 Value Index Futures
+russell_mini,RUSSELL_mini,M2K,50.0,USD,Equity,1.0,2.2,0.0,0.0,US,E-Mini Russell 2000 Index
+sp400,SP400,EMD,100.0,USD,Equity,1.0,2.25,0.0,0.0,US,E-mini S&P Midcap 400 Futures
+sp500_micro,SP500_micro,MES,5.0,USD,Equity,1.0,0.62,0.0,0.0,US,S&P 500 micro
+aex,AEX,EOE,200.0,EUR,Equity,,2.8,0.0,0.0,EMEA,Netherlands equity index AEX
+cac,CAC,CAC40,10.0,EUR,Equity,,2.0,0.0,0.0,EMEA,French equity index CAC40
+dax,DAX,DAX,1.0,EUR,Equity,,0.4,0.0,0.0,EMEA,DAX 30 Index (Deutsche Aktien Xchange 30)
+smi,SMI,SMI,10.0,CHF,Equity,,4.0,0.0,0.0,EMEA,Swiss equity index SMI
+djstx_small,DJSTX-SMALL,DJ200S,50.0,EUR,Equity,,2.0,0.0,0.0,EMEA,Dow Jones STOXX Small 200 Index
+eu_div30,EU-DIV30,DJSD,10.0,EUR,Equity,,2.0,0.0,0.0,EMEA,Dow Jones Euro STOXX Select Dividend 30 Index
+euro600,EURO600,DJ600,50.0,EUR,Equity,,2.0,0.0,0.0,EMEA,Dow Jones STOXX 600 Index
+eurostx,EUROSTX,ESTX50,10.0,EUR,Equity,,2.0,0.0,0.0,EMEA,European equity index EUROSTOXX50
+eu_auto,EU-AUTO,SXAP,50.0,EUR,Sector,,2.0,0.0,0.0,EMEA,Dow Jones STOXX 600 Automobiles & Parts
+eu_basic,EU-BASIC,SXPP,50.0,EUR,Sector,,2.0,0.0,0.0,EMEA,Dow Jones STOXX 600 Basic Resources Index
+eu_health,EU-HEALTH,SXDP,50.0,EUR,Sector,,2.0,0.0,0.0,EMEA,Dow Jones STOXX 600 Healthcare
+eu_insure,EU-INSURE,SXIP,50.0,EUR,Sector,,2.0,0.0,0.0,EMEA,Dow Jones STOXX 600 Insurance
+eu_oil,EU-OIL,SXEP,50.0,EUR,Sector,,2.0,0.0,0.0,EMEA,Dow Jones STOXX 600 Oil & Gas
+eu_tech,EU-TECH,SX8P,50.0,EUR,Sector,,2.0,0.0,0.0,EMEA,Dow Jones STOXX 600 Technology
+eu_travel,EU-TRAVEL,SXTP,50.0,EUR,Sector,,2.0,0.0,0.0,EMEA,Dow Jones STOXX 600 Travel & Leisure
+eu_utils,EU-UTILS,SX6P,50.0,EUR,Sector,,2.0,0.0,0.0,EMEA,Dow Jones STOXX 600 Utilities
+msciasia,MSCIASIA,M1MS,100.0,USD,Equity,1.0,2.4,0.0,0.0,EMEA,MSCI Emerging Markets Asia
+ftsechinaa,FTSECHINAA,XINA50,1.0,USD,Equity,1.0,2.85,0.0,0.0,ASIA,FTSE/Xinhua China A50
+ftsechinah,FTSECHINAH,XIN01,2.0,USD,Equity,1.0,1.3,0.0,0.0,ASIA,FTSE China H50
+nikkei,NIKKEI,N225M,100.0,JPY,Equity,,40.0,0.0,0.0,ASIA,Nikkei 225 Mini
+nikkei400,NIKKEI400,JPNK400,100.0,JPY,Equity,,50.0,0.0,0.0,ASIA,JPX-Nikkei Index 400
+mummy,MUMMY,TSEMOTHR,1000.0,JPY,Equity,,50.0,0.0,0.0,ASIA,TSE Mothers Index
+topix,TOPIX,MNTPX,1000.0,JPY,Equity,,50.0,0.0,0.0,ASIA,Japan Mini Topix
+kosdaq,KOSDAQ,KOSDQ150,10000.0,KRW,Equity,,2000.0,0.0,0.0,ASIA,KOSDAQ 150 Index
+kospi,KOSPI,K200,250000.0,KRW,Equity,,0.0,0.0004,0.0,ASIA,Korean equity index KOSPI
+mscising,MSCISING,SSG,100.0,SGD,Equity,,4.0,0.0,0.0,ASIA,MSCI Singapore Free Index
+ftsetaiwan,FTSETAIWAN,TWN,40.0,USD,Equity,1.0,1.25,0.0,0.0,ASIA,FTSE Taiwan RIC Capped Price Return TWD Index
+vix,VIX,VIX,1000.0,USD,Vol,1.0,2.38,0.0,0.0,US,Vol US equity VIX
+v2x,V2X,V2TX,100.0,EUR,Vol,,2.0,0.0,0.0,EMEA,Vol European equity V2X
+aud,AUD,AUD,100000.0,USD,FX,1.0,2.47,0.0,0.0,US,AUDUSD currency
+cad,CAD,CAD,100000.0,USD,FX,1.0,2.47,0.0,0.0,US,CADUSD currency
+chf,CHF,CHF,125000.0,USD,FX,1.0,1.5,0.0,0.0,US,CHFUSD currency
+eur,EUR,EUR,125000.0,USD,FX,1.0,2.47,0.0,0.0,US,EURUSD currency
+gbp,GBP,GBP,62500.0,USD,FX,1.0,2.47,0.0,0.0,US,GBPUSD currency
+jpy,JPY,JPY,12500000.0,USD,FX,1.0,2.47,0.0,0.0,US,JPYUSD currency
+nok,NOK,NOK,2000000.0,USD,FX,1.0,2.47,0.0,0.0,US,NOKUSD currency
+nzd,NZD,NZD,100000.0,USD,FX,1.0,2.47,0.0,0.0,US,NZDUSD currency
+sek,SEK,SEK,2000000.0,USD,FX,1.0,2.47,0.0,0.0,US,SEKUSD currency
+gbpeur,GBPEUR,RP,125000.0,GBP,FX,,1.8734172,0.0,0.0,US,GBPEUR currency
+bre,BRE,BRE,100000.0,USD,FX,1.0,2.47,0.0,0.0,US,BREUSD currency
+cnh,CNH,UC,100000.0,CNH,FX,,11.2,0.0,0.0,ASIA,SGX US Dollar in offshore Chinese Renminbi (CNH)
+inr,INR,SIR,500.0,USD,FX,1.0,2.47,0.0,0.0,US,Indian Rupee
+mxp,MXP,MXP,500000.0,USD,FX,1.0,2.47,0.0,0.0,US,MEXUSD currency
+rur,RUR,RUR,2500000.0,USD,FX,1.0,2.47,0.0,0.0,US,RURUSD currency
+sgd,SGD,SND,100000.0,SGD,FX,,3.5,0.0,0.0,ASIA,SGX US Dollar in Singapore Dollar Futures (Full-Sized)
+aluminium,ALUMINIUM,ALI,25.0,USD,Metals,1.0,3.37,0.0,0.0,US,NYMEX Aluminum Index
+copper,COPPER,HG,25000.0,USD,Metals,1.0,2.47,0.0,0.0,US,Copper
+gold_micro,GOLD_micro,MGC,10.0,USD,Metals,1.0,0.77,0.0,0.0,US,Gold micro
+iron,IRON,SCI,100.0,USD,Metals,1.0,3.25,0.0,0.0,ASIA,SGX TSI Iron Ore Futures
+pallad,PALLAD,PA,100.0,USD,Metals,1.0,2.31,0.0,0.0,US,Palladium
+plat,PLAT,PL,50.0,USD,Metals,1.0,2.47,0.0,0.0,US,Platinum
+silver,SILVER,SI,1000.0,USD,Metals,1.0,1.27,0.0,0.0,US,NYMEX Silver Index
+bitcoin,BITCOIN,MBT,0.1,USD,Metals,1.0,3.27,0.0,0.0,US,Micro Bitcoin
+ethereum,ETHEREUM,ETHUSDRR,50.0,USD,Metals,1.0,10.0,0.0,0.0,US,CME CF Ether-Dollar Reference Rate
+brent_last,BRENT-LAST,BZ,1000.0,USD,OilGas,1.0,2.37,0.0,0.0,US,Brent Crude Oil - Last Day
+crude_w_mini,CRUDE_W_mini,QM,500.0,USD,OilGas,1.0,2.07,0.0,0.0,US,Light sweet crude Winter mini
+gas_last,GAS-LAST,HH,10000.0,USD,OilGas,1.0,2.47,0.0,0.0,US,Natural Gas Last Day Financial Futures Index
+gasoiline,GASOILINE,RB,42000.0,USD,OilGas,1.0,2.37,0.0,0.0,US,RBOB Gasoline US
+gas_us_mini,GAS_US_mini,QG,2500.0,USD,OilGas,1.0,1.37,0.0,0.0,US,Natural gas US mini
+heatoil,HEATOIL,HO,42000.0,USD,OilGas,1.0,2.37,0.0,0.0,US,Heating oil
+bbcomm,BBCOMM,AIGCI,100.0,USD,Ags,1.0,1.87,0.0,0.0,US,Bloomberg Commodity Index
+cheese,CHEESE,CSC,20000.0,USD,Ags,1.0,2.97,0.0,0.0,US,Cheese
+corn,CORN,ZC,50.0,USD,Ags,1.0,2.97,0.0,0.0,US,Corn
+feedcow,FEEDCOW,GF,500.0,USD,Ags,1.0,2.97,0.0,0.0,US,Feeder cattle
+leanhog,LEANHOG,HE,400.0,USD,Ags,1.0,2.97,0.0,0.0,US,Lean hogs
+livecow,LIVECOW,LE,400.0,USD,Ags,1.0,2.97,0.0,0.0,US,Live cattle
+oaties,OATIES,ZO,50.0,USD,Ags,1.0,2.97,0.0,0.0,US,Oat Futures
+redwheat,REDWHEAT,KE,50.0,USD,Ags,1.0,2.97,0.0,0.0,US,Hard Red Winter Wheat -KCBOT-
+rice,RICE,ZR,2000.0,USD,Ags,1.0,2.97,0.0,0.0,US,Rough Rice
+soybean,SOYBEAN,ZS,50.0,USD,Ags,1.0,2.97,0.0,0.0,US,Soybean
+soymeal,SOYMEAL,ZM,100.0,USD,Ags,1.0,2.97,0.0,0.0,US,Soybean Meal
+soyoil,SOYOIL,ZL,600.0,USD,Ags,1.0,2.97,0.0,0.0,US,Soybean oil
+wheat,WHEAT,ZW,50.0,USD,Ags,1.0,2.97,0.0,0.0,US,Wheat
