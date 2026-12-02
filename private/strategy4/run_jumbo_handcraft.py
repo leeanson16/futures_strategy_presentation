@@ -56,6 +56,27 @@ CAPITAL = 50_000_000
 RISK_TARGET = 0.2
 IDM_CAP = 2.5
 MIN_ROWS = 60
+# Every strategy backtest uses this window. The end is fixed. The start is the
+# first day the strategy's groups are all populated, so a jumbo book does not
+# begin while an asset class is still missing.
+SAMPLE_END = pd.Timestamp("2021-12-31")
+
+
+def first_populated_date(named_returns, group_of):
+    """First date on which every group already has a return."""
+    grouped = {}
+    for name, series in named_returns.items():
+        grouped.setdefault(group_of(name), []).append(series.notna())
+    firsts = []
+    for masks in grouped.values():
+        present = pd.concat(masks, axis=1).any(axis=1)
+        present = present[present]
+        if present.empty:
+            continue
+        firsts.append(present.index.min())
+    if not firsts:
+        raise RuntimeError("no date when every group has a return")
+    return max(firsts)
 
 
 def read_price_csv(path):
@@ -63,6 +84,7 @@ def read_price_csv(path):
     frame.index = pd.to_datetime(frame["index"], format="mixed")
     frame = frame.sort_index()
     frame = frame[~frame.index.duplicated(keep="last")]
+    frame = frame.loc[:SAMPLE_END]
     return frame
 
 

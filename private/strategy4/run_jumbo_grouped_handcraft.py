@@ -8,7 +8,9 @@ instruments form a group, each of those groups gets an equal share of the
 asset-class weight, and each instrument gets an equal share of its group.
 Equity sectors sit in the equity group. The instrument diversification
 multiplier is 1 / sqrt(w' C w), capped at 2.5. Risk target is 20% and capital
-is $50,000,000. Percentage returns are before costs.
+is $50,000,000. The book starts on the first day all seven asset classes
+have a return, and prices stop on 2021-12-31. Percentage returns are before
+costs.
 """
 
 import json
@@ -294,8 +296,22 @@ def main():
             capital_required=base.CAPITAL,
         )
         perc_returns[name] = perc
+        item["position"] = position
+
+    sample_start = base.first_populated_date(
+        perc_returns, lambda name: next(item["group"] for item in prepared if item["stub"] == name)
+    )
+    for name in list(perc_returns):
+        perc_returns[name] = perc_returns[name][perc_returns[name].index >= sample_start]
+
+    for item in prepared:
+        name = item["stub"]
+        perc = perc_returns[name]
+        position = item["position"][item["position"].index >= sample_start]
         stats = calculate_stats(perc.dropna())
         valid_position = position.dropna()
+        priced = item["frame"]["adjusted"].dropna()
+        priced = priced[(priced.index >= sample_start) & (priced.index <= base.SAMPLE_END)]
         per_instrument.append(
             dict(
                 stub=name,
@@ -309,9 +325,9 @@ def main():
                 group_risk_weight=group_risk,
                 subgroup_risk_weight=item["subgroup_risk"],
                 weight=weights[name],
-                rows=int(item["frame"]["adjusted"].dropna().shape[0]),
-                start=str(item["frame"].index.min().date()),
-                end=str(item["frame"].index.max().date()),
+                rows=int(priced.shape[0]),
+                start=str(priced.index.min().date()) if len(priced) else "",
+                end=str(priced.index.max().date()) if len(priced) else "",
                 ann_mean=float(stats["ann_mean"]),
                 ann_std=float(stats["ann_std"]),
                 sharpe_ratio=float(stats["sharpe_ratio"]),
@@ -358,6 +374,8 @@ def main():
             idm_cap=base.IDM_CAP,
             correlation_variance=variance,
             costs="not included; chapter 4 percentage returns are pre-cost",
+            sample_start=str(sample_start.date()),
+            sample_end=str(base.SAMPLE_END.date()),
         ),
         aggregate=aggregate_row,
         aggregate_windows=windows,
@@ -369,6 +387,8 @@ def main():
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
             "gas_last is omitted so shipped gas is not counted twice.",
             "LIW, N1U, NIFTY, and RY have no source prices.",
+            "The book starts on the first day all seven asset classes have a return.",
+            "Prices and returns stop on 2021-12-31.",
         ],
     )
     with open(os.path.join(OUT_DIR, "jumbo_grouped_handcraft_summary.json"), "w") as handle:
@@ -385,6 +405,8 @@ def main():
     lines = [
         "Strategy 4 jumbo portfolio, grouped handcrafted weights",
         "======================================================",
+        "Sample starts when all seven asset classes have a return, and ends 2021-12-31.",
+        "Populated start: %s." % sample_start.date(),
         "Top split: equal risk across agricultural, bonds and interest rates, equity, FX, metals, energies, and volatility.",
         "Inside each asset class: similar groups share that class equally, and instruments share their group equally.",
         "Enough for the full 102-market Appendix C book test: no.",

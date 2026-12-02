@@ -207,43 +207,45 @@
     "risk_target_tau": 0.2,
     "weights": "equal risk across seven asset classes, equal risk across similar groups, equal risk across instruments in a group",
     "weight_sum": 1.0,
-    "idm_raw": 3.7595701415692266,
+    "idm_raw": 4.115363397239731,
     "idm_used": 2.5,
     "idm_cap": 2.5,
-    "correlation_variance": 0.07074953933605552,
-    "costs": "not included; chapter 4 percentage returns are pre-cost"
+    "correlation_variance": 0.05904506688009912,
+    "costs": "not included; chapter 4 percentage returns are pre-cost",
+    "sample_start": "2006-11-16",
+    "sample_end": "2021-12-31"
   },
   "aggregate": {
-    "ann_mean": 0.03478830623925809,
-    "ann_std": 0.08989140316375685,
-    "sharpe_ratio": 0.3870037068604167,
-    "skew": -11.63408170601138,
-    "avg_drawdown": 0.1638836225331194,
-    "max_drawdown": 0.5358726715956181,
-    "quant_ratio_lower": 1.8195102884197691,
-    "quant_ratio_upper": 1.8195102884197691
+    "ann_mean": 0.04432988037682229,
+    "ann_std": 0.10053021656303511,
+    "sharpe_ratio": 0.4409607567991886,
+    "skew": -0.04565489755669677,
+    "avg_drawdown": 0.21288698798216027,
+    "max_drawdown": 0.535872671595621,
+    "quant_ratio_lower": 1.3745973994143967,
+    "quant_ratio_upper": 1.3745973994143967
   },
   "aggregate_windows": {
     "from_2000": {
-      "sharpe_ratio": 0.589227030192493,
-      "ann_mean": 0.060484990906305346,
-      "ann_std": 0.10265141924420144,
-      "max_drawdown": 0.5358726715956181,
-      "rows": 7244
+      "sharpe_ratio": 0.44114954654448596,
+      "ann_mean": 0.04436782591962291,
+      "ann_std": 0.10057320984948313,
+      "max_drawdown": 0.535872671595621,
+      "rows": 4677
     },
     "from_2010": {
-      "sharpe_ratio": 0.21989877674035027,
-      "ann_mean": 0.023106603618246013,
-      "ann_std": 0.10507836360331181,
+      "sharpe_ratio": 0.3415223844711937,
+      "ann_mean": 0.03278305467237509,
+      "ann_std": 0.09599093987100056,
       "max_drawdown": 0.5358726715956206,
-      "rows": 4574
+      "rows": 3798
     },
     "from_2015": {
-      "sharpe_ratio": 0.2977761657618352,
-      "ann_mean": 0.03375750252849058,
-      "ann_std": 0.11336536099900694,
-      "max_drawdown": 0.3399246441951381,
-      "rows": 3011
+      "sharpe_ratio": 0.5291889362147789,
+      "ann_mean": 0.05389459064707315,
+      "ann_std": 0.10184375930565423,
+      "max_drawdown": 0.24998266858828502,
+      "rows": 2235
     }
   },
   "data_notes": [
@@ -253,6 +255,8 @@
     "Inside an asset class, each similar group gets an equal share, and each instrument in that group gets an equal share.",
     "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
     "gas_last is omitted so shipped gas is not counted twice.",
-    "LIW, N1U, NIFTY, and RY have no source prices."
+    "LIW, N1U, NIFTY, and RY have no source prices.",
+    "The book starts on the first day all seven asset classes have a return.",
+    "Prices and returns stop on 2021-12-31."
   ]
 }
