@@ -1,6 +1,6 @@
 {
   "strategy": "Strategy five, jumbo portfolio, grouped handcrafted weights",
-  "method": "Strategy 4 grouped weights, then long only when EWMAC(16, 64) is positive. Costs included, rolls excluded.",
+  "method": "Strategy 4 grouped weights with volatility fixed at 5.4%, then long only when EWMAC(16, 64) is positive. Costs included, rolls excluded.",
   "enough_data_for_full_appendix_c": false,
   "appendix_c_instruments": 102,
   "instruments_run": 97,
@@ -34,46 +34,47 @@
   "parameters": {
     "capital": 50000000,
     "risk_target_tau": 0.2,
-    "idm_raw": 4.115363397239731,
+    "idm_raw": 3.553020374329063,
     "idm_used": 2.5,
     "idm_cap": 2.5,
+    "volatility_weight": 0.054,
     "sample_start": "2000-01-01",
     "sample_end": "2021-12-31",
     "costs": "instrument config cash cost, deflated with volatility; no roll costs"
   },
   "aggregate_with_costs": {
-    "ann_mean": 0.071844259400242,
-    "ann_std": 0.07150810139997439,
-    "sharpe_ratio": 1.0047009778428788,
-    "skew": 0.006723380782171161,
-    "avg_drawdown": 0.04581267718843259,
-    "max_drawdown": 0.18934414457786608,
-    "quant_ratio_lower": 1.5445508583769434,
-    "quant_ratio_upper": 1.5445508583769434
+    "ann_mean": 0.08191409462686938,
+    "ann_std": 0.07591545566916565,
+    "sharpe_ratio": 1.0790173608895322,
+    "skew": -0.09053094165838134,
+    "avg_drawdown": 0.04343978299033535,
+    "max_drawdown": 0.18802210914089001,
+    "quant_ratio_lower": 1.6047627735374619,
+    "quant_ratio_upper": 1.6047627735374619
   },
   "aggregate_precost": {
-    "ann_mean": 0.07294921572842616,
-    "ann_std": 0.07150343683688408,
-    "sharpe_ratio": 1.0202197118837832,
-    "skew": 0.009071146341839302,
-    "avg_drawdown": 0.04492758389047473,
-    "max_drawdown": 0.18745257635121537,
-    "quant_ratio_lower": 1.5358688013012431,
-    "quant_ratio_upper": 1.5358688013012431
+    "ann_mean": 0.0829730110045702,
+    "ann_std": 0.07591144706454019,
+    "sharpe_ratio": 1.093023703447864,
+    "skew": -0.08881760878993053,
+    "avg_drawdown": 0.0427975448864889,
+    "max_drawdown": 0.1866895383801359,
+    "quant_ratio_lower": 1.6038206181603853,
+    "quant_ratio_upper": 1.6038206181603853
   },
   "aggregate_windows": {
     "from_2010": {
-      "sharpe_ratio": 0.5453597187308995,
-      "ann_mean": 0.03855416307469819,
-      "ann_std": 0.07069492254473277,
-      "max_drawdown": 0.18934414457786658,
+      "sharpe_ratio": 0.7084366673103415,
+      "ann_mean": 0.052496422801903954,
+      "ann_std": 0.07410178668646904,
+      "max_drawdown": 0.1880221091408907,
       "rows": 3798
     },
     "from_2015": {
-      "sharpe_ratio": 0.46481558310461657,
-      "ann_mean": 0.03537574099791575,
-      "ann_std": 0.07610704607111611,
-      "max_drawdown": 0.18934414457786633,
+      "sharpe_ratio": 0.6793014665792609,
+      "ann_mean": 0.0538913565571559,
+      "ann_std": 0.07933349066436596,
+      "max_drawdown": 0.18802210914089063,
       "rows": 2235
     }
   }

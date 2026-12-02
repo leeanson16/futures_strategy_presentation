@@ -2,8 +2,8 @@
 Strategy 5 on the jumbo portfolio, using the strategy 4 grouped handcraft weights.
 
 Strategy 5 holds the strategy 4 position only while the EWMAC(16, 64) filter is
-positive, and holds nothing otherwise. Costs use the jumbo instrument config and
-exclude rolls, as in chapter5.py. Reported returns run from 2000-01-01 through
+positive, and holds nothing otherwise. Volatility is 5.4% of instrument weight.
+Costs use the jumbo instrument config and exclude rolls, as in chapter5.py. Reported returns run from 2000-01-01 through
 2021-12-31. Capital is $50,000,000 and the risk target is 20%.
 """
 
@@ -165,11 +165,12 @@ def main():
     for item in prepared:
         by_group[item["group"]].append(item)
     active_groups = [group for group, members in by_group.items() if members]
-    group_risk = 1.0 / len(active_groups)
+    group_shares = base.group_risk_shares(active_groups)
 
     weights = {}
     for group in active_groups:
         members = by_group[group]
+        group_risk = group_shares[group]
         subgroups = {}
         for item in members:
             subgroups.setdefault(item["subgroup"], []).append(item["stub"])
@@ -280,7 +281,7 @@ def main():
 
     summary = dict(
         strategy="Strategy five, jumbo portfolio, grouped handcrafted weights",
-        method="Strategy 4 grouped weights, then long only when EWMAC(16, 64) is positive. Costs included, rolls excluded.",
+        method="Strategy 4 grouped weights with volatility fixed at 5.4%, then long only when EWMAC(16, 64) is positive. Costs included, rolls excluded.",
         enough_data_for_full_appendix_c=False,
         appendix_c_instruments=102,
         instruments_run=len(per_instrument),
@@ -291,6 +292,7 @@ def main():
             idm_raw=raw_idm,
             idm_used=idm,
             idm_cap=base.IDM_CAP,
+            volatility_weight=base.VOLATILITY_WEIGHT,
             sample_start=str(sample_start.date()),
             sample_end=str(sample_end.date()),
             costs="instrument config cash cost, deflated with volatility; no roll costs",
@@ -313,13 +315,15 @@ def main():
         "Strategy 5 jumbo portfolio, grouped handcrafted weights",
         "=======================================================",
         "Sample: 2000-01-01 through 2021-12-31.",
+        "Volatility weight 5.4%. The other asset classes share the rest equally.",
         "EWMAC(16, 64) long-only filter on the strategy 4 positions. Costs included, rolls excluded.",
         "Enough for the full 102-market Appendix C book test: no.",
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
-        "Capital %s, risk target %.0f%%, IDM %.3f (raw %.3f, cap %.1f)."
+        "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (
             f"{base.CAPITAL:,.0f}",
             base.RISK_TARGET * 100,
+            base.VOLATILITY_WEIGHT * 100,
             idm,
             raw_idm,
             base.IDM_CAP,

@@ -1,15 +1,16 @@
 Strategy 5 jumbo portfolio, grouped handcrafted weights
 =======================================================
 Sample: 2000-01-01 through 2021-12-31.
+Volatility weight 5.4%. The other asset classes share the rest equally.
 EWMAC(16, 64) long-only filter on the strategy 4 positions. Costs included, rolls excluded.
 Enough for the full 102-market Appendix C book test: no.
 Ran 97 instruments. Skipped 5.
-Capital 50,000,000, risk target 20%, IDM 2.500 (raw 4.115, cap 2.5).
+Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
 
-With costs: Sharpe=1.0047, ann_mean=0.0718, ann_std=0.0715, max_drawdown=0.1893
-Before costs: Sharpe=1.0202, ann_mean=0.0729, ann_std=0.0715, max_drawdown=0.1875
+With costs: Sharpe=1.0790, ann_mean=0.0819, ann_std=0.0759, max_drawdown=0.1880
+Before costs: Sharpe=1.0930, ann_mean=0.0830, ann_std=0.0759, max_drawdown=0.1867
 Return rows: 6468, 2000-01-03 -> 2021-12-31
-From 2010 Sharpe=0.5454. From 2015 Sharpe=0.4648.
+From 2010 Sharpe=0.7084. From 2015 Sharpe=0.6793.
 
 Skipped:
   LIW 5-year US ERIS Swap: no price file in the source dataset
