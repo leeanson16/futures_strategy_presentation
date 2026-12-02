@@ -1,0 +1,80 @@
+{
+  "strategy": "Strategy five, jumbo portfolio, grouped handcrafted weights",
+  "method": "Strategy 4 grouped weights, then long only when EWMAC(16, 64) is positive. Costs included, rolls excluded.",
+  "enough_data_for_full_appendix_c": false,
+  "appendix_c_instruments": 102,
+  "instruments_run": 97,
+  "skipped": [
+    {
+      "market_code": "LIW",
+      "name": "5-year US ERIS Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "N1U",
+      "name": "10-year US Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "NIFTY",
+      "name": "Indian NIFTY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "RY",
+      "name": "EUR/JPY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "HH",
+      "name": "Gas last day",
+      "reason": "jumbo gas_last was removed and there is no separate shipped last-day gas series"
+    }
+  ],
+  "parameters": {
+    "capital": 50000000,
+    "risk_target_tau": 0.2,
+    "idm_raw": 4.115363397239731,
+    "idm_used": 2.5,
+    "idm_cap": 2.5,
+    "sample_start": "2000-01-01",
+    "sample_end": "2021-12-31",
+    "costs": "instrument config cash cost, deflated with volatility; no roll costs"
+  },
+  "aggregate_with_costs": {
+    "ann_mean": 0.071844259400242,
+    "ann_std": 0.07150810139997439,
+    "sharpe_ratio": 1.0047009778428788,
+    "skew": 0.006723380782171161,
+    "avg_drawdown": 0.04581267718843259,
+    "max_drawdown": 0.18934414457786608,
+    "quant_ratio_lower": 1.5445508583769434,
+    "quant_ratio_upper": 1.5445508583769434
+  },
+  "aggregate_precost": {
+    "ann_mean": 0.07294921572842616,
+    "ann_std": 0.07150343683688408,
+    "sharpe_ratio": 1.0202197118837832,
+    "skew": 0.009071146341839302,
+    "avg_drawdown": 0.04492758389047473,
+    "max_drawdown": 0.18745257635121537,
+    "quant_ratio_lower": 1.5358688013012431,
+    "quant_ratio_upper": 1.5358688013012431
+  },
+  "aggregate_windows": {
+    "from_2010": {
+      "sharpe_ratio": 0.5453597187308995,
+      "ann_mean": 0.03855416307469819,
+      "ann_std": 0.07069492254473277,
+      "max_drawdown": 0.18934414457786658,
+      "rows": 3798
+    },
+    "from_2015": {
+      "sharpe_ratio": 0.46481558310461657,
+      "ann_mean": 0.03537574099791575,
+      "ann_std": 0.07610704607111611,
+      "max_drawdown": 0.18934414457786633,
+      "rows": 2235
+    }
+  }
+}
