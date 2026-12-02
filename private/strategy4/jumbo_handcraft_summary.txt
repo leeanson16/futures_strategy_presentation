@@ -1,0 +1,42 @@
+Strategy 4 jumbo portfolio, handcrafted weights
+==============================================
+Method: book pages 141-145, via chapter4_handcrafting.py.
+Enough for the full 102-market Appendix C book test: no.
+Ran 97 instruments. Skipped 5.
+Capital 50,000,000, risk target 20%, handcrafted weights (sum 1.000000), IDM 2.500 (raw 2.849, cap 2.5).
+Pre-cost. Correlation input is each instrument's own risk-targeted return.
+
+Aggregate Sharpe=0.4271, ann_mean=0.0392, ann_std=0.0919, max_drawdown=0.5404
+Return rows: 14808, 1970-02-06 -> 2024-03-29
+From 2000 Sharpe=0.6339. From 2010 Sharpe=0.4525. From 2015 Sharpe=0.3304.
+
+Largest weights:
+  eu_auto EU Auto 1.5625%
+  eu_basic EU Basic materials 1.5625%
+  eu_health EU Health 1.5625%
+  eu_insure EU Insurance 1.5625%
+  eu_oil EU Oil 1.5625%
+  eu_tech EU Technology 1.5625%
+  eu_travel EU Travel 1.5625%
+  eu_utils EU Utilities 1.5625%
+  msciasia MSCI Asia 1.5625%
+  ftsechinaa FTSE China A 1.5625%
+  ftsechinah FTSE China H 1.5625%
+  nikkei Japan NIKKEI 1.5625%
+
+Smallest weights:
+  livecow Live Cattle 0.7812%
+  oaties Oats 0.7812%
+  redwheat Red Wheat 0.7812%
+  rice Rice 0.7812%
+  soybean Soybeans 0.7812%
+  soymeal Soybean Meal 0.7812%
+  soyoil Soybean Oil 0.7812%
+  wheat Wheat 0.7812%
+
+Skipped:
+  LIW 5-year US ERIS Swap: no price file in the source dataset
+  N1U 10-year US Swap: no price file in the source dataset
+  NIFTY Indian NIFTY: no price file in the source dataset
+  RY EUR/JPY: no price file in the source dataset
+  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series
