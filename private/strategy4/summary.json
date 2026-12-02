@@ -14,12 +14,6 @@
       "end": "2022-09-30"
     }
   },
-  "used_by_later_chapters": true,
-  "imported_by": [
-    "chapter5-chapter30 (helpers)",
-    "tactic4.py",
-    "chapter4_handcrafting.py / chapter4_static_instrument_selection.py (related Strat 4 tooling)"
-  ],
   "parameters": {
     "multipliers": {
       "sp500": 5,
@@ -40,71 +34,34 @@
   },
   "stats": {
     "sp500": {
-      "natural": {
-        "ann_mean": 0.07544269168228909,
-        "ann_std": 0.15112247563090034,
-        "sharpe_ratio": 0.4992155625252553,
-        "skew": -1.057870111499736,
-        "avg_drawdown": 0.11559291586915477,
-        "max_drawdown": 0.641204590581649,
-        "quant_ratio_lower": 1.2052592921992602,
-        "quant_ratio_upper": 1.2052592921992602
-      },
-      "monthly": {
-        "ann_mean": 0.07488147883161198,
-        "ann_std": 0.1371068046252367,
-        "sharpe_ratio": 0.5461543578109824,
-        "skew": -0.6764033585552143,
-        "avg_drawdown": 0.1053135636495469,
-        "max_drawdown": 0.6074790073620115,
-        "quant_ratio_lower": 0.7907870429579376,
-        "quant_ratio_upper": 0.7907870429579376
-      }
+      "ann_mean": 0.07544269168228909,
+      "ann_std": 0.15112247563090034,
+      "sharpe_ratio": 0.4992155625252553,
+      "skew": -1.057870111499736,
+      "avg_drawdown": 0.11559291586915477,
+      "max_drawdown": 0.641204590581649,
+      "quant_ratio_lower": 1.2052592921992602,
+      "quant_ratio_upper": 1.2052592921992602
     },
     "us10": {
-      "natural": {
-        "ann_mean": 0.08412156560252226,
-        "ann_std": 0.14895450136074426,
-        "sharpe_ratio": 0.5647467168433744,
-        "skew": -0.031910030758999605,
-        "avg_drawdown": 0.10640941434036309,
-        "max_drawdown": 0.6049200057360391,
-        "quant_ratio_lower": 1.164444089793482,
-        "quant_ratio_upper": 1.164444089793482
-      },
-      "monthly": {
-        "ann_mean": 0.08256991976396434,
-        "ann_std": 0.15249908014140262,
-        "sharpe_ratio": 0.5414453627353197,
-        "skew": -0.10593574552225662,
-        "avg_drawdown": 0.090271344530492,
-        "max_drawdown": 0.569356611202589,
-        "quant_ratio_lower": 1.0705259847038697,
-        "quant_ratio_upper": 1.0705259847038697
-      }
+      "ann_mean": 0.08412156560252226,
+      "ann_std": 0.14895450136074426,
+      "sharpe_ratio": 0.5647467168433744,
+      "skew": -0.031910030758999605,
+      "avg_drawdown": 0.10640941434036309,
+      "max_drawdown": 0.6049200057360391,
+      "quant_ratio_lower": 1.164444089793482,
+      "quant_ratio_upper": 1.164444089793482
     },
     "aggregate": {
-      "natural": {
-        "ann_mean": 0.15847763829221748,
-        "ann_std": 0.21050737850024628,
-        "sharpe_ratio": 0.7528365011302065,
-        "skew": -0.4129514623765107,
-        "avg_drawdown": 0.09300858634920357,
-        "max_drawdown": 0.6420950919285033,
-        "quant_ratio_lower": 1.2731756241760535,
-        "quant_ratio_upper": 1.2731756241760535
-      },
-      "monthly": {
-        "ann_mean": 0.15762306163042863,
-        "ann_std": 0.20798769200565098,
-        "sharpe_ratio": 0.7578480250944178,
-        "skew": -0.2300198533786352,
-        "avg_drawdown": 0.07426632200528116,
-        "max_drawdown": 0.6089877273153954,
-        "quant_ratio_lower": 1.0981748624232206,
-        "quant_ratio_upper": 1.0981748624232206
-      }
+      "ann_mean": 0.1585708604323894,
+      "ann_std": 0.21056915227547204,
+      "sharpe_ratio": 0.7530583597778979,
+      "skew": -0.41291386596395635,
+      "avg_drawdown": 0.0929831337526765,
+      "max_drawdown": 0.6420950919285033,
+      "quant_ratio_lower": 1.2731756241760535,
+      "quant_ratio_upper": 1.2731756241760535
     }
-  },
-  "code_saved": "private/strategy4/chapter4.py"
+  }
 }

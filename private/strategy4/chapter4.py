@@ -250,20 +250,91 @@ if __name__ == "__main__":
         adjusted_prices=adjusted_prices,
     )
 
-    print(calculate_stats(perc_return_dict["sp500"]))
-
+    stats = dict(
+        sp500=calculate_stats(perc_return_dict["sp500"]),
+        us10=calculate_stats(perc_return_dict["us10"]),
+    )
     perc_return_agg = aggregate_returns(perc_return_dict)
-    print(calculate_stats(perc_return_agg))
+    stats["aggregate"] = calculate_stats(perc_return_agg)
+    for name, row in stats.items():
+        print(name, row)
 
     instrument_code = "us10"
-    print(
-        minimum_capital_for_sub_strategy(
-            multiplier=multipliers[instrument_code],
-            risk_target=risk_target_tau,
-            fx=float(fx_series_dict[instrument_code].iloc[-1]),
-            idm=idm,
-            weight=instrument_weights[instrument_code],
-            instrument_risk_ann_perc=float(std_dev_dict[instrument_code].iloc[-1]),
-            price=float(current_prices[instrument_code].iloc[-1]),
-        )
+    minimum_capital = minimum_capital_for_sub_strategy(
+        multiplier=multipliers[instrument_code],
+        risk_target=risk_target_tau,
+        fx=float(fx_series_dict[instrument_code].iloc[-1]),
+        idm=idm,
+        weight=instrument_weights[instrument_code],
+        instrument_risk_ann_perc=float(std_dev_dict[instrument_code].iloc[-1]),
+        price=float(current_prices[instrument_code].iloc[-1]),
     )
+    print(minimum_capital)
+
+    import json
+    import os
+
+    out_dir = os.path.dirname(os.path.abspath(__file__))
+    returns = perc_returns_to_df(perc_return_dict)
+    positions = pd.DataFrame(
+        {code: position_contracts_dict[code] for code in position_contracts_dict}
+    )
+    ordered = pd.DataFrame(
+        {
+            "sp500_position": positions["sp500"],
+            "us10_position": positions["us10"],
+            "sp500_perc_return": returns["sp500"],
+            "us10_perc_return": returns["us10"],
+            "aggregate_perc_return": perc_return_agg,
+        }
+    )
+    ordered.to_csv(os.path.join(out_dir, "returns_and_positions.csv"))
+
+    def flat(row):
+        return {k: float(v) for k, v in row.items()}
+
+    coverage = {}
+    for code in ("sp500", "us10"):
+        series = adjusted_prices[code].dropna()
+        coverage[code] = dict(
+            rows=int(series.shape[0]),
+            start=str(series.index.min().date()),
+            end=str(series.index.max().date()),
+        )
+    summary = dict(
+        strategy="Strategy four (chapter4.py)",
+        description="Two-instrument portfolio (sp500+us10), equal weights, IDM=1.5, tau=0.2, capital=1e6",
+        enough_data=True,
+        data_coverage=coverage,
+        parameters=dict(
+            multipliers=multipliers,
+            risk_target_tau=risk_target_tau,
+            capital=capital,
+            idm=idm,
+            instrument_weights=instrument_weights,
+            us10_minimum_capital_for_sub_strategy=float(minimum_capital),
+            final_positions={
+                code: float(position_contracts_dict[code].dropna().iloc[-1])
+                for code in position_contracts_dict
+            },
+        ),
+        stats={name: flat(row) for name, row in stats.items()},
+    )
+    with open(os.path.join(out_dir, "summary.json"), "w") as handle:
+        json.dump(summary, handle, indent=2)
+        handle.write("\n")
+    lines = [
+        "Strategy 4 results",
+        "==================",
+        "Enough data: yes (sp500.csv + us10.csv)",
+    ]
+    for code, row in coverage.items():
+        lines.append(f"  {code}: {row['start']} -> {row['end']} ({row['rows']} rows)")
+    lines.append(f"us10 sub-strategy minimum capital: {float(minimum_capital):,.2f}")
+    lines.append("")
+    for name, row in stats.items():
+        lines.append(
+            f"Stats {name} (natural): Sharpe={row['sharpe_ratio']:.4f}, ann_mean={row['ann_mean']:.4f}, ann_std={row['ann_std']:.4f}"
+        )
+    with open(os.path.join(out_dir, "summary.txt"), "w") as handle:
+        handle.write("\n".join(lines) + "\n")
