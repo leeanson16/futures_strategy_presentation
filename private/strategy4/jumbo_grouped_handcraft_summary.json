@@ -212,26 +212,26 @@
     "idm_cap": 2.5,
     "correlation_variance": 0.05904506688009912,
     "costs": "not included; chapter 4 percentage returns are pre-cost",
-    "sample_start": "2006-11-16",
+    "sample_start": "2000-01-01",
     "sample_end": "2021-12-31"
   },
   "aggregate": {
-    "ann_mean": 0.04432988037682229,
-    "ann_std": 0.10053021656303511,
-    "sharpe_ratio": 0.4409607567991886,
-    "skew": -0.04565489755669677,
-    "avg_drawdown": 0.21288698798216027,
-    "max_drawdown": 0.535872671595621,
-    "quant_ratio_lower": 1.3745973994143967,
-    "quant_ratio_upper": 1.3745973994143967
+    "ann_mean": 0.07053048231923735,
+    "ann_std": 0.09686397719728321,
+    "sharpe_ratio": 0.728139442133247,
+    "skew": -0.05598400401353971,
+    "avg_drawdown": 0.1622607009123895,
+    "max_drawdown": 0.5358726715956181,
+    "quant_ratio_lower": 1.2790400665245,
+    "quant_ratio_upper": 1.2790400665245
   },
   "aggregate_windows": {
     "from_2000": {
-      "sharpe_ratio": 0.44114954654448596,
-      "ann_mean": 0.04436782591962291,
-      "ann_std": 0.10057320984948313,
-      "max_drawdown": 0.535872671595621,
-      "rows": 4677
+      "sharpe_ratio": 0.7288171357674295,
+      "ann_mean": 0.0706615798700166,
+      "ann_std": 0.09695378497874012,
+      "max_drawdown": 0.5358726715956181,
+      "rows": 6468
     },
     "from_2010": {
       "sharpe_ratio": 0.3415223844711937,
@@ -256,7 +256,7 @@
     "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
     "gas_last is omitted so shipped gas is not counted twice.",
     "LIW, N1U, NIFTY, and RY have no source prices.",
-    "The book starts on the first day all seven asset classes have a return.",
-    "Prices and returns stop on 2021-12-31."
+    "Reported returns run from 2000-01-01 through 2021-12-31.",
+    "Prices after 2021-12-31 are excluded. Earlier prices remain in the volatility estimate."
   ]
 }

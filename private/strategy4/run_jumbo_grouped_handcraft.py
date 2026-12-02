@@ -8,9 +8,8 @@ instruments form a group, each of those groups gets an equal share of the
 asset-class weight, and each instrument gets an equal share of its group.
 Equity sectors sit in the equity group. The instrument diversification
 multiplier is 1 / sqrt(w' C w), capped at 2.5. Risk target is 20% and capital
-is $50,000,000. The book starts on the first day all seven asset classes
-have a return, and prices stop on 2021-12-31. Percentage returns are before
-costs.
+is $50,000,000. Reported returns run from 2000-01-01 through 2021-12-31.
+Percentage returns are before costs.
 """
 
 import json
@@ -298,9 +297,7 @@ def main():
         perc_returns[name] = perc
         item["position"] = position
 
-    sample_start = base.first_populated_date(
-        perc_returns, lambda name: next(item["group"] for item in prepared if item["stub"] == name)
-    )
+    sample_start = base.SAMPLE_START
     for name in list(perc_returns):
         perc_returns[name] = perc_returns[name][perc_returns[name].index >= sample_start]
 
@@ -387,8 +384,8 @@ def main():
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
             "gas_last is omitted so shipped gas is not counted twice.",
             "LIW, N1U, NIFTY, and RY have no source prices.",
-            "The book starts on the first day all seven asset classes have a return.",
-            "Prices and returns stop on 2021-12-31.",
+            "Reported returns run from 2000-01-01 through 2021-12-31.",
+            "Prices after 2021-12-31 are excluded. Earlier prices remain in the volatility estimate.",
         ],
     )
     with open(os.path.join(OUT_DIR, "jumbo_grouped_handcraft_summary.json"), "w") as handle:
@@ -405,8 +402,7 @@ def main():
     lines = [
         "Strategy 4 jumbo portfolio, grouped handcrafted weights",
         "======================================================",
-        "Sample starts when all seven asset classes have a return, and ends 2021-12-31.",
-        "Populated start: %s." % sample_start.date(),
+        "Sample: 2000-01-01 through 2021-12-31.",
         "Top split: equal risk across agricultural, bonds and interest rates, equity, FX, metals, energies, and volatility.",
         "Inside each asset class: similar groups share that class equally, and instruments share their group equally.",
         "Enough for the full 102-market Appendix C book test: no.",

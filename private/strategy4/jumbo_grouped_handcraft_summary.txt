@@ -1,7 +1,6 @@
 Strategy 4 jumbo portfolio, grouped handcrafted weights
 ======================================================
-Sample starts when all seven asset classes have a return, and ends 2021-12-31.
-Populated start: 2006-11-16.
+Sample: 2000-01-01 through 2021-12-31.
 Top split: equal risk across agricultural, bonds and interest rates, equity, FX, metals, energies, and volatility.
 Inside each asset class: similar groups share that class equally, and instruments share their group equally.
 Enough for the full 102-market Appendix C book test: no.
@@ -9,9 +8,9 @@ Ran 97 instruments. Skipped 5.
 Capital 50,000,000, risk target 20%, group risk 0.1429, IDM 2.500 (raw 4.115, cap 2.5).
 Weight sum 1.000000. Pre-cost.
 
-Aggregate Sharpe=0.4410, ann_mean=0.0443, ann_std=0.1005, max_drawdown=0.5359
-Return rows: 4677, 2006-11-16 -> 2021-12-31
-From 2000 Sharpe=0.4411. From 2010 Sharpe=0.3415. From 2015 Sharpe=0.5292.
+Aggregate Sharpe=0.7281, ann_mean=0.0705, ann_std=0.0969, max_drawdown=0.5359
+Return rows: 6468, 2000-01-03 -> 2021-12-31
+From 2000 Sharpe=0.7288. From 2010 Sharpe=0.3415. From 2015 Sharpe=0.5292.
 
 Groups:
   Agricultural: risk 14.29%, 13 instruments

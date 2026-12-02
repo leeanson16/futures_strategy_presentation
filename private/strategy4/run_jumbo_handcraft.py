@@ -56,9 +56,9 @@ CAPITAL = 50_000_000
 RISK_TARGET = 0.2
 IDM_CAP = 2.5
 MIN_ROWS = 60
-# Every strategy backtest uses this window. The end is fixed. The start is the
-# first day the strategy's groups are all populated, so a jumbo book does not
-# begin while an asset class is still missing.
+# Every strategy backtest uses this window. Earlier prices stay available for
+# the volatility estimate. Reported returns start on SAMPLE_START.
+SAMPLE_START = pd.Timestamp("2000-01-01")
 SAMPLE_END = pd.Timestamp("2021-12-31")
 
 
