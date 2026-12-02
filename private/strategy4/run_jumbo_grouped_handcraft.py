@@ -1,9 +1,10 @@
 """
 Strategy 4 on the Appendix C jumbo portfolio.
 
-The top handcraft split is the seven suggested groups, each with equal risk:
-agricultural, bonds and interest rates, equity, FX, metals, energies, and
-volatility. Inside an asset class, page 142 is applied directly: similar
+The top handcraft split gives volatility 5.4% of instrument weight. The other
+six asset classes share the remaining weight equally: agricultural, bonds and
+interest rates, equity, FX, metals, and energies. Inside an asset class, page 142
+is applied directly: similar
 instruments form a group, each of those groups gets an equal share of the
 asset-class weight, and each instrument gets an equal share of its group.
 Equity sectors sit in the equity group. The instrument diversification
@@ -230,12 +231,13 @@ def main():
     for item in prepared:
         by_group[item["group"]].append(item)
     active_groups = [group for group, members in by_group.items() if members]
-    group_risk = 1.0 / len(active_groups)
+    group_shares = base.group_risk_shares(active_groups)
 
     weights = {}
     group_rows = []
     for group in active_groups:
         members = by_group[group]
+        group_risk = group_shares[group]
         subgroups = {}
         for item in members:
             subgroups.setdefault(item["subgroup"], []).append(item["stub"])
@@ -319,7 +321,7 @@ def main():
                 currency=item["currency"],
                 multiplier=item["multiplier"],
                 source=item["source"],
-                group_risk_weight=group_risk,
+                group_risk_weight=group_shares[item["group"]],
                 subgroup_risk_weight=item["subgroup_risk"],
                 weight=weights[name],
                 rows=int(priced.shape[0]),
@@ -355,7 +357,7 @@ def main():
 
     summary = dict(
         strategy="Strategy four, jumbo portfolio, grouped handcrafted weights",
-        method="Seven asset classes with equal risk, then equal risk across similar groups and equal risk across instruments in each group (book page 142)",
+        method="Volatility is fixed at 5.4%. The other asset classes share the rest equally, then similar groups and instruments share that class equally (book page 142)",
         groups=group_rows,
         enough_data_for_full_appendix_c=False,
         appendix_c_instruments=102,
@@ -364,7 +366,8 @@ def main():
         parameters=dict(
             capital=base.CAPITAL,
             risk_target_tau=base.RISK_TARGET,
-            weights="equal risk across seven asset classes, equal risk across similar groups, equal risk across instruments in a group",
+            weights="volatility 5.4%, other asset classes equal, similar groups equal, instruments in a group equal",
+            volatility_weight=base.VOLATILITY_WEIGHT,
             weight_sum=weight_sum,
             idm_raw=raw_idm,
             idm_used=idm,
@@ -377,7 +380,7 @@ def main():
         aggregate=aggregate_row,
         aggregate_windows=windows,
         data_notes=[
-            "Agricultural, bonds and interest rates, equity, FX, metals, energies, and volatility each receive equal risk.",
+            "Volatility receives 5.4% of instrument weight. The other six asset classes share the remaining 94.6% equally.",
             "Equity sectors are in the equity group.",
             "Bitcoin and ether are a crypto group inside metals, because the instrument config places them in metals and they are not similar to gold or copper.",
             "Inside an asset class, each similar group gets an equal share, and each instrument in that group gets an equal share.",
@@ -403,15 +406,15 @@ def main():
         "Strategy 4 jumbo portfolio, grouped handcrafted weights",
         "======================================================",
         "Sample: 2000-01-01 through 2021-12-31.",
-        "Top split: equal risk across agricultural, bonds and interest rates, equity, FX, metals, energies, and volatility.",
+        "Top split: volatility 5.4%. Agricultural, bonds and interest rates, equity, FX, metals, and energies share the rest equally.",
         "Inside each asset class: similar groups share that class equally, and instruments share their group equally.",
         "Enough for the full 102-market Appendix C book test: no.",
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
-        "Capital %s, risk target %.0f%%, group risk %.4f, IDM %.3f (raw %.3f, cap %.1f)."
+        "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (
             f"{base.CAPITAL:,.0f}",
             base.RISK_TARGET * 100,
-            group_risk,
+            base.VOLATILITY_WEIGHT * 100,
             idm,
             raw_idm,
             base.IDM_CAP,

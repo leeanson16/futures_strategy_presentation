@@ -60,6 +60,20 @@ MIN_ROWS = 60
 # the volatility estimate. Reported returns start on SAMPLE_START.
 SAMPLE_START = pd.Timestamp("2000-01-01")
 SAMPLE_END = pd.Timestamp("2021-12-31")
+# Note 91. The other asset classes share the rest equally.
+VOLATILITY_GROUP = "Volatility"
+VOLATILITY_WEIGHT = 0.054
+
+
+def group_risk_shares(active_groups):
+    if VOLATILITY_GROUP in active_groups and len(active_groups) > 1:
+        others = [group for group in active_groups if group != VOLATILITY_GROUP]
+        other_share = (1.0 - VOLATILITY_WEIGHT) / len(others)
+        shares = {group: other_share for group in others}
+        shares[VOLATILITY_GROUP] = VOLATILITY_WEIGHT
+        return shares
+    share = 1.0 / len(active_groups)
+    return {group: share for group in active_groups}
 
 
 def first_populated_date(named_returns, group_of):
