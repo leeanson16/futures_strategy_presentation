@@ -1,0 +1,62 @@
+Strategy 4 jumbo portfolio, grouped handcrafted weights
+======================================================
+Top split: equal risk across agricultural, bonds and interest rates, equity, FX, metals, energies, and volatility.
+Inside each asset class: similar groups share that class equally, and instruments share their group equally.
+Enough for the full 102-market Appendix C book test: no.
+Ran 97 instruments. Skipped 5.
+Capital 50,000,000, risk target 20%, group risk 0.1429, IDM 2.500 (raw 3.760, cap 2.5).
+Weight sum 1.000000. Pre-cost.
+
+Aggregate Sharpe=0.3870, ann_mean=0.0348, ann_std=0.0899, max_drawdown=0.5359
+Return rows: 14808, 1970-02-06 -> 2024-03-29
+From 2000 Sharpe=0.5892. From 2010 Sharpe=0.2199. From 2015 Sharpe=0.2978.
+
+Groups:
+  Agricultural: risk 14.29%, 13 instruments
+    Commodity index: risk 4.76%, 1 instruments, 4.7619% each
+    Livestock and dairy: risk 4.76%, 4 instruments, 1.1905% each
+    Grains: risk 4.76%, 8 instruments, 0.5952% each
+  Bonds and interest rates: risk 14.29%, 19 instruments
+    US government: risk 3.57%, 7 instruments, 0.5102% each
+    Short-term interest rates: risk 3.57%, 1 instruments, 3.5714% each
+    Europe government: risk 3.57%, 8 instruments, 0.4464% each
+    Asia government: risk 3.57%, 3 instruments, 1.1905% each
+  Equity: risk 14.29%, 33 instruments
+    US indexes: risk 3.57%, 6 instruments, 0.5952% each
+    Europe indexes: risk 3.57%, 8 instruments, 0.4464% each
+    Europe sectors: risk 3.57%, 8 instruments, 0.4464% each
+    Asia indexes: risk 3.57%, 11 instruments, 0.3247% each
+  FX: risk 14.29%, 16 instruments
+    Developed: risk 7.14%, 10 instruments, 0.7143% each
+    Emerging: risk 7.14%, 6 instruments, 1.1905% each
+  Metals: risk 14.29%, 9 instruments
+    Industrial: risk 4.76%, 3 instruments, 1.5873% each
+    Precious: risk 4.76%, 4 instruments, 1.1905% each
+    Crypto: risk 4.76%, 2 instruments, 2.3810% each
+  Energies: risk 14.29%, 5 instruments
+    Crude: risk 4.76%, 2 instruments, 2.3810% each
+    Oil products: risk 4.76%, 2 instruments, 2.3810% each
+    Natural gas: risk 4.76%, 1 instruments, 4.7619% each
+  Volatility: risk 14.29%, 2 instruments
+    Equity volatility: risk 14.29%, 2 instruments, 7.1429% each
+
+Largest instrument weights:
+  vix VIX [Volatility / Equity volatility] 7.1429%
+  v2x VSTOXX [Volatility / Equity volatility] 7.1429%
+  gas_us_mini Henry Hub Gas (mini) [Energies / Natural gas] 4.7619%
+  bbcomm Bloomberg Commodity [Agricultural / Commodity index] 4.7619%
+  sofr Eurodollar [Bonds and interest rates / Short-term interest rates] 3.5714%
+  bitcoin Bitcoin (micro) [Metals / Crypto] 2.3810%
+  ethereum Ethereum [Metals / Crypto] 2.3810%
+  brent_last Brent Crude last day [Energies / Crude] 2.3810%
+  crude_w_mini WTI Crude (mini) [Energies / Crude] 2.3810%
+  gasoiline Gasoline [Energies / Oil products] 2.3810%
+  heatoil Heating Oil [Energies / Oil products] 2.3810%
+  aluminium Aluminium [Metals / Industrial] 1.5873%
+
+Skipped:
+  LIW 5-year US ERIS Swap: no price file in the source dataset
+  N1U 10-year US Swap: no price file in the source dataset
+  NIFTY Indian NIFTY: no price file in the source dataset
+  RY EUR/JPY: no price file in the source dataset
+  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series

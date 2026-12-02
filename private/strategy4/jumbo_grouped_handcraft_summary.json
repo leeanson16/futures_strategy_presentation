@@ -1,0 +1,258 @@
+{
+  "strategy": "Strategy four, jumbo portfolio, grouped handcrafted weights",
+  "method": "Seven asset classes with equal risk, then equal risk across similar groups and equal risk across instruments in each group (book page 142)",
+  "groups": [
+    {
+      "group": "Agricultural",
+      "risk_weight": 0.14285714285714285,
+      "instruments": 13,
+      "subgroups": [
+        {
+          "subgroup": "Commodity index",
+          "risk_weight": 0.047619047619047616,
+          "instruments": 1,
+          "instrument_weight": 0.047619047619047616
+        },
+        {
+          "subgroup": "Livestock and dairy",
+          "risk_weight": 0.047619047619047616,
+          "instruments": 4,
+          "instrument_weight": 0.011904761904761904
+        },
+        {
+          "subgroup": "Grains",
+          "risk_weight": 0.047619047619047616,
+          "instruments": 8,
+          "instrument_weight": 0.005952380952380952
+        }
+      ]
+    },
+    {
+      "group": "Bonds and interest rates",
+      "risk_weight": 0.14285714285714285,
+      "instruments": 19,
+      "subgroups": [
+        {
+          "subgroup": "US government",
+          "risk_weight": 0.03571428571428571,
+          "instruments": 7,
+          "instrument_weight": 0.00510204081632653
+        },
+        {
+          "subgroup": "Short-term interest rates",
+          "risk_weight": 0.03571428571428571,
+          "instruments": 1,
+          "instrument_weight": 0.03571428571428571
+        },
+        {
+          "subgroup": "Europe government",
+          "risk_weight": 0.03571428571428571,
+          "instruments": 8,
+          "instrument_weight": 0.004464285714285714
+        },
+        {
+          "subgroup": "Asia government",
+          "risk_weight": 0.03571428571428571,
+          "instruments": 3,
+          "instrument_weight": 0.011904761904761904
+        }
+      ]
+    },
+    {
+      "group": "Equity",
+      "risk_weight": 0.14285714285714285,
+      "instruments": 33,
+      "subgroups": [
+        {
+          "subgroup": "US indexes",
+          "risk_weight": 0.03571428571428571,
+          "instruments": 6,
+          "instrument_weight": 0.005952380952380952
+        },
+        {
+          "subgroup": "Europe indexes",
+          "risk_weight": 0.03571428571428571,
+          "instruments": 8,
+          "instrument_weight": 0.004464285714285714
+        },
+        {
+          "subgroup": "Europe sectors",
+          "risk_weight": 0.03571428571428571,
+          "instruments": 8,
+          "instrument_weight": 0.004464285714285714
+        },
+        {
+          "subgroup": "Asia indexes",
+          "risk_weight": 0.03571428571428571,
+          "instruments": 11,
+          "instrument_weight": 0.0032467532467532465
+        }
+      ]
+    },
+    {
+      "group": "FX",
+      "risk_weight": 0.14285714285714285,
+      "instruments": 16,
+      "subgroups": [
+        {
+          "subgroup": "Developed",
+          "risk_weight": 0.07142857142857142,
+          "instruments": 10,
+          "instrument_weight": 0.007142857142857143
+        },
+        {
+          "subgroup": "Emerging",
+          "risk_weight": 0.07142857142857142,
+          "instruments": 6,
+          "instrument_weight": 0.011904761904761904
+        }
+      ]
+    },
+    {
+      "group": "Metals",
+      "risk_weight": 0.14285714285714285,
+      "instruments": 9,
+      "subgroups": [
+        {
+          "subgroup": "Industrial",
+          "risk_weight": 0.047619047619047616,
+          "instruments": 3,
+          "instrument_weight": 0.015873015873015872
+        },
+        {
+          "subgroup": "Precious",
+          "risk_weight": 0.047619047619047616,
+          "instruments": 4,
+          "instrument_weight": 0.011904761904761904
+        },
+        {
+          "subgroup": "Crypto",
+          "risk_weight": 0.047619047619047616,
+          "instruments": 2,
+          "instrument_weight": 0.023809523809523808
+        }
+      ]
+    },
+    {
+      "group": "Energies",
+      "risk_weight": 0.14285714285714285,
+      "instruments": 5,
+      "subgroups": [
+        {
+          "subgroup": "Crude",
+          "risk_weight": 0.047619047619047616,
+          "instruments": 2,
+          "instrument_weight": 0.023809523809523808
+        },
+        {
+          "subgroup": "Oil products",
+          "risk_weight": 0.047619047619047616,
+          "instruments": 2,
+          "instrument_weight": 0.023809523809523808
+        },
+        {
+          "subgroup": "Natural gas",
+          "risk_weight": 0.047619047619047616,
+          "instruments": 1,
+          "instrument_weight": 0.047619047619047616
+        }
+      ]
+    },
+    {
+      "group": "Volatility",
+      "risk_weight": 0.14285714285714285,
+      "instruments": 2,
+      "subgroups": [
+        {
+          "subgroup": "Equity volatility",
+          "risk_weight": 0.14285714285714285,
+          "instruments": 2,
+          "instrument_weight": 0.07142857142857142
+        }
+      ]
+    }
+  ],
+  "enough_data_for_full_appendix_c": false,
+  "appendix_c_instruments": 102,
+  "instruments_run": 97,
+  "skipped": [
+    {
+      "market_code": "LIW",
+      "name": "5-year US ERIS Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "N1U",
+      "name": "10-year US Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "NIFTY",
+      "name": "Indian NIFTY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "RY",
+      "name": "EUR/JPY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "HH",
+      "name": "Gas last day",
+      "reason": "jumbo gas_last was removed and there is no separate shipped last-day gas series"
+    }
+  ],
+  "parameters": {
+    "capital": 50000000,
+    "risk_target_tau": 0.2,
+    "weights": "equal risk across seven asset classes, equal risk across similar groups, equal risk across instruments in a group",
+    "weight_sum": 1.0,
+    "idm_raw": 3.7595701415692266,
+    "idm_used": 2.5,
+    "idm_cap": 2.5,
+    "correlation_variance": 0.07074953933605552,
+    "costs": "not included; chapter 4 percentage returns are pre-cost"
+  },
+  "aggregate": {
+    "ann_mean": 0.03478830623925809,
+    "ann_std": 0.08989140316375685,
+    "sharpe_ratio": 0.3870037068604167,
+    "skew": -11.63408170601138,
+    "avg_drawdown": 0.1638836225331194,
+    "max_drawdown": 0.5358726715956181,
+    "quant_ratio_lower": 1.8195102884197691,
+    "quant_ratio_upper": 1.8195102884197691
+  },
+  "aggregate_windows": {
+    "from_2000": {
+      "sharpe_ratio": 0.589227030192493,
+      "ann_mean": 0.060484990906305346,
+      "ann_std": 0.10265141924420144,
+      "max_drawdown": 0.5358726715956181,
+      "rows": 7244
+    },
+    "from_2010": {
+      "sharpe_ratio": 0.21989877674035027,
+      "ann_mean": 0.023106603618246013,
+      "ann_std": 0.10507836360331181,
+      "max_drawdown": 0.5358726715956206,
+      "rows": 4574
+    },
+    "from_2015": {
+      "sharpe_ratio": 0.2977761657618352,
+      "ann_mean": 0.03375750252849058,
+      "ann_std": 0.11336536099900694,
+      "max_drawdown": 0.3399246441951381,
+      "rows": 3011
+    }
+  },
+  "data_notes": [
+    "Agricultural, bonds and interest rates, equity, FX, metals, energies, and volatility each receive equal risk.",
+    "Equity sectors are in the equity group.",
+    "Bitcoin and ether are a crypto group inside metals, because the instrument config places them in metals and they are not similar to gold or copper.",
+    "Inside an asset class, each similar group gets an equal share, and each instrument in that group gets an equal share.",
+    "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
+    "gas_last is omitted so shipped gas is not counted twice.",
+    "LIW, N1U, NIFTY, and RY have no source prices."
+  ]
+}
