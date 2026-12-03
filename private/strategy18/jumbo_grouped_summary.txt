@@ -1,0 +1,22 @@
+Strategy 18 jumbo portfolio, grouped handcrafted weights
+========================================================
+Sample: 2000-01-01 through 2021-12-31.
+Volatility instruments weight 5.4%. The other asset classes share the rest equally.
+Asset-class trend. Equal mix of EWMAC speeds 2, 4, 8, 16, 32, and 64 on the cumulative average normalised price of the handcraft asset class. Each forecast is divided by that instrument's own daily price volatility. FDM 1.26, cap +/-20, times the strategy 4 position divided by 10, then a 10% no-trade buffer. Profits use the adjusted price. Costs included, roll costs excluded.
+Enough for the full 102-market Appendix C book test: no.
+Ran 97 instruments. Skipped 5.
+Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
+
+With costs: Sharpe=1.3490, ann_mean=0.2165, ann_std=0.1605, max_drawdown=0.3233
+Before costs: Sharpe=1.3862, ann_mean=0.2224, ann_std=0.1604, max_drawdown=0.3150
+Long-only with costs: Sharpe=0.7731, ann_mean=0.0831, ann_std=0.1075, max_drawdown=0.5466
+Regression versus long-only: beta=0.1076, annual alpha=20.79%.
+Return rows: 6468, 2000-01-03 -> 2021-12-31
+From 2010 Sharpe=1.3567. From 2015 Sharpe=1.1685.
+
+Skipped:
+  LIW 5-year US ERIS Swap: no price file in the source dataset
+  N1U 10-year US Swap: no price file in the source dataset
+  NIFTY Indian NIFTY: no price file in the source dataset
+  RY EUR/JPY: no price file in the source dataset
+  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series
