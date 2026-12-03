@@ -1,10 +1,15 @@
 {
-  "strategy": "Strategy fifteen, jumbo portfolio, grouped handcrafted weights",
-  "method": "Strategy 4 grouped weights with volatility instruments fixed at 5.4%, then seasonally adjusted volatility-scaled carry, smoothed over 20 days, scaled by 30, and capped at +/-20. Rolls per year are inferred from priced-contract month changes. The seasonal pattern uses the whole sample. No buffer. Costs included, roll costs excluded.",
+  "strategy": "Strategy fifteen, chapter 15 seasonality set, grouped handcrafted weights",
+  "method": "Nearest-contract markets only, FX and metals excluded, at least three years of carry. No volatility instruments, so the 5.4% volatility slice is not reserved and the remaining asset classes share the weight equally. Seasonally adjusted volatility-scaled carry, smoothed over 20 days, scaled by 30, and capped at +/-20. The seasonal pattern uses the whole sample. No buffer. Costs included, roll costs excluded.",
   "enough_data_for_full_appendix_c": false,
   "appendix_c_instruments": 102,
-  "instruments_run": 97,
+  "instruments_run": 45,
   "skipped": [
+    {
+      "market_code": "Z3N",
+      "name": "3-year US",
+      "reason": "fewer than three years of carry"
+    },
     {
       "market_code": "LIW",
       "name": "5-year US ERIS Swap",
@@ -16,9 +21,104 @@
       "reason": "no price file in the source dataset"
     },
     {
+      "market_code": "GE",
+      "name": "Eurodollar",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "SXIP",
+      "name": "EU Insurance",
+      "reason": "fewer than three years of carry"
+    },
+    {
+      "market_code": "SXTP",
+      "name": "EU Travel",
+      "reason": "fewer than three years of carry"
+    },
+    {
+      "market_code": "M1MS",
+      "name": "MSCI Asia",
+      "reason": "fewer than three years of carry"
+    },
+    {
+      "market_code": "XIN01",
+      "name": "FTSE China H",
+      "reason": "fewer than three years of carry"
+    },
+    {
       "market_code": "NIFTY",
       "name": "Indian NIFTY",
       "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "KOSDQ150",
+      "name": "Korea KOSDAQ",
+      "reason": "fewer than three years of carry"
+    },
+    {
+      "market_code": "TWN",
+      "name": "FTSE Taiwan",
+      "reason": "fewer than three years of carry"
+    },
+    {
+      "market_code": "VIX",
+      "name": "VIX",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "V2TX",
+      "name": "VSTOXX",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "AUD",
+      "name": "AUD/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "CAD",
+      "name": "CAD/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "CHF",
+      "name": "CHF/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "EUR",
+      "name": "EUR/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "GBP",
+      "name": "GBP/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "JPY",
+      "name": "JPY/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "NOK",
+      "name": "NOK/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "NZD",
+      "name": "NZD/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "SEK",
+      "name": "SEK/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "RP",
+      "name": "EUR/GBP",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
     },
     {
       "market_code": "RY",
@@ -26,18 +126,179 @@
       "reason": "no price file in the source dataset"
     },
     {
+      "market_code": "BRE",
+      "name": "BRE/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "UC",
+      "name": "USD/Offshore CNH",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "SIR",
+      "name": "INR/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "MXP",
+      "name": "MXP/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "RUR",
+      "name": "RUR/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "SND",
+      "name": "USD/SGD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "ALI",
+      "name": "Aluminium",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "HG",
+      "name": "Copper",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "MGC",
+      "name": "Gold (micro)",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "SCI",
+      "name": "Iron",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "PA",
+      "name": "Palladium",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "PL",
+      "name": "Platinum",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "SI",
+      "name": "Silver",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "MBT",
+      "name": "Bitcoin (micro)",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "ETHUSDRR",
+      "name": "Ethereum",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "BZ",
+      "name": "Brent Crude last day",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "QM",
+      "name": "WTI Crude (mini)",
+      "reason": "priced contract is not the nearest"
+    },
+    {
       "market_code": "HH",
       "name": "Gas last day",
       "reason": "jumbo gas_last was removed and there is no separate shipped last-day gas series"
+    },
+    {
+      "market_code": "RB",
+      "name": "Gasoline",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "QG",
+      "name": "Henry Hub Gas (mini)",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "HO",
+      "name": "Heating Oil",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "CSC",
+      "name": "Cheese",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "ZC",
+      "name": "Corn",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "GF",
+      "name": "Feeder Cattle",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "HE",
+      "name": "Lean Hogs",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "LE",
+      "name": "Live Cattle",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "ZO",
+      "name": "Oats",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "KE",
+      "name": "Red Wheat",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "ZR",
+      "name": "Rice",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "ZS",
+      "name": "Soybeans",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "ZM",
+      "name": "Soybean Meal",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "ZL",
+      "name": "Soybean Oil",
+      "reason": "priced contract is not the nearest"
+    },
+    {
+      "market_code": "ZW",
+      "name": "Wheat",
+      "reason": "priced contract is not the nearest"
     }
   ],
   "parameters": {
     "capital": 50000000,
     "risk_target_tau": 0.2,
-    "idm_raw": 3.553020374329063,
-    "idm_used": 2.5,
+    "idm_raw": 2.1889596319235243,
+    "idm_used": 2.1889596319235243,
     "idm_cap": 2.5,
-    "volatility_weight": 0.054,
+    "volatility_weight": 0.0,
+    "universe": "nearest contract, no FX or metals, at least three years of carry",
     "carry_span": 20,
     "carry_forecast_scalar": 30,
     "rolls_per_year": "median annual count of priced-contract month changes, from 1 to 12",
@@ -47,53 +308,53 @@
     "costs": "instrument config cash cost, deflated with volatility; no roll costs"
   },
   "aggregate_with_costs": {
-    "ann_mean": 0.10034863393567493,
-    "ann_std": 0.0963093465570198,
-    "sharpe_ratio": 1.0419407619619108,
-    "skew": -0.2360887790817542,
-    "avg_drawdown": 0.059965240827292945,
-    "max_drawdown": 0.3373734161642239,
-    "quant_ratio_lower": 1.36466692485822,
-    "quant_ratio_upper": 1.36466692485822
+    "ann_mean": 0.0971941993926225,
+    "ann_std": 0.18466831095094852,
+    "sharpe_ratio": 0.5263176930146892,
+    "skew": 0.42115589046237445,
+    "avg_drawdown": 0.19566887800749994,
+    "max_drawdown": 1.05180067103583,
+    "quant_ratio_lower": 3.8409860998321492,
+    "quant_ratio_upper": 3.8409860998321492
   },
   "aggregate_precost": {
-    "ann_mean": 0.10268806556064357,
-    "ann_std": 0.0962955964755219,
-    "sharpe_ratio": 1.0663838152427523,
-    "skew": -0.23336961632334421,
-    "avg_drawdown": 0.05761930702174321,
-    "max_drawdown": 0.3295836681315025,
-    "quant_ratio_lower": 1.360385831318953,
-    "quant_ratio_upper": 1.360385831318953
+    "ann_mean": 0.10063874992871781,
+    "ann_std": 0.18465640557855162,
+    "sharpe_ratio": 0.545005463598211,
+    "skew": 0.42577771672784587,
+    "avg_drawdown": 0.18946098798170574,
+    "max_drawdown": 1.0270135718441344,
+    "quant_ratio_lower": 3.8371316472613484,
+    "quant_ratio_upper": 3.8371316472613484
   },
   "long_only_with_costs": {
-    "ann_mean": 0.08310065202278437,
-    "ann_std": 0.10749197866613842,
-    "sharpe_ratio": 0.7730870066211025,
-    "skew": -0.15938780927784432,
-    "avg_drawdown": 0.13507435129647388,
-    "max_drawdown": 0.5465927127175456,
-    "quant_ratio_lower": 1.3117715808964339,
-    "quant_ratio_upper": 1.3117715808964339
+    "ann_mean": 0.0695679333924193,
+    "ann_std": 0.1369306425230807,
+    "sharpe_ratio": 0.5080523402984332,
+    "skew": 0.29803407220813566,
+    "avg_drawdown": 0.08058995372388648,
+    "max_drawdown": 0.4434872976460441,
+    "quant_ratio_lower": 2.4416725442006424,
+    "quant_ratio_upper": 2.4416725442006424
   },
   "regression_vs_long_only": {
-    "beta": 0.038954168736637054,
-    "annual_alpha": 0.09716302680009518
+    "beta": 0.03626832524277575,
+    "annual_alpha": 0.0946854554755219
   },
   "aggregate_windows": {
     "from_2010": {
-      "sharpe_ratio": 0.8507804511879797,
-      "ann_mean": 0.0844258266648316,
-      "ann_std": 0.09923338805792299,
-      "max_drawdown": 0.33737341616421923,
-      "rows": 3782
+      "sharpe_ratio": 0.523652690065935,
+      "ann_mean": 0.11034779512182111,
+      "ann_std": 0.2107270662696812,
+      "max_drawdown": 1.0518006710358367,
+      "rows": 3750
     },
     "from_2015": {
-      "sharpe_ratio": 0.4265987465334917,
-      "ann_mean": 0.04470500019378724,
-      "ann_std": 0.10479402613593358,
-      "max_drawdown": 0.3373734161642193,
-      "rows": 2219
+      "sharpe_ratio": 0.22416705678392998,
+      "ann_mean": 0.04851849562750636,
+      "ann_std": 0.21643900903009286,
+      "max_drawdown": 1.0518006710358332,
+      "rows": 2188
     }
   }
 }

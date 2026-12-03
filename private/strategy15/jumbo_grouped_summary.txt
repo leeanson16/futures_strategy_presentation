@@ -1,22 +1,78 @@
-Strategy 15 jumbo portfolio, grouped handcrafted weights
-========================================================
+Strategy 15 chapter 15 seasonality set, grouped handcrafted weights
+==================================================================
 Sample: 2000-01-01 through 2021-12-31.
-Volatility instruments weight 5.4%. The other asset classes share the rest equally.
+Nearest contract only. FX and metals excluded. At least three years of carry.
+No volatility instruments, so the 5.4% volatility slice is not reserved. The asset classes in the set share the weight equally.
 Seasonally adjusted carry, smoothed over 20 days, scalar 30, cap +/-20, times the strategy 4 position divided by 10. No buffer. Rolls per year come from priced-contract month changes. Costs included, roll costs excluded.
 Enough for the full 102-market Appendix C book test: no.
-Ran 97 instruments. Skipped 5.
-Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
+Ran 45 instruments. Skipped 57.
+By asset class: Agricultural 1, Bonds and interest rates 17, Equity 27.
+The book reports 57 markets: 35 equities, 20 bonds, 1 agricultural, and 1 energy. This dataset has no energy that trades the nearest contract, and it is missing some equity and bond series the book counted.
+Capital 50,000,000, risk target 20%, IDM 2.189 (raw 2.189, cap 2.5).
+Asset-class weights: Agricultural 33.3%, Bonds and interest rates 33.3%, Equity 33.3%.
 
-With costs: Sharpe=1.0419, ann_mean=0.1003, ann_std=0.0963, max_drawdown=0.3374
-Before costs: Sharpe=1.0664, ann_mean=0.1027, ann_std=0.0963, max_drawdown=0.3296
-Long-only with costs: Sharpe=0.7731, ann_mean=0.0831, ann_std=0.1075, max_drawdown=0.5466
-Regression versus long-only: beta=0.0390, annual alpha=9.72%.
-Return rows: 6451, 2000-01-03 -> 2021-12-31
-From 2010 Sharpe=0.8508. From 2015 Sharpe=0.4266.
+With costs: Sharpe=0.5263, ann_mean=0.0972, ann_std=0.1847, max_drawdown=1.0518
+Before costs: Sharpe=0.5450, ann_mean=0.1006, ann_std=0.1847, max_drawdown=1.0270
+Long-only with costs: Sharpe=0.5081, ann_mean=0.0696, ann_std=0.1369, max_drawdown=0.4435
+Regression versus long-only: beta=0.0363, annual alpha=9.47%.
+Return rows: 6414, 2000-01-03 -> 2021-12-31
+From 2010 Sharpe=0.5237. From 2015 Sharpe=0.2242.
 
 Skipped:
+  Z3N 3-year US: fewer than three years of carry
   LIW 5-year US ERIS Swap: no price file in the source dataset
   N1U 10-year US Swap: no price file in the source dataset
+  GE Eurodollar: priced contract is not the nearest
+  SXIP EU Insurance: fewer than three years of carry
+  SXTP EU Travel: fewer than three years of carry
+  M1MS MSCI Asia: fewer than three years of carry
+  XIN01 FTSE China H: fewer than three years of carry
   NIFTY Indian NIFTY: no price file in the source dataset
+  KOSDQ150 Korea KOSDAQ: fewer than three years of carry
+  TWN FTSE Taiwan: fewer than three years of carry
+  VIX VIX: priced contract is not the nearest
+  V2TX VSTOXX: priced contract is not the nearest
+  AUD AUD/USD: FX and metals are excluded from the chapter 15 seasonality set
+  CAD CAD/USD: FX and metals are excluded from the chapter 15 seasonality set
+  CHF CHF/USD: FX and metals are excluded from the chapter 15 seasonality set
+  EUR EUR/USD: FX and metals are excluded from the chapter 15 seasonality set
+  GBP GBP/USD: FX and metals are excluded from the chapter 15 seasonality set
+  JPY JPY/USD: FX and metals are excluded from the chapter 15 seasonality set
+  NOK NOK/USD: FX and metals are excluded from the chapter 15 seasonality set
+  NZD NZD/USD: FX and metals are excluded from the chapter 15 seasonality set
+  SEK SEK/USD: FX and metals are excluded from the chapter 15 seasonality set
+  RP EUR/GBP: FX and metals are excluded from the chapter 15 seasonality set
   RY EUR/JPY: no price file in the source dataset
+  BRE BRE/USD: FX and metals are excluded from the chapter 15 seasonality set
+  UC USD/Offshore CNH: FX and metals are excluded from the chapter 15 seasonality set
+  SIR INR/USD: FX and metals are excluded from the chapter 15 seasonality set
+  MXP MXP/USD: FX and metals are excluded from the chapter 15 seasonality set
+  RUR RUR/USD: FX and metals are excluded from the chapter 15 seasonality set
+  SND USD/SGD: FX and metals are excluded from the chapter 15 seasonality set
+  ALI Aluminium: FX and metals are excluded from the chapter 15 seasonality set
+  HG Copper: FX and metals are excluded from the chapter 15 seasonality set
+  MGC Gold (micro): FX and metals are excluded from the chapter 15 seasonality set
+  SCI Iron: FX and metals are excluded from the chapter 15 seasonality set
+  PA Palladium: FX and metals are excluded from the chapter 15 seasonality set
+  PL Platinum: FX and metals are excluded from the chapter 15 seasonality set
+  SI Silver: FX and metals are excluded from the chapter 15 seasonality set
+  MBT Bitcoin (micro): FX and metals are excluded from the chapter 15 seasonality set
+  ETHUSDRR Ethereum: FX and metals are excluded from the chapter 15 seasonality set
+  BZ Brent Crude last day: priced contract is not the nearest
+  QM WTI Crude (mini): priced contract is not the nearest
   HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series
+  RB Gasoline: priced contract is not the nearest
+  QG Henry Hub Gas (mini): priced contract is not the nearest
+  HO Heating Oil: priced contract is not the nearest
+  CSC Cheese: priced contract is not the nearest
+  ZC Corn: priced contract is not the nearest
+  GF Feeder Cattle: priced contract is not the nearest
+  HE Lean Hogs: priced contract is not the nearest
+  LE Live Cattle: priced contract is not the nearest
+  ZO Oats: priced contract is not the nearest
+  KE Red Wheat: priced contract is not the nearest
+  ZR Rice: priced contract is not the nearest
+  ZS Soybeans: priced contract is not the nearest
+  ZM Soybean Meal: priced contract is not the nearest
+  ZL Soybean Oil: priced contract is not the nearest
+  ZW Wheat: priced contract is not the nearest

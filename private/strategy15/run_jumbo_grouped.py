@@ -1,15 +1,18 @@
 """
 Strategy 15 on the jumbo portfolio, using the strategy 4 grouped handcraft weights.
 
-Strategy 15 is seasonally adjusted carry. Volatility-adjusted carry has its
-average seasonal pattern removed and the pattern shifted by one roll added
-back. The result is smoothed over 20 days, multiplied by 30, and capped at
-±20. The position is that forecast times the strategy 4 size, divided by 10.
-Rolls per year are the median number of priced-contract month changes in a
-calendar year. Volatility instruments take 5.4% of instrument weight. Costs
-use the jumbo instrument config and exclude rolls, as in chapter15.py.
-Reported returns run from 2000-01-01 through 2021-12-31. Capital is
-$50,000,000 and the risk target is 20%.
+Strategy 15 is seasonally adjusted carry on the book's cut-down jumbo set:
+markets that trade the nearest contract, excluding FX and metals, with at
+least three years of carry. Volatility-adjusted carry has its average
+seasonal pattern removed and the pattern shifted by one roll added back. The
+result is smoothed over 20 days, multiplied by 30, and capped at ±20. The
+position is that forecast times the strategy 4 size, divided by 10. Rolls
+per year are the median number of priced-contract month changes in a calendar
+year. If a volatility instrument is in the set it takes 5.4% of instrument
+weight; this set has none, so that slice is not reserved. Costs use the jumbo
+instrument config and exclude rolls, as in chapter15.py. Reported returns run
+from 2000-01-01 through 2021-12-31. Capital is $50,000,000 and the risk
+target is 20%.
 """
 
 import json
@@ -52,6 +55,27 @@ chapter5.calculate_deflated_costs = _deflated_costs
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 CARRY_SPAN = 20
 CARRY_SCALAR = 30
+MIN_CARRY_YEARS = 3.0
+EXCLUDED_SEASONALITY_GROUPS = ("FX", "Metals")
+
+
+def trades_nearest_contract(carry):
+    # The priced contract is the nearest one when it expires before the carry contract.
+    price_contract = pd.to_numeric(carry["PRICE_CONTRACT"], errors="coerce")
+    carry_contract = pd.to_numeric(carry["CARRY_CONTRACT"], errors="coerce")
+    paired = pd.concat(
+        [price_contract.rename("price"), carry_contract.rename("carry")], axis=1
+    ).dropna()
+    if paired.empty:
+        return False
+    return bool((paired["price"] < paired["carry"]).mean() >= 0.5)
+
+
+def carry_history_years(carry):
+    both = carry.loc[: base.SAMPLE_END, ["PRICE", "CARRY"]].dropna()
+    if len(both) < 2:
+        return 0.0
+    return (both.index.max() - both.index.min()).days / 365.25
 
 
 def infer_rolls_per_year(carry):
@@ -182,6 +206,34 @@ def main():
                     market_code=row.market_code,
                     name=row.appendix_name,
                     reason="no carry file",
+                )
+            )
+            continue
+        if group in EXCLUDED_SEASONALITY_GROUPS:
+            skipped.append(
+                dict(
+                    market_code=row.market_code,
+                    name=row.appendix_name,
+                    reason="FX and metals are excluded from the chapter 15 seasonality set",
+                )
+            )
+            continue
+        if not trades_nearest_contract(carry):
+            skipped.append(
+                dict(
+                    market_code=row.market_code,
+                    name=row.appendix_name,
+                    reason="priced contract is not the nearest",
+                )
+            )
+            continue
+        history_years = carry_history_years(carry)
+        if history_years < MIN_CARRY_YEARS:
+            skipped.append(
+                dict(
+                    market_code=row.market_code,
+                    name=row.appendix_name,
+                    reason="fewer than three years of carry",
                 )
             )
             continue
@@ -389,8 +441,8 @@ def main():
         }
 
     summary = dict(
-        strategy="Strategy fifteen, jumbo portfolio, grouped handcrafted weights",
-        method="Strategy 4 grouped weights with volatility instruments fixed at 5.4%, then seasonally adjusted volatility-scaled carry, smoothed over 20 days, scaled by 30, and capped at +/-20. Rolls per year are inferred from priced-contract month changes. The seasonal pattern uses the whole sample. No buffer. Costs included, roll costs excluded.",
+        strategy="Strategy fifteen, chapter 15 seasonality set, grouped handcrafted weights",
+        method="Nearest-contract markets only, FX and metals excluded, at least three years of carry. No volatility instruments, so the 5.4% volatility slice is not reserved and the remaining asset classes share the weight equally. Seasonally adjusted volatility-scaled carry, smoothed over 20 days, scaled by 30, and capped at +/-20. The seasonal pattern uses the whole sample. No buffer. Costs included, roll costs excluded.",
         enough_data_for_full_appendix_c=False,
         appendix_c_instruments=102,
         instruments_run=len(per_instrument),
@@ -401,7 +453,8 @@ def main():
             idm_raw=raw_idm,
             idm_used=idm,
             idm_cap=base.IDM_CAP,
-            volatility_weight=base.VOLATILITY_WEIGHT,
+            volatility_weight=group_shares.get(base.VOLATILITY_GROUP, 0.0),
+            universe="nearest contract, no FX or metals, at least three years of carry",
             carry_span=CARRY_SPAN,
             carry_forecast_scalar=CARRY_SCALAR,
             rolls_per_year="median annual count of priced-contract month changes, from 1 to 12",
@@ -430,21 +483,31 @@ def main():
     )
 
     lines = [
-        "Strategy 15 jumbo portfolio, grouped handcrafted weights",
-        "========================================================",
+        "Strategy 15 chapter 15 seasonality set, grouped handcrafted weights",
+        "==================================================================",
         "Sample: 2000-01-01 through 2021-12-31.",
-        "Volatility instruments weight 5.4%. The other asset classes share the rest equally.",
+        "Nearest contract only. FX and metals excluded. At least three years of carry.",
+        "No volatility instruments, so the 5.4% volatility slice is not reserved. The asset classes in the set share the weight equally.",
         "Seasonally adjusted carry, smoothed over 20 days, scalar 30, cap +/-20, times the strategy 4 position divided by 10. No buffer. Rolls per year come from priced-contract month changes. Costs included, roll costs excluded.",
         "Enough for the full 102-market Appendix C book test: no.",
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
-        "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
+        "By asset class: %s."
+        % ", ".join(
+            "%s %d" % (group, sum(row["group"] == group for row in per_instrument))
+            for group in active_groups
+        ),
+        "The book reports 57 markets: 35 equities, 20 bonds, 1 agricultural, and 1 energy. This dataset has no energy that trades the nearest contract, and it is missing some equity and bond series the book counted.",
+        "Capital %s, risk target %.0f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (
             f"{base.CAPITAL:,.0f}",
             base.RISK_TARGET * 100,
-            base.VOLATILITY_WEIGHT * 100,
             idm,
             raw_idm,
             base.IDM_CAP,
+        ),
+        "Asset-class weights: %s."
+        % ", ".join(
+            "%s %.1f%%" % (group, 100.0 * group_shares[group]) for group in active_groups
         ),
         "",
         "With costs: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, max_drawdown=%.4f"
