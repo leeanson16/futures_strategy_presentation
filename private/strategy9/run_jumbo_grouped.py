@@ -1,15 +1,21 @@
 """
 Strategy 9 on the jumbo portfolio, using the strategy 4 grouped handcraft weights.
 
-Strategy 9 averages the capped EWMAC forecasts at speeds 16, 32, and 64, each
-with equal weight. The average is multiplied by the forecast diversification
-multiplier of 1.08 and clipped to ±20. The position is that forecast times the
-strategy 4 size, divided by 10. A no-trade buffer of 10% of the average
-position then holds the last trade while the optimal position stays inside
-that band. Volatility instruments take 5.4% of instrument weight. Costs use
-the jumbo instrument config and exclude rolls, as in chapter9.py. Reported
-returns run from 2000-01-01 through 2021-12-31. Capital is $50,000,000 and
-the risk target is 20%.
+Each market keeps the EWMAC speeds whose book turnover is still inside the
+cost limit. The limit is [0.15 - (cost per trade x rolls per year)] / cost
+per trade. Cost per trade is the cash cost divided by the annual price risk
+of one contract. Rolls per year are the median number of priced-contract
+changes. The book turnovers are 98.5, 50.2, 25.4, 13.2, 7.6, and 5.2 for
+speeds 2, 4, 8, 16, 32, and 64. A market that can trade all six uses equal
+weights and a forecast diversification multiplier of 1.26. Dropping the fast
+speeds uses 1.19, 1.13, 1.08, 1.03, or 1.00. Each kept forecast is capped at
+±20, the equal-weight average is multiplied by that multiplier, and the
+result is capped at ±20. The position is that forecast times the strategy 4
+size, divided by 10, then a 10% no-trade buffer. The seven asset classes,
+including volatility, share instrument weight equally. Trading costs are
+included. Roll costs are not in the profit. Reported returns run from
+2000-01-01 through 2021-12-31. Capital
+is $50,000,000 and the risk target is 20%.
 """
 
 import json
@@ -50,12 +56,70 @@ def _deflated_costs(stddev_series, cost_per_contract):
 chapter5.calculate_deflated_costs = _deflated_costs
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
-FAST_SPANS = [16, 32, 64]
+# Book turnover of each EWMAC, averaged across instruments.
+SPEED_TURNOVER = [(2, 98.5), (4, 50.2), (8, 25.4), (16, 13.2), (32, 7.6), (64, 5.2)]
+# Annual cost budget in Sharpe units. Rolls use the same cost as one trade.
+COST_BUDGET = 0.15
+FDM_BY_COUNT = {1: 1.0, 2: 1.03, 3: 1.08, 4: 1.13, 5: 1.19, 6: 1.26}
 
 
 def cash_cost_per_contract(per_block, percentage, per_trade, price, multiplier):
     # Scalar cash cost at the sample's last price. Chapter 5 then scales it with volatility.
     return float(per_block) + float(percentage) * float(price) * float(multiplier) + float(per_trade)
+
+
+def resolve_carry_path(stub):
+    if stub in base.SHIPPED_SUBSTITUTES:
+        stem = base.SHIPPED_SUBSTITUTES[stub][0].replace(".csv", "")
+        shipped = os.path.join(base.ROOT, "%s_carry.csv" % stem)
+        if os.path.exists(shipped):
+            return shipped
+    jumbo = os.path.join(base.JUMBO_PRICES, "%s_carry.csv" % stub)
+    if os.path.exists(jumbo):
+        return jumbo
+    return None
+
+
+def read_carry(path):
+    frame = pd.read_csv(path)
+    frame.index = pd.to_datetime(frame["index"], format="mixed")
+    frame = frame.sort_index()
+    frame = frame[~frame.index.duplicated(keep="last")]
+    frame = frame.loc[: base.SAMPLE_END]
+    if "PRICE_CONTRACT" not in frame.columns:
+        return None
+    return frame
+
+
+def infer_rolls_per_year(carry):
+    # Median number of times the priced contract month changes in a year.
+    if carry is None or "PRICE_CONTRACT" not in carry.columns:
+        return 4
+    contract = pd.to_numeric(carry["PRICE_CONTRACT"], errors="coerce").dropna()
+    if contract.empty:
+        return 4
+    month_id = contract.astype("int64") // 100
+    changed = month_id.ne(month_id.shift())
+    changed.iloc[0] = False
+    counts = changed.groupby(changed.index.year).sum()
+    if counts.empty:
+        return 4
+    rolls = int(round(float(counts.median())))
+    if rolls < 1:
+        return 1
+    if rolls > 12:
+        return 12
+    return rolls
+
+
+def affordable_spans(sr_cost, rolls_per_year):
+    # Turnover must be below the turnover that spends the 0.15 cost budget.
+    if sr_cost is None or not np.isfinite(sr_cost) or sr_cost <= 0:
+        kept = [span for span, _turnover in SPEED_TURNOVER]
+        return kept, None
+    max_turnover = (COST_BUDGET - sr_cost * rolls_per_year) / sr_cost
+    kept = [span for span, turnover in SPEED_TURNOVER if turnover < max_turnover]
+    return kept, max_turnover
 
 
 def buffer_position(optimal_position, average_position, buffer_size=0.10):
@@ -125,6 +189,8 @@ def main():
                 )
             )
             continue
+        carry_path = resolve_carry_path(stub)
+        carry = read_carry(carry_path) if carry_path else None
         frame = base.read_price_csv(path)
         usable = frame[["adjusted", "underlying"]].dropna()
         if len(usable) < base.MIN_ROWS:
@@ -145,6 +211,8 @@ def main():
                 multiplier=float(row.multiplier),
                 source=source,
                 frame=frame,
+                carry=carry,
+                rolls_per_year=infer_rolls_per_year(carry),
                 group=group,
                 costs=costs.loc[stub],
                 note=base.SHIPPED_SUBSTITUTES.get(stub, (None, None))[1],
@@ -201,7 +269,8 @@ def main():
     for item in prepared:
         by_group[item["group"]].append(item)
     active_groups = [group for group, members in by_group.items() if members]
-    group_shares = base.group_risk_shares(active_groups)
+    # Equal share for every asset class, including volatility.
+    group_shares = {group: 1.0 / len(active_groups) for group in active_groups}
 
     weights = {}
     for group in active_groups:
@@ -237,14 +306,12 @@ def main():
             multiplier=item["multiplier"],
             instrument_risk=item["risk"],
         )
-        optimal = calculate_position_with_multiple_trend_forecast_applied(
-            adjusted_price=item["frame"]["adjusted"],
-            average_position=average_position,
-            stdev_ann_perc=item["risk"],
-            fast_spans=FAST_SPANS,
-        )
-        position = buffer_position(optimal, average_position)
-        final_price = item["frame"]["underlying"].dropna().iloc[-1]
+        final_price = item["frame"]["underlying"].dropna()
+        final_price = final_price[final_price.index <= sample_end]
+        final_price = float(final_price.iloc[-1])
+        vol = item["risk"].dropna()
+        vol = vol[vol.index <= sample_end]
+        ann_vol = float(vol.iloc[-1])
         cost_scalar = cash_cost_per_contract(
             item["costs"].per_block_cost,
             item["costs"].percentage_cost,
@@ -252,6 +319,23 @@ def main():
             final_price,
             item["multiplier"],
         )
+        annual_risk = final_price * item["multiplier"] * ann_vol
+        sr_cost = cost_scalar / annual_risk if annual_risk > 0 else np.nan
+        spans, max_turnover = affordable_spans(sr_cost, item["rolls_per_year"])
+        item["spans"] = spans
+        item["fdm"] = FDM_BY_COUNT[len(spans)] if spans else None
+        item["sr_cost"] = None if not np.isfinite(sr_cost) else float(sr_cost)
+        item["max_turnover"] = None if max_turnover is None else float(max_turnover)
+        if spans:
+            optimal = calculate_position_with_multiple_trend_forecast_applied(
+                adjusted_price=item["frame"]["adjusted"],
+                average_position=average_position,
+                stdev_ann_perc=item["risk"],
+                fast_spans=spans,
+            )
+        else:
+            optimal = average_position * 0.0
+        position = buffer_position(optimal, average_position)
         perc = calculate_perc_returns_with_costs(
             position_contracts_held=position,
             adjusted_price=item["frame"]["adjusted"],
@@ -297,6 +381,12 @@ def main():
                 subgroup=item["subgroup"],
                 weight=weights[name],
                 cost_per_contract=cost_scalar,
+                sr_cost=item["sr_cost"],
+                rolls_per_year=item["rolls_per_year"],
+                max_turnover=item["max_turnover"],
+                fast_spans=" ".join(str(span) for span in item["spans"]),
+                rule_count=len(item["spans"]),
+                forecast_diversification_multiplier=item["fdm"],
                 long_fraction=long_fraction,
                 short_fraction=short_fraction,
                 rows=int(perc.dropna().shape[0]),
@@ -338,7 +428,7 @@ def main():
 
     summary = dict(
         strategy="Strategy nine, jumbo portfolio, grouped handcrafted weights",
-        method="Strategy 4 grouped weights with volatility instruments fixed at 5.4%, then an equal mix of capped EWMAC(16, 64), EWMAC(32, 128), and EWMAC(64, 256) forecasts, scaled by an FDM of 1.08 and a 10% no-trade buffer. Costs included, rolls excluded.",
+        method="Grouped handcraft with equal weight on every asset class, including volatility. Each market keeps the EWMAC speeds whose book turnover is below [0.15 - cost per trade x rolls per year] / cost per trade. Equal weights and the matching FDM: 1.26, 1.19, 1.13, 1.08, 1.03, or 1.00. Cap +/-20, 10% buffer. Trading costs included, roll costs excluded from profit.",
         enough_data_for_full_appendix_c=False,
         appendix_c_instruments=102,
         instruments_run=len(per_instrument),
@@ -349,9 +439,14 @@ def main():
             idm_raw=raw_idm,
             idm_used=idm,
             idm_cap=base.IDM_CAP,
-            volatility_weight=base.VOLATILITY_WEIGHT,
-            fast_spans=FAST_SPANS,
-            forecast_diversification_multiplier=1.08,
+            volatility_weight="equal asset class share",
+            speed_turnover=SPEED_TURNOVER,
+            cost_budget=COST_BUDGET,
+            fdm_by_rule_count=FDM_BY_COUNT,
+            rule_counts={
+                str(count): int((pd.DataFrame(per_instrument)["rule_count"] == count).sum())
+                for count in range(0, 7)
+            },
             buffer=0.10,
             sample_start=str(sample_start.date()),
             sample_end=str(sample_end.date()),
@@ -380,15 +475,16 @@ def main():
         "Strategy 9 jumbo portfolio, grouped handcrafted weights",
         "=======================================================",
         "Sample: 2000-01-01 through 2021-12-31.",
-        "Volatility instruments weight 5.4%. The other asset classes share the rest equally.",
-        "Equal mix of EWMAC(16, 64), EWMAC(32, 128), and EWMAC(64, 256), FDM 1.08, cap +/-20, times the strategy 4 position divided by 10, then a 10% no-trade buffer. Costs included, rolls excluded.",
+        "Every asset class, including volatility, gets an equal share of instrument weight.",
+        "Each market keeps EWMAC speeds whose book turnover is below the 0.15 cost budget after rolls. Weights are equal. FDM is 1.26, 1.19, 1.13, 1.08, 1.03, or 1.00 for six down to one speed. Cap +/-20, then a 10% no-trade buffer. Trading costs included. Roll costs are not in the profit.",
         "Enough for the full 102-market Appendix C book test: no.",
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
-        "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
+        "Speeds kept: six %d, five %d, four %d, three %d, two %d, one %d, none %d."
+        % tuple(summary["parameters"]["rule_counts"][str(count)] for count in range(6, -1, -1)),
+        "Capital %s, risk target %.0f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (
             f"{base.CAPITAL:,.0f}",
             base.RISK_TARGET * 100,
-            base.VOLATILITY_WEIGHT * 100,
             idm,
             raw_idm,
             base.IDM_CAP,
