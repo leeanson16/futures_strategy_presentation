@@ -1,0 +1,22 @@
+Trend 60%, carry 35%, value 5%, jumbo portfolio
+===============================================
+Sample: 2000-01-01 through 2021-12-31.
+Volatility instruments weight 5.4%. The other asset classes share the rest equally.
+EWMAC trend 60%, carry 35%, value 5%. Variations inside trend and carry are equal weight if their turnover is inside the 0.15 cost budget. Value is the five-year relative mean-reversion rule. Cap +/-20, general FDM by rule count, then a 10% no-trade buffer. Costs included, rolls excluded.
+Enough for the full 102-market Appendix C book test: no.
+Ran 97 instruments. Skipped 5.
+Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
+
+With costs: Sharpe=1.0161, ann_mean=0.1034, ann_std=0.1017, max_drawdown=0.2434
+Before costs: Sharpe=1.0372, ann_mean=0.1055, ann_std=0.1017, max_drawdown=0.2402
+Long-only with costs: Sharpe=0.7731, ann_mean=0.0831, ann_std=0.1075, max_drawdown=0.5466
+Regression versus long-only: beta=0.0284, annual alpha=10.11%.
+Return rows: 6468, 2000-01-03 -> 2021-12-31
+From 2010 Sharpe=0.8855. From 2015 Sharpe=0.5511.
+
+Skipped:
+  LIW 5-year US ERIS Swap: no price file in the source dataset
+  N1U 10-year US Swap: no price file in the source dataset
+  NIFTY Indian NIFTY: no price file in the source dataset
+  RY EUR/JPY: no price file in the source dataset
+  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series
