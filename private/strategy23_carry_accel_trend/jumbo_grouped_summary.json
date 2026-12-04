@@ -1,0 +1,167 @@
+{
+  "strategy": "Carry, acceleration and trend, jumbo portfolio, grouped handcrafted weights",
+  "method": "Strategy 4 grouped weights with volatility instruments fixed at 5.4%. Carry gets 40%. EWMAC and acceleration share the other 60%, 30% each, and a family that is too expensive is dropped before the rest is scaled back to 100%. Inside a family the weight is equal across variations under the 0.15 cost budget. Each variation is capped at +/-20, then the general FDM for the rule count is applied and the mix is capped at +/-20. 10% buffer. Costs included, rolls excluded.",
+  "enough_data_for_full_appendix_c": false,
+  "appendix_c_instruments": 102,
+  "instruments_run": 97,
+  "skipped": [
+    {
+      "market_code": "LIW",
+      "name": "5-year US ERIS Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "N1U",
+      "name": "10-year US Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "NIFTY",
+      "name": "Indian NIFTY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "RY",
+      "name": "EUR/JPY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "HH",
+      "name": "Gas last day",
+      "reason": "jumbo gas_last was removed and there is no separate shipped last-day gas series"
+    }
+  ],
+  "parameters": {
+    "capital": 50000000,
+    "risk_target_tau": 0.2,
+    "idm_raw": 3.553020374329063,
+    "idm_used": 2.5,
+    "idm_cap": 2.5,
+    "volatility_weight": 0.054,
+    "divergent_weight": 0.6,
+    "carry_weight": 0.4,
+    "ewmac_turnover": [
+      [
+        2,
+        98.5
+      ],
+      [
+        4,
+        50.2
+      ],
+      [
+        8,
+        25.4
+      ],
+      [
+        16,
+        13.2
+      ],
+      [
+        32,
+        7.6
+      ],
+      [
+        64,
+        5.2
+      ]
+    ],
+    "carry_turnover": [
+      [
+        5,
+        5.75
+      ],
+      [
+        20,
+        3.12
+      ],
+      [
+        60,
+        1.82
+      ],
+      [
+        120,
+        1.22
+      ]
+    ],
+    "acceleration_turnover": {
+      "8": 62.788850270409185,
+      "16": 34.21854586065772,
+      "32": 21.327621027819514,
+      "64": 15.290452694329936
+    },
+    "accelerations": [
+      {
+        "fast_span": 8,
+        "scalar": 1.87
+      },
+      {
+        "fast_span": 16,
+        "scalar": 1.91
+      },
+      {
+        "fast_span": 32,
+        "scalar": 1.98
+      },
+      {
+        "fast_span": 64,
+        "scalar": 2.05
+      }
+    ],
+    "cost_budget": 0.15,
+    "buffer": 0.1,
+    "sample_start": "2000-01-01",
+    "sample_end": "2021-12-31",
+    "costs": "instrument config cash cost, deflated with volatility; no roll costs"
+  },
+  "aggregate_with_costs": {
+    "ann_mean": 0.09760982010405496,
+    "ann_std": 0.09671565799081668,
+    "sharpe_ratio": 1.009245267331203,
+    "skew": 0.07773208012251293,
+    "avg_drawdown": 0.05099521922296853,
+    "max_drawdown": 0.21858625761196748,
+    "quant_ratio_lower": 1.7351834559263644,
+    "quant_ratio_upper": 1.7351834559263644
+  },
+  "aggregate_precost": {
+    "ann_mean": 0.09972012027543181,
+    "ann_std": 0.09669350616574639,
+    "sharpe_ratio": 1.0313011103816774,
+    "skew": 0.08090849313517193,
+    "avg_drawdown": 0.04986695681780925,
+    "max_drawdown": 0.21541797963127607,
+    "quant_ratio_lower": 1.7247551570440944,
+    "quant_ratio_upper": 1.7247551570440944
+  },
+  "long_only_with_costs": {
+    "ann_mean": 0.08310065202278437,
+    "ann_std": 0.10749197866613842,
+    "sharpe_ratio": 0.7730870066211025,
+    "skew": -0.15938780927784432,
+    "avg_drawdown": 0.13507435129647388,
+    "max_drawdown": 0.5465927127175456,
+    "quant_ratio_lower": 1.3117715808964339,
+    "quant_ratio_upper": 1.3117715808964339
+  },
+  "regression_vs_long_only": {
+    "beta": -0.019568638656298272,
+    "annual_alpha": 0.09934315197739413
+  },
+  "aggregate_windows": {
+    "from_2010": {
+      "sharpe_ratio": 0.8522140145982248,
+      "ann_mean": 0.08395790568844952,
+      "ann_std": 0.09851739615902863,
+      "max_drawdown": 0.21858625761196626,
+      "rows": 3798
+    },
+    "from_2015": {
+      "sharpe_ratio": 0.5238123050100929,
+      "ann_mean": 0.05581856034006476,
+      "ann_std": 0.10656214030517905,
+      "max_drawdown": 0.2185862576119664,
+      "rows": 2235
+    }
+  }
+}

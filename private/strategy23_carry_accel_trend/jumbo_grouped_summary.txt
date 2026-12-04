@@ -1,0 +1,23 @@
+Carry, acceleration and trend, jumbo portfolio
+===============================================
+Sample: 2000-01-01 through 2021-12-31.
+Volatility instruments weight 5.4%. The other asset classes share the rest equally.
+Carry 40%. EWMAC and acceleration share 60%, 30% each. Variations inside a family are equal weight if their turnover is inside the 0.15 cost budget. Cap +/-20, general FDM by rule count, then a 10% no-trade buffer. Costs included, rolls excluded.
+Acceleration forecast turnover: 8=62.79, 16=34.22, 32=21.33, 64=15.29.
+Enough for the full 102-market Appendix C book test: no.
+Ran 97 instruments. Skipped 5.
+Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
+
+With costs: Sharpe=1.0092, ann_mean=0.0976, ann_std=0.0967, max_drawdown=0.2186
+Before costs: Sharpe=1.0313, ann_mean=0.0997, ann_std=0.0967, max_drawdown=0.2154
+Long-only with costs: Sharpe=0.7731, ann_mean=0.0831, ann_std=0.1075, max_drawdown=0.5466
+Regression versus long-only: beta=-0.0196, annual alpha=9.93%.
+Return rows: 6468, 2000-01-03 -> 2021-12-31
+From 2010 Sharpe=0.8522. From 2015 Sharpe=0.5238.
+
+Skipped:
+  LIW 5-year US ERIS Swap: no price file in the source dataset
+  N1U 10-year US Swap: no price file in the source dataset
+  NIFTY Indian NIFTY: no price file in the source dataset
+  RY EUR/JPY: no price file in the source dataset
+  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series
