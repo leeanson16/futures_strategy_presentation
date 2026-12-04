@@ -1,0 +1,122 @@
+{
+  "strategy": "Strategy twenty-one, jumbo portfolio, grouped handcrafted weights",
+  "method": "Strategy 4 grouped weights with volatility instruments fixed at 5.4%. Breakout horizons 10, 20, 40, 80, 160, and 320, scalars 0.60, 0.67, 0.70, 0.73, 0.74, and 0.74. Each forecast capped at +/-20, equal weights, diversification multiplier 1.33, then capped at +/-20. Forecast times the strategy 4 position divided by 10, then a 10% buffer. Costs included, rolls excluded.",
+  "enough_data_for_full_appendix_c": false,
+  "appendix_c_instruments": 102,
+  "instruments_run": 97,
+  "skipped": [
+    {
+      "market_code": "LIW",
+      "name": "5-year US ERIS Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "N1U",
+      "name": "10-year US Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "NIFTY",
+      "name": "Indian NIFTY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "RY",
+      "name": "EUR/JPY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "HH",
+      "name": "Gas last day",
+      "reason": "jumbo gas_last was removed and there is no separate shipped last-day gas series"
+    }
+  ],
+  "parameters": {
+    "capital": 50000000,
+    "risk_target_tau": 0.2,
+    "idm_raw": 3.553020374329063,
+    "idm_used": 2.5,
+    "idm_cap": 2.5,
+    "volatility_weight": 0.054,
+    "breakouts": [
+      {
+        "horizon": 10,
+        "scalar": 0.6
+      },
+      {
+        "horizon": 20,
+        "scalar": 0.67
+      },
+      {
+        "horizon": 40,
+        "scalar": 0.7
+      },
+      {
+        "horizon": 80,
+        "scalar": 0.73
+      },
+      {
+        "horizon": 160,
+        "scalar": 0.74
+      },
+      {
+        "horizon": 320,
+        "scalar": 0.74
+      }
+    ],
+    "forecast_diversification_multiplier": 1.33,
+    "sample_start": "2000-01-01",
+    "sample_end": "2021-12-31",
+    "costs": "instrument config cash cost, deflated with volatility; no roll costs"
+  },
+  "aggregate_with_costs": {
+    "ann_mean": 0.09616833339205655,
+    "ann_std": 0.09478170841968121,
+    "sharpe_ratio": 1.014629668482399,
+    "skew": 0.32289903363249906,
+    "avg_drawdown": 0.053804825487455805,
+    "max_drawdown": 0.19315390691642187,
+    "quant_ratio_lower": 1.7984573356526552,
+    "quant_ratio_upper": 1.7984573356526552
+  },
+  "aggregate_precost": {
+    "ann_mean": 0.09875292717864986,
+    "ann_std": 0.09475992958265016,
+    "sharpe_ratio": 1.0421380388692352,
+    "skew": 0.3260954416748,
+    "avg_drawdown": 0.052334940959420956,
+    "max_drawdown": 0.18947997607560052,
+    "quant_ratio_lower": 1.7914173828177469,
+    "quant_ratio_upper": 1.7914173828177469
+  },
+  "long_only_with_costs": {
+    "ann_mean": 0.08310065202278437,
+    "ann_std": 0.10749197866613842,
+    "sharpe_ratio": 0.7730870066211025,
+    "skew": -0.15938780927784432,
+    "avg_drawdown": 0.13507435129647388,
+    "max_drawdown": 0.5465927127175456,
+    "quant_ratio_lower": 1.3117715808964339,
+    "quant_ratio_upper": 1.3117715808964339
+  },
+  "regression_vs_long_only": {
+    "beta": 0.09793609596346052,
+    "annual_alpha": 0.08811154609052765
+  },
+  "aggregate_windows": {
+    "from_2010": {
+      "sharpe_ratio": 0.9428858785799378,
+      "ann_mean": 0.09128889442786273,
+      "ann_std": 0.09681860392834726,
+      "max_drawdown": 0.19315390691642342,
+      "rows": 3798
+    },
+    "from_2015": {
+      "sharpe_ratio": 0.7799613769630006,
+      "ann_mean": 0.08148713827198664,
+      "ann_std": 0.10447586339374877,
+      "max_drawdown": 0.19315390691642265,
+      "rows": 2235
+    }
+  }
+}
