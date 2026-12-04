@@ -2,17 +2,17 @@ Strategy 19 jumbo portfolio, grouped handcrafted weights
 ========================================================
 Sample: 2000-01-01 through 2021-12-31.
 Volatility instruments weight 5.4%. The other asset classes share the rest equally.
-Cross-sectional trend. Equal mix of EWMAC speeds 2, 4, 8, 16, 32, and 64 on the instrument normalised price minus its handcraft asset-class price. Each forecast is divided by that instrument's own daily price volatility. FDM 1.26, cap +/-20, times the strategy 4 position divided by 10, then a 10% no-trade buffer. Profits use the adjusted price. Costs included, roll costs excluded.
+Cross-sectional momentum. Average relative outperformance over horizons 5, 10, 20, 40, 80, and 160 days, smoothed with spans 2, 3, 5, 10, 20, and 40. Scalars 5: 0.27, 10: 0.41, 20: 0.60, 40: 0.85, 80: 1.19, 160: 1.65. Equal weights, FDM 1.26, cap +/-20, times the strategy 4 position divided by 10, then a 10% no-trade buffer. Profits use the adjusted price. Costs included, roll costs excluded.
 Enough for the full 102-market Appendix C book test: no.
 Ran 97 instruments. Skipped 5.
 Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
 
-With costs: Sharpe=-0.6918, ann_mean=-0.0642, ann_std=0.0928, max_drawdown=1.7402
-Before costs: Sharpe=-0.6179, ann_mean=-0.0573, ann_std=0.0928, max_drawdown=1.5800
+With costs: Sharpe=-0.2841, ann_mean=-0.0133, ann_std=0.0469, max_drawdown=0.4670
+Before costs: Sharpe=-0.2369, ann_mean=-0.0111, ann_std=0.0469, max_drawdown=0.4222
 Long-only with costs: Sharpe=0.7731, ann_mean=0.0831, ann_std=0.1075, max_drawdown=0.5466
-Regression versus long-only: beta=-0.0501, annual alpha=-6.01%.
+Regression versus long-only: beta=-0.0605, annual alpha=-0.83%.
 Return rows: 6468, 2000-01-03 -> 2021-12-31
-From 2010 Sharpe=-0.8245. From 2015 Sharpe=-1.0159.
+From 2010 Sharpe=-0.3450. From 2015 Sharpe=-0.4615.
 
 Skipped:
   LIW 5-year US ERIS Swap: no price file in the source dataset

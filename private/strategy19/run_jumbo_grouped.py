@@ -6,14 +6,19 @@ Each instrument's normalised price is the cumulative 100 times its price
 change divided by its daily price volatility. The asset-class price is the
 cumulative average of those normalised changes inside one of the seven
 handcraft groups. The relative price is the instrument's normalised price
-minus that asset-class price. The forecast is an equal mix of EWMAC speeds
-2, 4, 8, 16, 32, and 64 on the relative price, divided by the instrument's
-own daily price volatility, scaled by 1.26, and capped at ±20. The position
-is that forecast times the strategy 4 size, divided by 10, then a 10%
-no-trade buffer. Profits use the adjusted futures price. Volatility
-instruments take 5.4% of instrument weight. Costs use the jumbo instrument
-config and exclude rolls. Reported returns run from 2000-01-01 through
-2021-12-31. Capital is $50,000,000 and the risk target is 20%.
+minus that asset-class price. For a horizon of H days the raw forecast is
+the average outperformance, (relative price minus its value H days ago)
+divided by H. That estimate is smoothed with an exponentially weighted
+moving average. The six horizons are 5, 10, 20, 40, 80, and 160 business
+days, smoothed with spans 2, 3, 5, 10, 20, and 40. Each smoothed forecast
+is multiplied by a fixed scalar so its pooled standard deviation is 10,
+capped at ±20, and the six are averaged with equal weights and an FDM of
+1.26, then capped at ±20. The position is that forecast times the strategy
+4 size, divided by 10, then a 10% no-trade buffer. Profits use the adjusted
+futures price. Volatility instruments take 5.4% of instrument weight. Costs
+use the jumbo instrument config and exclude rolls. Reported returns run
+from 2000-01-01 through 2021-12-31. Capital is $50,000,000 and the risk
+target is 20%.
 """
 
 import json
@@ -36,7 +41,6 @@ from chapter3 import calculate_perc_returns, calculate_position_series_given_var
 from chapter4_static_instrument_selection import div_multiplier_from_np
 from chapter5 import calculate_perc_returns_with_costs
 from chapter8 import apply_buffer_single_period
-from chapter5 import ewmac
 from chapter17 import calculate_normalised_price
 from chapter18 import get_normalised_price_for_asset_class
 from chapter19 import relative_price_for_instrument
@@ -57,19 +61,37 @@ def _deflated_costs(stddev_series, cost_per_contract):
 chapter5.calculate_deflated_costs = _deflated_costs
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
-FAST_SPANS = [2, 4, 8, 16, 32, 64]
-FORECAST_SCALAR = {64: 1.91, 32: 2.79, 16: 4.1, 8: 5.95, 4: 8.53, 2: 12.1}
-# Strategy nineteen sheet: six equal forecast weights and an FDM of 1.26.
+# Horizon in business days, and the EWMA span that smooths that horizon.
+HORIZONS = [(5, 2), (10, 3), (20, 5), (40, 10), (80, 20), (160, 40)]
+# Six equal forecast weights. Same FDM the strategy nineteen sheet uses for six rules.
 FORECAST_DIVERSIFICATION_MULTIPLIER = 1.26
 
 
-def forecast_for_instrument(ewmacs, stdev, average_position):
-    # EWMAC of this instrument's gap from its asset class. The denominator is its own vol.
-    daily_vol = stdev.daily_risk_price_terms()
+def average_outperformance(relative_price, horizon, smooth):
+    # Average daily gap from the asset class over the last H days, then smoothed.
+    raw = (relative_price - relative_price.shift(horizon)) / float(horizon)
+    return raw.ewm(span=smooth, min_periods=1).mean()
+
+
+def forecast_scalars(rules_by_instrument):
+    # One scalar per horizon, pooled across markets, so the forecast std is 10.
+    scalars = {}
+    for horizon, _smooth in HORIZONS:
+        values = [
+            rules[horizon].dropna().to_numpy()
+            for rules in rules_by_instrument.values()
+            if rules[horizon].notna().any()
+        ]
+        pooled = np.concatenate(values)
+        sigma = float(np.std(pooled, ddof=1))
+        scalars[horizon] = 10.0 / sigma
+    return scalars
+
+
+def forecast_for_instrument(rules, scalars, average_position):
     scaled = []
-    for span in FAST_SPANS:
-        risk_adjusted = ewmacs[span] / daily_vol
-        scaled.append((risk_adjusted * FORECAST_SCALAR[span]).clip(-20, 20))
+    for horizon, _smooth in HORIZONS:
+        scaled.append((rules[horizon] * scalars[horizon]).clip(-20, 20))
     average = pd.concat(scaled, axis=1).mean(axis=1)
     capped = (average * FORECAST_DIVERSIFICATION_MULTIPLIER).clip(-20, 20)
     return capped.reindex(average_position.index) * average_position / 10
@@ -292,7 +314,7 @@ def main():
             instrument_risk=item["risk"],
         )
         groupings.setdefault(item["group"], []).append(item["stub"])
-    relative_ewmac = {}
+    relative_rules = {}
     for group in groupings:
         asset_class_price = get_normalised_price_for_asset_class(
             asset_class=group,
@@ -306,12 +328,13 @@ def main():
                 normalised_price_dict=normalised_prices,
                 asset_class_price_dict=asset_class_prices,
             )
-            relative_ewmac[stub] = dict(
+            relative_rules[stub] = dict(
                 [
-                    (span, ewmac(relative_price, fast_span=span, slow_span=span * 4))
-                    for span in FAST_SPANS
+                    (horizon, average_outperformance(relative_price, horizon, smooth))
+                    for horizon, smooth in HORIZONS
                 ]
             )
+    scalars = forecast_scalars(relative_rules)
     perc_returns = {}
     precost_returns = {}
     long_only_returns = {}
@@ -325,8 +348,7 @@ def main():
             multiplier=item["multiplier"],
             instrument_risk=item["risk"],
         )
-        forecast = relative_ewmac[name]
-        optimal = forecast_for_instrument(forecast, item["risk"], average_position)
+        optimal = forecast_for_instrument(relative_rules[name], scalars, average_position)
         position = buffer_position(optimal, average_position)
         final_price = item["frame"]["underlying"].dropna().iloc[-1]
         cost_scalar = cash_cost_per_contract(
@@ -422,7 +444,7 @@ def main():
 
     summary = dict(
         strategy="Strategy nineteen, jumbo portfolio, grouped handcrafted weights",
-        method="Strategy 4 grouped weights with volatility instruments fixed at 5.4%. Cross-sectional trend: equal mix of EWMAC speeds 2, 4, 8, 16, 32, and 64 on the instrument normalised price minus its handcraft asset-class price, scaled by the instrument's own daily price volatility, FDM 1.26, 10% buffer. Profits use the adjusted price. Costs included, roll costs excluded.",
+        method="Strategy 4 grouped weights with volatility instruments fixed at 5.4%. Cross-sectional momentum: average relative outperformance over horizons 5, 10, 20, 40, 80, and 160 days, smoothed with spans 2, 3, 5, 10, 20, and 40. Each horizon is scaled so its pooled forecast standard deviation is 10. Equal weights, FDM 1.26, 10% buffer. Profits use the adjusted price. Costs included, roll costs excluded.",
         enough_data_for_full_appendix_c=False,
         appendix_c_instruments=102,
         instruments_run=len(per_instrument),
@@ -434,9 +456,9 @@ def main():
             idm_used=idm,
             idm_cap=base.IDM_CAP,
             volatility_weight=base.VOLATILITY_WEIGHT,
-            fast_spans=FAST_SPANS,
+            horizons=[{"horizon": horizon, "smooth": smooth, "scalar": scalars[horizon]} for horizon, smooth in HORIZONS],
             trend_price="relative normalised price within the asset class",
-            forecast_scaling="instrument daily price volatility",
+            forecast_scaling="scalar so pooled standard deviation of each smoothed horizon is 10",
             forecast_diversification_multiplier=FORECAST_DIVERSIFICATION_MULTIPLIER,
             buffer=0.10,
             sample_start=str(sample_start.date()),
@@ -467,8 +489,11 @@ def main():
         "========================================================",
         "Sample: 2000-01-01 through 2021-12-31.",
         "Volatility instruments weight 5.4%. The other asset classes share the rest equally.",
-        "Cross-sectional trend. Equal mix of EWMAC speeds 2, 4, 8, 16, 32, and 64 on the instrument normalised price minus its handcraft asset-class price. Each forecast is divided by that instrument's own daily price volatility. FDM %.2f, cap +/-20, times the strategy 4 position divided by 10, then a 10%% no-trade buffer. Profits use the adjusted price. Costs included, roll costs excluded."
-        % FORECAST_DIVERSIFICATION_MULTIPLIER,
+        "Cross-sectional momentum. Average relative outperformance over horizons 5, 10, 20, 40, 80, and 160 days, smoothed with spans 2, 3, 5, 10, 20, and 40. Scalars %s. Equal weights, FDM %.2f, cap +/-20, times the strategy 4 position divided by 10, then a 10%% no-trade buffer. Profits use the adjusted price. Costs included, roll costs excluded."
+        % (
+            ", ".join("%d: %.2f" % (horizon, scalars[horizon]) for horizon, _smooth in HORIZONS),
+            FORECAST_DIVERSIFICATION_MULTIPLIER,
+        ),
         "Enough for the full 102-market Appendix C book test: no.",
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
