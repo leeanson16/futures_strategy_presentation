@@ -1,0 +1,133 @@
+{
+  "strategy": "Diversified carry and trend, jumbo portfolio, grouped handcrafted weights",
+  "method": "Strategy 4 grouped weights with volatility instruments fixed at 5.4%. Equal mix of carry spans 5, 20, 60, and 120 and EWMAC 16, 32, and 64, FDM 1.29, cap +/-20, times the strategy 4 position divided by 10. Positions are fractional, so the book keeps a weight in every live instrument. Costs included, rolls excluded.",
+  "enough_data_for_full_appendix_c": false,
+  "appendix_c_instruments": 102,
+  "instruments_run": 97,
+  "skipped": [
+    {
+      "market_code": "LIW",
+      "name": "5-year US ERIS Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "N1U",
+      "name": "10-year US Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "NIFTY",
+      "name": "Indian NIFTY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "RY",
+      "name": "EUR/JPY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "HH",
+      "name": "Gas last day",
+      "reason": "jumbo gas_last was removed and there is no separate shipped last-day gas series"
+    }
+  ],
+  "parameters": {
+    "capital": 50000000,
+    "risk_target_tau": 0.2,
+    "idm_raw": 3.553020374329063,
+    "idm_used": 2.5,
+    "idm_cap": 2.5,
+    "volatility_weight": 0.054,
+    "rules": [
+      {
+        "function": "carry",
+        "span": 5
+      },
+      {
+        "function": "carry",
+        "span": 20
+      },
+      {
+        "function": "carry",
+        "span": 60
+      },
+      {
+        "function": "carry",
+        "span": 120
+      },
+      {
+        "function": "ewmac",
+        "fast_span": 16
+      },
+      {
+        "function": "ewmac",
+        "fast_span": 32
+      },
+      {
+        "function": "ewmac",
+        "fast_span": 64
+      }
+    ],
+    "forecast_diversification_multiplier": 1.29,
+    "positions": "fractional, one weight for every live instrument",
+    "sample_start": "2000-01-01",
+    "sample_end": "2021-12-31",
+    "costs": "instrument config cash cost, deflated with volatility; no roll costs"
+  },
+  "aggregate_with_costs": {
+    "ann_mean": 0.1102115935459964,
+    "ann_std": 0.10797086495553085,
+    "sharpe_ratio": 1.0207530854864266,
+    "skew": 0.12764598731042537,
+    "avg_drawdown": 0.061348244109414966,
+    "max_drawdown": 0.29120988863933484,
+    "quant_ratio_lower": 1.4470008345991148,
+    "quant_ratio_upper": 1.4470008345991148
+  },
+  "aggregate_precost": {
+    "ann_mean": 0.1118976732232195,
+    "ann_std": 0.10795634036934225,
+    "sharpe_ratio": 1.0365085815283577,
+    "skew": 0.1307076604236671,
+    "avg_drawdown": 0.06021609843814263,
+    "max_drawdown": 0.2884176864607535,
+    "quant_ratio_lower": 1.4461109065212165,
+    "quant_ratio_upper": 1.4461109065212165
+  },
+  "long_only_with_costs": {
+    "ann_mean": 0.08310065202278437,
+    "ann_std": 0.10749197866613842,
+    "sharpe_ratio": 0.7730870066211025,
+    "skew": -0.15938780927784432,
+    "avg_drawdown": 0.13507435129647388,
+    "max_drawdown": 0.5465927127175456,
+    "quant_ratio_lower": 1.3117715808964339,
+    "quant_ratio_upper": 1.3117715808964339
+  },
+  "regression_vs_long_only": {
+    "beta": 0.10294585622831529,
+    "annual_alpha": 0.10170390999955502
+  },
+  "aggregate_windows": {
+    "from_2010": {
+      "sharpe_ratio": 0.8407047526820042,
+      "ann_mean": 0.09194461633985183,
+      "ann_std": 0.10936611937369385,
+      "max_drawdown": 0.2912098886393355,
+      "rows": 3798
+    },
+    "from_2015": {
+      "sharpe_ratio": 0.398348209941856,
+      "ann_mean": 0.04633389292946984,
+      "ann_std": 0.11631505244176413,
+      "max_drawdown": 0.29120988863933595,
+      "rows": 2235
+    }
+  },
+  "breadth": {
+    "mean_instruments_alive": 54.23621195736135,
+    "mean_instruments_with_a_position": 54.23621195736135,
+    "mean_instruments_at_least_half_a_contract": 53.40970183840569,
+    "max_instruments_with_a_position": 97
+  }
+}

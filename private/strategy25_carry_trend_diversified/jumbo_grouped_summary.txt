@@ -1,0 +1,23 @@
+Diversified carry and trend, jumbo portfolio
+============================================
+Sample: 2000-01-01 through 2021-12-31.
+Volatility instruments weight 5.4%. The other asset classes share the rest equally.
+Equal mix of carry spans 5, 20, 60, and 120 and EWMAC 16, 32, and 64, FDM 1.29, cap +/-20, times the strategy 4 position divided by 10. Fractional positions, so every live instrument keeps its weight. Costs included, rolls excluded.
+Enough for the full 102-market Appendix C book test: no.
+Ran 97 instruments. Skipped 5.
+Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
+
+Instruments with a position: mean 54.2, maximum 97. At least half a contract: mean 53.4. Alive: mean 54.2.
+With costs: Sharpe=1.0208, ann_mean=0.1102, ann_std=0.1080, max_drawdown=0.2912
+Before costs: Sharpe=1.0365, ann_mean=0.1119, ann_std=0.1080, max_drawdown=0.2884
+Long-only with costs: Sharpe=0.7731, ann_mean=0.0831, ann_std=0.1075, max_drawdown=0.5466
+Regression versus long-only: beta=0.1029, annual alpha=10.17%.
+Return rows: 6468, 2000-01-03 -> 2021-12-31
+From 2010 Sharpe=0.8407. From 2015 Sharpe=0.3983.
+
+Skipped:
+  LIW 5-year US ERIS Swap: no price file in the source dataset
+  N1U 10-year US Swap: no price file in the source dataset
+  NIFTY Indian NIFTY: no price file in the source dataset
+  RY EUR/JPY: no price file in the source dataset
+  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series
