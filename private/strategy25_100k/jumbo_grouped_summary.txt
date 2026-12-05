@@ -1,0 +1,25 @@
+Strategy 25 table 127, $100,000 dynamic-optimisation book
+=========================================================
+Sample: 2000-01-01 through 2021-12-31.
+Volatility instruments weight 5.4%. The other asset classes share the rest equally.
+Dynamic optimisation of EWMAC 16, 32, and 64. Equal weights, diversification multiplier 1.03, cap +/-20. Greedy one-contract search, cost penalty 50, then a 1% tracking-error buffer. Costs included, rolls excluded.
+Enough for the full 102-market Appendix C book test: no.
+Ran 97 instruments. Skipped 5.
+Capital 100,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
+
+With costs: Sharpe=0.4324, ann_mean=0.0374, ann_std=0.0866, max_drawdown=0.3441
+Before costs: Sharpe=0.4796, ann_mean=0.0415, ann_std=0.0865, max_drawdown=0.3190
+Instruments held: mean 4.11, maximum 20.
+Correlation versus the unrounded book: daily 0.8093, monthly 0.8651.
+Unrounded book with costs: Sharpe=0.6385, ann_mean=0.0680, ann_std=0.1065, max_drawdown=0.3125
+Long-only with costs: Sharpe=0.7767, ann_mean=0.0835, ann_std=0.1075, max_drawdown=0.5454
+Regression versus long-only: beta=0.0377, annual alpha=4.27%.
+Return rows: 6467, 2000-01-04 -> 2021-12-31
+From 2010 Sharpe=0.3824. From 2015 Sharpe=0.4906.
+
+Skipped:
+  LIW 5-year US ERIS Swap: no price file in the source dataset
+  N1U 10-year US Swap: no price file in the source dataset
+  NIFTY Indian NIFTY: no price file in the source dataset
+  RY EUR/JPY: no price file in the source dataset
+  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series
