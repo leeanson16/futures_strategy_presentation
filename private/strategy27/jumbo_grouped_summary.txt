@@ -1,0 +1,22 @@
+Strategy 27 jumbo portfolio, grouped handcrafted weights
+========================================================
+Sample: 2000-01-01 through 2021-12-31.
+Volatility instruments weight 5.4%. The other asset classes share the rest equally.
+Fast mean reversion with an EWMAC 16 sign overlay and chapter 13 volatility attenuation. Equilibrium is an exponentially weighted average of the adjusted price with centre of mass 5. The raw forecast is 9.3 times (equilibrium minus price) divided by the daily price standard deviation. It is set to zero when its sign disagrees with EWMAC 16, multiplied by the vol attenuation, and capped at +/-20. A position that fights EWMAC 16 is closed. Times the strategy 4 position divided by 10, then a 10% no-trade buffer. Marked on the daily close. Costs included, rolls excluded.
+Enough for the full 102-market Appendix C book test: no.
+Ran 97 instruments. Skipped 5.
+Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
+
+With costs: Sharpe=0.1963, ann_mean=0.0129, ann_std=0.0655, max_drawdown=0.4203
+Before costs: Sharpe=0.3040, ann_mean=0.0199, ann_std=0.0655, max_drawdown=0.3894
+Long-only with costs: Sharpe=0.7731, ann_mean=0.0831, ann_std=0.1075, max_drawdown=0.5466
+Regression versus long-only: beta=0.1016, annual alpha=0.44%.
+Return rows: 6468, 2000-01-03 -> 2021-12-31
+From 2010 Sharpe=-0.0859. From 2015 Sharpe=-0.1602.
+
+Skipped:
+  LIW 5-year US ERIS Swap: no price file in the source dataset
+  N1U 10-year US Swap: no price file in the source dataset
+  NIFTY Indian NIFTY: no price file in the source dataset
+  RY EUR/JPY: no price file in the source dataset
+  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series

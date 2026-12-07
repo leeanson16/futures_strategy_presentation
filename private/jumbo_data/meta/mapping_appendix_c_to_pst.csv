@@ -6,8 +6,8 @@ ZN,10-year US,USD,US10,us10,copied,,10590,1982-08-30,2024-03-28,1000.0
 TN,10-year Ultra US,USD,US10U,us10u,copied,,2356,2016-03-02,2024-03-28,1000.0
 ZB,20-year US,USD,US20,us20,copied,,11667,1978-05-31,2024-03-28,1000.0
 UB,30-year US,USD,US30,us30,copied,,4157,2010-03-03,2024-03-28,1000.0
-LIW,5-year US ERIS Swap,USD,USIRS5ERIS,,missing,Live CBOT symbol is YIW (5-year Eris SOFR). LIW is the delisted Eris LIBOR code. USIRS5ERIS is in instrumentconfig and has a roll calendar, but no adjusted or multiple price CSV.,0,,,
-N1U,10-year US Swap,USD,USIRS10,,missing,Live CBOT symbol is YIY. N1U is the delisted 10-year MAC swap. USIRS10 is in instrumentconfig and has a roll calendar, but no adjusted or multiple price CSV.,0,,,
+LIW,5-year US ERIS Swap,USD,USIRS5ERIS,,missing,"Live CBOT symbol is YIW (5-year Eris SOFR). LIW is the delisted Eris LIBOR code. USIRS5ERIS is in instrumentconfig and has a roll calendar, but no adjusted or multiple price CSV.",0,,,
+N1U,10-year US Swap,USD,USIRS10,,missing,"Live CBOT symbol is YIY. N1U is the delisted 10-year MAC swap. USIRS10 is in instrumentconfig and has a roll calendar, but no adjusted or multiple price CSV.",0,,,
 GE,Eurodollar,USD,SOFR,sofr,copied_substitute,Mapped to SOFR (Eurodollar not in source dataset; SOFR is the post-LIBOR replacement series).,10230,1984-03-23,2024-03-28,2500.0
 OAT,10-year French (OAT),EUR,OAT,oat,copied,,2937,2012-09-05,2024-03-28,1000.0
 GBS,2-year German (Schatz),EUR,SHATZ,shatz,copied,,4195,2007-12-05,2024-03-28,1000.0
