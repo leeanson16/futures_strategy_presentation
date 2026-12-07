@@ -1,0 +1,24 @@
+Dynamic optimisation of the diversified carry and trend book
+============================================================
+Sample: every available price through 2021-12-31, including the years before 2000.
+Volatility instruments weight 5.4%. The other asset classes share the rest equally.
+Full jumbo set. Trend 60% across EWMAC 16, 32, and 64. Carry 40% across spans 5, 20, 60, and 120. Diversification multiplier 1.29, cap +/-20. Greedy one-contract search, cost penalty 50, then a 1% tracking-error buffer. Costs included, rolls excluded.
+Enough for the full 102-market Appendix C book test: no.
+Ran 97 instruments. Skipped 5.
+Capital 500,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
+
+Average instruments held: 6.43. Maximum instruments held: 36. Average instruments with data that day: 21.93.
+With costs: Sharpe=0.4804, ann_mean=0.0332, ann_std=0.0691, max_drawdown=0.2920
+Before costs: Sharpe=0.5133, ann_mean=0.0354, ann_std=0.0690, max_drawdown=0.2625
+Unrounded book with costs: Sharpe=0.6933, ann_mean=0.0864, ann_std=0.1246, max_drawdown=0.2386
+Long-only with costs: Sharpe=0.4639, ann_mean=0.0443, ann_std=0.0954, max_drawdown=0.5468
+Regression versus long-only: beta=0.0689, annual alpha=7.65%.
+Return rows: 14033, 1970-02-05 -> 2021-12-31
+From 2000 Sharpe=0.7574. From 2010 Sharpe=0.4066. From 2015 Sharpe=0.1742.
+
+Skipped:
+  LIW 5-year US ERIS Swap: no price file in the source dataset
+  N1U 10-year US Swap: no price file in the source dataset
+  NIFTY Indian NIFTY: no price file in the source dataset
+  RY EUR/JPY: no price file in the source dataset
+  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series
