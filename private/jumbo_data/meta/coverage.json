@@ -73,13 +73,13 @@
       "market_code": "LIW",
       "appendix_name": "5-year US ERIS Swap",
       "currency": "USD",
-      "reason": "US 5y ERIS swap futures \u2014 instrumentconfig entry exists but no adjusted/multiple price CSV."
+      "reason": "Live CBOT symbol is YIW (USIRS5ERIS, 5-year Eris SOFR). LIW is the delisted Eris LIBOR code. Roll calendar only; no adjusted or multiple price CSV."
     },
     {
       "market_code": "N1U",
       "appendix_name": "10-year US Swap",
       "currency": "USD",
-      "reason": "US 10y swap futures \u2014 instrumentconfig entry exists but no adjusted/multiple price CSV."
+      "reason": "Live CBOT symbol is YIY (USIRS10). N1U is the delisted 10-year MAC swap. Roll calendar only; no adjusted or multiple price CSV."
     },
     {
       "market_code": "NIFTY",

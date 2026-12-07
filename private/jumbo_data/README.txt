@@ -8,8 +8,8 @@ Copied:   98
 Missing:  4
 
 Missing instruments:
-  - LIW      5-year US ERIS Swap: US 5y ERIS swap futures — instrumentconfig entry exists but no adjusted/multiple price CSV.
-  - N1U      10-year US Swap: US 10y swap futures — instrumentconfig entry exists but no adjusted/multiple price CSV.
+  - LIW      5-year US ERIS Swap: live CBOT symbol YIW (USIRS5ERIS, 5-year Eris SOFR). LIW is the delisted Eris LIBOR code. Roll calendar only; no adjusted or multiple price CSV.
+  - N1U      10-year US Swap: live CBOT symbol YIY (USIRS10). N1U is the delisted 10-year MAC swap. Roll calendar only; no adjusted or multiple price CSV.
   - NIFTY    Indian NIFTY: Indian NIFTY — listed in instrumentconfig but no price CSV in this dataset.
   - RY       EUR/JPY: EUR/JPY FX futures — no matching series in adjusted/multiple prices.
 

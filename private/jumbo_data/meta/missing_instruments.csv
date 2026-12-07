@@ -1,5 +1,5 @@
 market_code,appendix_name,currency,reason
-LIW,5-year US ERIS Swap,USD,US 5y ERIS swap futures — instrumentconfig entry exists but no adjusted/multiple price CSV.
-N1U,10-year US Swap,USD,US 10y swap futures — instrumentconfig entry exists but no adjusted/multiple price CSV.
+LIW,5-year US ERIS Swap,USD,Live CBOT symbol is YIW (5-year Eris SOFR). LIW is the delisted Eris LIBOR code. USIRS5ERIS is in instrumentconfig and has a roll calendar, but no adjusted or multiple price CSV.
+N1U,10-year US Swap,USD,Live CBOT symbol is YIY. N1U is the delisted 10-year MAC swap. USIRS10 is in instrumentconfig and has a roll calendar, but no adjusted or multiple price CSV.
 NIFTY,Indian NIFTY,USD,Indian NIFTY — listed in instrumentconfig but no price CSV in this dataset.
 RY,EUR/JPY,JPY,EUR/JPY FX futures — no matching series in adjusted/multiple prices.

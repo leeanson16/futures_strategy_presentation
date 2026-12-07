@@ -253,7 +253,7 @@ def main():
             "Repaired jumbo prices are used where the file is still in the jumbo set.",
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs because those jumbo copies were removed.",
             "gas_last is omitted so shipped gas is not counted twice.",
-            "LIW, N1U, NIFTY, and RY have no source prices.",
+            "LIW (live symbol YIW), N1U (live symbol YIY), NIFTY, and RY have no source prices.",
             "Equal weights are used. The book handcrafted jumbo weight table is not in this repository.",
             "EUR FX uses the jumbo eur_fx file, which runs past the shipped EUR sample.",
         ],

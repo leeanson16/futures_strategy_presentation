@@ -386,7 +386,7 @@ def main():
             "Inside an asset class, each similar group gets an equal share, and each instrument in that group gets an equal share.",
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
             "gas_last is omitted so shipped gas is not counted twice.",
-            "LIW, N1U, NIFTY, and RY have no source prices.",
+            "LIW (live symbol YIW), N1U (live symbol YIY), NIFTY, and RY have no source prices.",
             "Reported returns run from 2000-01-01 through 2021-12-31.",
             "Prices after 2021-12-31 are excluded. Earlier prices remain in the volatility estimate.",
         ],
