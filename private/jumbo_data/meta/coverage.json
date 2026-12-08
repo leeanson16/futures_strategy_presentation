@@ -3,8 +3,8 @@
   "source_path": "data/futures/",
   "dest": "private/jumbo_data/",
   "jumbo_instruments_required": 102,
-  "copied": 98,
-  "missing": 4,
+  "copied": 99,
+  "missing": 3,
   "enough_data_for_jumbo_strat4_backtest": true,
   "fx_series_copied": [
     {
@@ -69,12 +69,6 @@
     }
   ],
   "missing_instruments": [
-    {
-      "market_code": "LIW",
-      "appendix_name": "5-year US ERIS Swap",
-      "currency": "USD",
-      "reason": "Live CBOT symbol is YIW (USIRS5ERIS, 5-year Eris SOFR). LIW is the delisted Eris LIBOR code. Roll calendar only; no adjusted or multiple price CSV."
-    },
     {
       "market_code": "N1U",
       "appendix_name": "10-year US Swap",

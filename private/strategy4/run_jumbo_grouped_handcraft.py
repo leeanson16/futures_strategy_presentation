@@ -69,6 +69,7 @@ SIMILAR_GROUPS = {
         "Europe government": ["oat", "shatz", "bobl", "bund", "buxl", "btp3", "btp", "bono"],
         "Asia government": ["jgb", "kr3", "kr10"],
         "Short-term interest rates": ["sofr"],
+        "Swap futures": ["liw"],
     },
     "Equity": {
         "US indexes": ["dow_mini", "nasdaq_micro", "r1000", "russell_mini", "sp400", "sp500_micro"],

@@ -7,6 +7,7 @@ us10u,US10U,TN,1000.0,USD,Bond,1.0,1.67,0.0,0.0,US,Ultra 10-Year US Treasury Not
 us20,US20,ZB,1000.0,USD,Bond,1.0,1.74,0.0,0.0,US,US 20 year bond
 us30,US30,UB,1000.0,USD,Bond,1.0,1.82,0.0,0.0,US,Ultra Treasury Bond
 sofr,SOFR,GE,2500.0,USD,Bond,1.0,2.12,0.0,0.0,US,Secured Overnight Financing Rate 3-month average of rates
+liw,USIRS5ERIS,LIW,1000.0,USD,Bond,1.0,0.85,0.0,0.0,US,5-Year Eris Swap Futures
 oat,OAT,OAT,1000.0,EUR,Bond,,2.0,0.0,0.0,EMEA,French 10 year bond OAT
 shatz,SHATZ,GBS,1000.0,EUR,Bond,,2.0,0.0,0.0,EMEA,German 2 year bond Schatz
 bobl,BOBL,GBM,1000.0,EUR,Bond,,2.0,0.0,0.0,EMEA,German 5 year bond Bobl
