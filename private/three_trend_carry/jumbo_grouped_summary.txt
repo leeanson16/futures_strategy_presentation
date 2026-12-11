@@ -1,0 +1,21 @@
+Three trend families and carry, jumbo portfolio, grouped handcrafted weights
+===========================================================================
+Sample: 2000-01-01 through 2021-12-31.
+Volatility instruments weight 5.4%. The other asset classes share the rest equally.
+60% trend, 40% carry. Original, normalised, and asset-class trend each get 20%, split across EWMAC 8, 16, 32, and 64 at 5%. Carry 5, 20, 60, and 120 each get 10%. Original trend uses the back-adjusted price. Normalised trend uses the instrument normalised price. Asset-class trend uses the group normalised price. All three divide by the instrument daily price volatility. Carry uses the raw priced-contract price minus the raw further-contract price, annualised by the contract year gap, divided by annual price volatility. FDM 1.44, cap +/-20, times the strategy 4 position divided by 10, then a 10% no-trade buffer. Profits use the adjusted price. Costs included, roll costs excluded.
+Enough for the full 102-market Appendix C book test: no.
+Ran 98 instruments. Skipped 4.
+Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.571, cap 2.5).
+
+With costs: Sharpe=1.0697, ann_mean=0.1458, ann_std=0.1363, max_drawdown=0.3506
+Before costs: Sharpe=1.0817, ann_mean=0.1474, ann_std=0.1363, max_drawdown=0.3479
+Long-only with costs: Sharpe=0.7168, ann_mean=0.0763, ann_std=0.1064, max_drawdown=0.5785
+Regression versus long-only: beta=0.1107, annual alpha=13.75%.
+Return rows: 6468, 2000-01-03 -> 2021-12-31
+From 2010 Sharpe=0.8223. From 2015 Sharpe=0.5423.
+
+Skipped:
+  N1U 10-year US Swap: no price file in the source dataset
+  NIFTY Indian NIFTY: no price file in the source dataset
+  RY EUR/JPY: no price file in the source dataset
+  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series
