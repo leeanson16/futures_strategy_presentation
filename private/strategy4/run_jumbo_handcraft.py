@@ -60,7 +60,10 @@ MIN_ROWS = 60
 # the volatility estimate. Reported returns start on SAMPLE_START.
 SAMPLE_START = pd.Timestamp("2000-01-01")
 SAMPLE_END = pd.Timestamp("2021-12-31")
-# Note 91. The other asset classes share the rest equally.
+# Note 91. Every later strategy uses this weight when a volatility
+# instrument is in the book. The other asset classes share the rest equally.
+# A book with no volatility instrument, or with only one instrument, leaves
+# the weight unused.
 VOLATILITY_GROUP = "Volatility"
 VOLATILITY_WEIGHT = 0.054
 
