@@ -1,0 +1,111 @@
+{
+  "strategy": "Three trend families and carry, jumbo portfolio, grouped handcrafted weights",
+  "method": "Strategy 4 grouped weights with volatility instruments fixed at 5.4%. 60% trend and 40% carry. Original trend, normalised trend, and asset-class trend each get 20%, split equally across EWMAC 8, 16, 32, and 64 (5% each). Carry 5, 20, 60, and 120 each get 10%. Original trend uses the back-adjusted price. Normalised trend uses the instrument normalised price. Asset-class trend uses the cumulative average normalised price of the handcraft group. All three divide by the instrument's own daily price volatility. Carry uses the raw priced-contract price minus the raw further-contract price, annualised by the contract year gap, divided by annual price volatility. FDM 1.44, 10% buffer. Profits use the adjusted price. Costs included, roll costs excluded.",
+  "enough_data_for_full_appendix_c": false,
+  "appendix_c_instruments": 102,
+  "instruments_run": 98,
+  "skipped": [
+    {
+      "market_code": "N1U",
+      "name": "10-year US Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "NIFTY",
+      "name": "Indian NIFTY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "RY",
+      "name": "EUR/JPY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "HH",
+      "name": "Gas last day",
+      "reason": "jumbo gas_last was removed and there is no separate shipped last-day gas series"
+    }
+  ],
+  "parameters": {
+    "capital": 50000000,
+    "risk_target_tau": 0.2,
+    "idm_raw": 3.5706975465368846,
+    "idm_used": 2.5,
+    "idm_cap": 2.5,
+    "volatility_weight": 0.054,
+    "fast_spans": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "carry_spans": [
+      5,
+      20,
+      60,
+      120
+    ],
+    "trend_rule_weight": 0.05,
+    "carry_rule_weight": 0.1,
+    "original_trend_price": "back-adjusted price",
+    "normalised_trend_price": "instrument normalised price",
+    "asset_class_trend_price": "asset class normalised price",
+    "carry_price": "raw priced contract minus raw further contract",
+    "forecast_scaling": "instrument daily price volatility",
+    "forecast_diversification_multiplier": 1.44,
+    "buffer": 0.1,
+    "sample_start": "2000-01-01",
+    "sample_end": "2021-12-31",
+    "costs": "instrument config cash cost, deflated with volatility; no roll costs"
+  },
+  "aggregate_with_costs": {
+    "ann_mean": 0.14582085632418823,
+    "ann_std": 0.13631821272485015,
+    "sharpe_ratio": 1.0697092736868445,
+    "skew": -0.06197775958616341,
+    "avg_drawdown": 0.07633271071921717,
+    "max_drawdown": 0.3506099633968853,
+    "quant_ratio_lower": 1.5654846688646762,
+    "quant_ratio_upper": 1.5654846688646762
+  },
+  "aggregate_precost": {
+    "ann_mean": 0.1474351766176764,
+    "ann_std": 0.1363029341066994,
+    "sharpe_ratio": 1.0816728017187258,
+    "skew": -0.060239528302174536,
+    "avg_drawdown": 0.0753828910238748,
+    "max_drawdown": 0.3478865010300769,
+    "quant_ratio_lower": 1.5582293419366307,
+    "quant_ratio_upper": 1.5582293419366307
+  },
+  "long_only_with_costs": {
+    "ann_mean": 0.0762598830243936,
+    "ann_std": 0.10639007995327994,
+    "sharpe_ratio": 0.7167950532406998,
+    "skew": -0.1630834497524393,
+    "avg_drawdown": 0.15131639829537186,
+    "max_drawdown": 0.5785185181645571,
+    "quant_ratio_lower": 1.3229458499624827,
+    "quant_ratio_upper": 1.3229458499624827
+  },
+  "regression_vs_long_only": {
+    "beta": 0.11072483954982412,
+    "annual_alpha": 0.13754687730967854
+  },
+  "aggregate_windows": {
+    "from_2010": {
+      "sharpe_ratio": 0.8222981073555314,
+      "ann_mean": 0.11322056871565453,
+      "ann_std": 0.13768798408130364,
+      "max_drawdown": 0.350609963396878,
+      "rows": 3798
+    },
+    "from_2015": {
+      "sharpe_ratio": 0.5423051683396354,
+      "ann_mean": 0.08078021493693333,
+      "ann_std": 0.1489571179715223,
+      "max_drawdown": 0.350609963396881,
+      "rows": 2235
+    }
+  }
+}
