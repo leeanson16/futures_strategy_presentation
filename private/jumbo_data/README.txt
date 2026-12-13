@@ -4,11 +4,8 @@ Jumbo Appendix C data copy
 Source: leeanson16/futures_trading_strategies  data/futures/
 Dest:   private/jumbo_data/
 Required: 102
-Copied:   101
-Missing:  1
-
-Missing instruments:
-  - N1U      10-year US Swap: live CBOT symbol YIY (USIRS10). N1U is the delisted 10-year MAC swap. Roll calendar only; no adjusted or multiple price CSV.
+Copied:   102
+Missing:  0
 
 Substitutes:
   - GE       -> SOFR (sofr): Mapped to SOFR (Eurodollar not in source dataset; SOFR is the post-LIBOR replacement series).

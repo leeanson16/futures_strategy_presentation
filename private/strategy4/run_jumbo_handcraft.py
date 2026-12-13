@@ -354,7 +354,7 @@ def main():
             "26 jumbo price files that were cut off at 256 KiB were rebuilt from the source hourly adjusted and multiple prices, taking the first bar of each date, and saved back under private/jumbo_data/prices.",
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
             "gas_last is omitted so shipped gas is not counted twice.",
-            "LIW (live symbol YIW), N1U (live symbol YIY), NIFTY, and RY have no source prices.",
+            "LIW is stub liw, N1U is stub n1u, NIFTY is stub nifty, and RY is stub ry.",
         ],
     )
     with open(os.path.join(OUT_DIR, "jumbo_handcraft_summary.json"), "w") as handle:

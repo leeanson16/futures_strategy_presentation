@@ -69,7 +69,7 @@ SIMILAR_GROUPS = {
         "Europe government": ["oat", "shatz", "bobl", "bund", "buxl", "btp3", "btp", "bono"],
         "Asia government": ["jgb", "kr3", "kr10"],
         "Short-term interest rates": ["sofr"],
-        "Swap futures": ["liw"],
+        "Swap futures": ["liw", "n1u"],
     },
     "Equity": {
         "US indexes": ["dow_mini", "nasdaq_micro", "r1000", "russell_mini", "sp400", "sp500_micro"],
@@ -387,7 +387,7 @@ def main():
             "Inside an asset class, each similar group gets an equal share, and each instrument in that group gets an equal share.",
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
             "gas_last is omitted so shipped gas is not counted twice.",
-            "N1U (live symbol YIY) has no source prices. RY is the Barchart YENEUR series.",
+            "N1U (live symbol YIY) is stub n1u in the swap-futures group. RY is the Barchart YENEUR series.",
             "Reported returns run from 2000-01-01 through 2021-12-31.",
             "Prices after 2021-12-31 are excluded. Earlier prices remain in the volatility estimate.",
         ],

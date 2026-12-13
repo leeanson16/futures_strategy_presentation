@@ -1,37 +1,12 @@
 {
-  "enough_data_for_jumbo_strat4_backtest": false,
+  "enough_data_for_jumbo_strat4_backtest": true,
   "jumbo_instruments_required": 102,
-  "copied_price_series": 98,
-  "missing_count": 4,
+  "copied_price_series": 102,
+  "missing_count": 0,
   "data_location": "private/jumbo_data/prices/",
   "fx_location": "private/jumbo_data/fx/",
   "mapping_csv": "private/jumbo_data/meta/mapping_appendix_c_to_pst.csv",
-  "missing_instruments": [
-    {
-      "market_code": "LIW",
-      "appendix_name": "5-year US ERIS Swap",
-      "currency": "USD",
-      "reason": "Live CBOT symbol is YIW (USIRS5ERIS, 5-year Eris SOFR). LIW is the delisted Eris LIBOR code. Roll calendar only; no adjusted or multiple price CSV."
-    },
-    {
-      "market_code": "N1U",
-      "appendix_name": "10-year US Swap",
-      "currency": "USD",
-      "reason": "Live CBOT symbol is YIY (USIRS10). N1U is the delisted 10-year MAC swap. Roll calendar only; no adjusted or multiple price CSV."
-    },
-    {
-      "market_code": "NIFTY",
-      "appendix_name": "Indian NIFTY",
-      "currency": "USD",
-      "reason": "Indian NIFTY \u2014 listed in instrumentconfig but no price CSV in this dataset."
-    },
-    {
-      "market_code": "RY",
-      "appendix_name": "EUR/JPY",
-      "currency": "JPY",
-      "reason": "EUR/JPY FX futures \u2014 no matching series in adjusted/multiple prices."
-    }
-  ],
+  "missing_instruments": [],
   "substitutes": [
     {
       "market_code": "GE",
