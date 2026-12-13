@@ -61,9 +61,6 @@ def build_universe(mapping):
         if not isinstance(stub, str) or not stub:
             skipped.append(dict(market_code=row.market_code, name=row.appendix_name, reason="no price file"))
             continue
-        if stub == "gas_last":
-            skipped.append(dict(market_code=row.market_code, name=row.appendix_name, reason="no last-day gas series"))
-            continue
         if stub not in config.index:
             skipped.append(dict(market_code=row.market_code, name=row.appendix_name, reason="not in jumbo config"))
             continue

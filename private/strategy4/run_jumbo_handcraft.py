@@ -49,7 +49,7 @@ SHIPPED_SUBSTITUTES = {
     "eurostx": ("eurostx.csv", None),
     "sp500_micro": ("sp500.csv", None),
     "vix": ("vix1.csv", "shipped vix1, the front VIX tenor, stands in for jumbo vix"),
-    "gas_us_mini": ("gas.csv", "shipped gas stands in for Henry Hub mini; gas_last is omitted"),
+    "gas_us_mini": ("gas.csv", "shipped gas stands in for Henry Hub mini"),
 }
 
 CAPITAL = 50_000_000
@@ -165,15 +165,6 @@ def main():
                     market_code=row.market_code,
                     name=row.appendix_name,
                     reason="no price file in the source dataset",
-                )
-            )
-            continue
-        if stub == "gas_last":
-            skipped.append(
-                dict(
-                    market_code=row.market_code,
-                    name=row.appendix_name,
-                    reason="jumbo gas_last was removed and there is no separate shipped last-day gas series",
                 )
             )
             continue
@@ -353,7 +344,7 @@ def main():
             "Each final group of one or two instruments receives equal risk.",
             "26 jumbo price files that were cut off at 256 KiB were rebuilt from the source hourly adjusted and multiple prices, taking the first bar of each date, and saved back under private/jumbo_data/prices.",
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
-            "gas_last is omitted so shipped gas is not counted twice.",
+            "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
             "LIW is stub liw, N1U is stub n1u, NIFTY is stub nifty, and RY is stub ry.",
         ],
     )

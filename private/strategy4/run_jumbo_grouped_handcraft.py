@@ -127,15 +127,6 @@ def main():
                 )
             )
             continue
-        if stub == "gas_last":
-            skipped.append(
-                dict(
-                    market_code=row.market_code,
-                    name=row.appendix_name,
-                    reason="jumbo gas_last was removed and there is no separate shipped last-day gas series",
-                )
-            )
-            continue
         group = CLASS_TO_GROUP.get(asset_class.get(stub))
         if group is None:
             skipped.append(
@@ -386,7 +377,7 @@ def main():
             "Bitcoin and ether are a crypto group inside metals, because the instrument config places them in metals and they are not similar to gold or copper.",
             "Inside an asset class, each similar group gets an equal share, and each instrument in that group gets an equal share.",
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
-            "gas_last is omitted so shipped gas is not counted twice.",
+            "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
             "N1U (live symbol YIY) is stub n1u in the swap-futures group. RY is the Barchart YENEUR series.",
             "Reported returns run from 2000-01-01 through 2021-12-31.",
             "Prices after 2021-12-31 are excluded. Earlier prices remain in the volatility estimate.",
