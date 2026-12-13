@@ -4,13 +4,11 @@ Jumbo Appendix C data copy
 Source: leeanson16/futures_trading_strategies  data/futures/
 Dest:   private/jumbo_data/
 Required: 102
-Copied:   99
-Missing:  3
+Copied:   101
+Missing:  1
 
 Missing instruments:
   - N1U      10-year US Swap: live CBOT symbol YIY (USIRS10). N1U is the delisted 10-year MAC swap. Roll calendar only; no adjusted or multiple price CSV.
-  - NIFTY    Indian NIFTY: Indian NIFTY — listed in instrumentconfig but no price CSV in this dataset.
-  - RY       EUR/JPY: EUR/JPY FX futures — no matching series in adjusted/multiple prices.
 
 Substitutes:
   - GE       -> SOFR (sofr): Mapped to SOFR (Eurodollar not in source dataset; SOFR is the post-LIBOR replacement series).

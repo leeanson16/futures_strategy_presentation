@@ -50,6 +50,7 @@ mummy,MUMMY,TSEMOTHR,1000.0,JPY,Equity,,50.0,0.0,0.0,ASIA,TSE Mothers Index
 topix,TOPIX,MNTPX,1000.0,JPY,Equity,,50.0,0.0,0.0,ASIA,Japan Mini Topix
 kosdaq,KOSDAQ,KOSDQ150,10000.0,KRW,Equity,,2000.0,0.0,0.0,ASIA,KOSDAQ 150 Index
 kospi,KOSPI,K200,250000.0,KRW,Equity,,0.0,0.0004,0.0,ASIA,Korean equity index KOSPI
+nifty,NIFTY,NIFTY,2.0,USD,Equity,1.0,2.85,0.0,0.0,ASIA,CNX Nifty Index
 mscising,MSCISING,SSG,100.0,SGD,Equity,,4.0,0.0,0.0,ASIA,MSCI Singapore Free Index
 ftsetaiwan,FTSETAIWAN,TWN,40.0,USD,Equity,1.0,1.25,0.0,0.0,ASIA,FTSE Taiwan RIC Capped Price Return TWD Index
 vix,VIX,VIX,1000.0,USD,Vol,1.0,2.38,0.0,0.0,US,Vol US equity VIX
@@ -64,6 +65,7 @@ nok,NOK,NOK,2000000.0,USD,FX,1.0,2.47,0.0,0.0,US,NOKUSD currency
 nzd,NZD,NZD,100000.0,USD,FX,1.0,2.47,0.0,0.0,US,NZDUSD currency
 sek,SEK,SEK,2000000.0,USD,FX,1.0,2.47,0.0,0.0,US,SEKUSD currency
 gbpeur,GBPEUR,RP,125000.0,GBP,FX,,1.8734172,0.0,0.0,US,GBPEUR currency
+ry,YENEUR,RY,125000.0,JPY,FX,,329.4,0.0,0.0,US,YENEUR currency
 bre,BRE,BRE,100000.0,USD,FX,1.0,2.47,0.0,0.0,US,BREUSD currency
 cnh,CNH,UC,100000.0,CNH,FX,,11.2,0.0,0.0,ASIA,SGX US Dollar in offshore Chinese Renminbi (CNH)
 inr,INR,SIR,500.0,USD,FX,1.0,2.47,0.0,0.0,US,Indian Rupee

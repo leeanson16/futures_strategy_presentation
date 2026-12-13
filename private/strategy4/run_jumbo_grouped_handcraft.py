@@ -76,14 +76,14 @@ SIMILAR_GROUPS = {
         "Europe indexes": ["aex", "cac", "dax", "smi", "djstx_small", "eu_div30", "euro600", "eurostx"],
         "Asia indexes": [
             "msciasia", "ftsechinaa", "ftsechinah", "nikkei", "nikkei400", "mummy",
-            "topix", "kosdaq", "kospi", "mscising", "ftsetaiwan",
+            "topix", "kosdaq", "kospi", "nifty", "mscising", "ftsetaiwan",
         ],
         "Europe sectors": [
             "eu_auto", "eu_basic", "eu_health", "eu_insure", "eu_oil", "eu_tech", "eu_travel", "eu_utils",
         ],
     },
     "FX": {
-        "Developed": ["aud", "cad", "chf", "eur", "gbp", "jpy", "nok", "nzd", "sek", "gbpeur"],
+        "Developed": ["aud", "cad", "chf", "eur", "gbp", "jpy", "ry", "nok", "nzd", "sek", "gbpeur"],
         "Emerging": ["bre", "cnh", "inr", "mxp", "rur", "sgd"],
     },
     "Metals": {
@@ -387,7 +387,7 @@ def main():
             "Inside an asset class, each similar group gets an equal share, and each instrument in that group gets an equal share.",
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
             "gas_last is omitted so shipped gas is not counted twice.",
-            "LIW (live symbol YIW), N1U (live symbol YIY), NIFTY, and RY have no source prices.",
+            "N1U (live symbol YIY) has no source prices. RY is the Barchart YENEUR series.",
             "Reported returns run from 2000-01-01 through 2021-12-31.",
             "Prices after 2021-12-31 are excluded. Earlier prices remain in the volatility estimate.",
         ],

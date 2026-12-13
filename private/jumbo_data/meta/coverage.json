@@ -3,8 +3,8 @@
   "source_path": "data/futures/",
   "dest": "private/jumbo_data/",
   "jumbo_instruments_required": 102,
-  "copied": 99,
-  "missing": 3,
+  "copied": 101,
+  "missing": 1,
   "enough_data_for_jumbo_strat4_backtest": true,
   "fx_series_copied": [
     {
@@ -74,18 +74,6 @@
       "appendix_name": "10-year US Swap",
       "currency": "USD",
       "reason": "Live CBOT symbol is YIY (USIRS10). N1U is the delisted 10-year MAC swap. Roll calendar only; no adjusted or multiple price CSV."
-    },
-    {
-      "market_code": "NIFTY",
-      "appendix_name": "Indian NIFTY",
-      "currency": "USD",
-      "reason": "Indian NIFTY \u2014 listed in instrumentconfig but no price CSV in this dataset."
-    },
-    {
-      "market_code": "RY",
-      "appendix_name": "EUR/JPY",
-      "currency": "JPY",
-      "reason": "EUR/JPY FX futures \u2014 no matching series in adjusted/multiple prices."
     }
   ],
   "substitutes": [
