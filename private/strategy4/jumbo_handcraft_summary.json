@@ -1,45 +1,26 @@
 {
   "strategy": "Strategy four, jumbo portfolio, handcrafted weights",
   "method": "chapter4_handcrafting.py, book pages 141-145",
-  "enough_data_for_full_appendix_c": false,
+  "enough_data_for_full_appendix_c": true,
   "appendix_c_instruments": 102,
-  "instruments_run": 97,
-  "skipped": [
-    {
-      "market_code": "LIW",
-      "name": "5-year US ERIS Swap",
-      "reason": "no price file in the source dataset"
-    },
-    {
-      "market_code": "N1U",
-      "name": "10-year US Swap",
-      "reason": "no price file in the source dataset"
-    },
-    {
-      "market_code": "NIFTY",
-      "name": "Indian NIFTY",
-      "reason": "no price file in the source dataset"
-    },
-    {
-      "market_code": "RY",
-      "name": "EUR/JPY",
-      "reason": "no price file in the source dataset"
-    },
-    {
-      "market_code": "HH",
-      "name": "Gas last day",
-      "reason": "jumbo gas_last was removed and there is no separate shipped last-day gas series"
-    }
-  ],
+  "instruments_run": 102,
+  "skipped": [],
   "parameters": {
     "capital": 50000000,
     "risk_target_tau": 0.2,
     "weights": "handcrafted from sub-strategy return correlations",
     "weight_sum": 1.0,
-    "idm_raw": 2.848949386948402,
+    "volatility_class_weight": 0.03125,
+    "volatility_instruments": {
+      "vix": 0.015625,
+      "v2x": 0.015625
+    },
+    "sample_start": "1970-01-01",
+    "sample_end": "2022-12-31",
+    "idm_raw": 2.937176978519284,
     "idm_used": 2.5,
     "idm_cap": 2.5,
-    "correlation_variance": 0.12320562390830843,
+    "correlation_variance": 0.1159150345156259,
     "costs": "not included; chapter 4 percentage returns are pre-cost"
   },
   "top_cluster_split": [
@@ -48,6 +29,7 @@
       "us5",
       "us10u",
       "us30",
+      "n1u",
       "oat",
       "bobl",
       "buxl",
@@ -66,16 +48,17 @@
       "eu_tech",
       "eu_utils",
       "ftsechinaa",
-      "nikkei",
-      "mummy",
-      "kosdaq",
-      "mscising",
-      "vix",
-      "aud",
-      "chf",
-      "gbp",
-      "nok",
-      "sek",
+      "nifty",
+      "nikkei400",
+      "topix",
+      "kospi",
+      "ftsetaiwan",
+      "v2x",
+      "cad",
+      "eur",
+      "jpy",
+      "nzd",
+      "gbpeur",
       "bre",
       "inr",
       "rur",
@@ -85,19 +68,20 @@
       "silver",
       "ethereum",
       "crude_w_mini",
-      "gas_us_mini",
-      "bbcomm",
-      "corn",
-      "leanhog",
-      "oaties",
-      "rice",
-      "soymeal",
-      "wheat"
+      "gasoiline",
+      "heatoil",
+      "cheese",
+      "feedcow",
+      "livecow",
+      "redwheat",
+      "soybean",
+      "soyoil"
     ],
     [
       "us3",
       "us10",
       "us20",
+      "liw",
       "sofr",
       "shatz",
       "bund",
@@ -117,16 +101,17 @@
       "eu_travel",
       "msciasia",
       "ftsechinah",
-      "nikkei400",
-      "topix",
-      "kospi",
-      "ftsetaiwan",
-      "v2x",
-      "cad",
-      "eur",
-      "jpy",
-      "nzd",
-      "gbpeur",
+      "nikkei",
+      "mummy",
+      "kosdaq",
+      "mscising",
+      "vix",
+      "aud",
+      "chf",
+      "gbp",
+      "nok",
+      "sek",
+      "ry",
       "cnh",
       "mxp",
       "sgd",
@@ -135,47 +120,48 @@
       "plat",
       "bitcoin",
       "brent_last",
-      "gasoiline",
-      "heatoil",
-      "cheese",
-      "feedcow",
-      "livecow",
-      "redwheat",
-      "soybean",
-      "soyoil"
+      "gas_last",
+      "gas_us_mini",
+      "bbcomm",
+      "corn",
+      "leanhog",
+      "oaties",
+      "rice",
+      "soymeal",
+      "wheat"
     ]
   ],
   "aggregate": {
-    "ann_mean": 0.03923728456345148,
-    "ann_std": 0.09186099917541062,
-    "sharpe_ratio": 0.427137576508688,
-    "skew": 0.08364593187945246,
-    "avg_drawdown": 0.11706467728915197,
-    "max_drawdown": 0.5404368469763039,
-    "quant_ratio_lower": 2.0951038684500807,
-    "quant_ratio_upper": 2.0951038684500807
+    "ann_mean": 0.03764179604978038,
+    "ann_std": 0.08784675139167798,
+    "sharpe_ratio": 0.42849388797485244,
+    "skew": 0.007516806846941939,
+    "avg_drawdown": 0.1093161977862082,
+    "max_drawdown": 0.5310541729246152,
+    "quant_ratio_lower": 1.984000516096292,
+    "quant_ratio_upper": 1.984000516096292
   },
   "aggregate_windows": {
     "from_2000": {
-      "sharpe_ratio": 0.6339242199515929,
-      "ann_mean": 0.0748295636289027,
-      "ann_std": 0.1180418120554169,
-      "max_drawdown": 0.5404368469763012,
-      "rows": 7244
+      "sharpe_ratio": 0.6509650383787565,
+      "ann_mean": 0.07350598619306375,
+      "ann_std": 0.11291848541686987,
+      "max_drawdown": 0.5310541729246152,
+      "rows": 6823
     },
     "from_2010": {
-      "sharpe_ratio": 0.4525119812186355,
-      "ann_mean": 0.06042727032373392,
-      "ann_std": 0.1335373931116708,
-      "max_drawdown": 0.5404368469763023,
-      "rows": 4574
+      "sharpe_ratio": 0.42465145697391893,
+      "ann_mean": 0.05449299035937981,
+      "ann_std": 0.12832403954927826,
+      "max_drawdown": 0.5310541729246099,
+      "rows": 4153
     },
     "from_2015": {
-      "sharpe_ratio": 0.33044221885388886,
-      "ann_mean": 0.04616598317528497,
-      "ann_std": 0.13970969973330832,
-      "max_drawdown": 0.5404368469763052,
-      "rows": 3011
+      "sharpe_ratio": 0.24689206624064114,
+      "ann_mean": 0.032777195989928606,
+      "ann_std": 0.13275921129835447,
+      "max_drawdown": 0.5310541729246108,
+      "rows": 2590
     }
   },
   "data_notes": [
@@ -183,7 +169,9 @@
     "Each final group of one or two instruments receives equal risk.",
     "26 jumbo price files that were cut off at 256 KiB were rebuilt from the source hourly adjusted and multiple prices, taking the first bar of each date, and saved back under private/jumbo_data/prices.",
     "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
-    "gas_last is omitted so shipped gas is not counted twice.",
-    "LIW, N1U, NIFTY, and RY have no source prices."
+    "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
+    "LIW is stub liw, N1U is stub n1u, NIFTY is stub nifty, and RY is stub ry.",
+    "Reported returns run from 1970-01-01 through 2022-12-31.",
+    "The volatility class weight is the sum of the handcrafted weights of the Vol instruments. It is not set to 5.4%."
   ]
 }

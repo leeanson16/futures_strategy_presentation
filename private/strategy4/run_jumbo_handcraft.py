@@ -154,6 +154,15 @@ def instrument_risk_and_fx(item, fx_cache):
 
 
 def main():
+    global SAMPLE_START, SAMPLE_END
+    # This run only. The module constants stay 2000-01-01 through 2021-12-31
+    # for the other strategies that import them.
+    SAMPLE_START = pd.Timestamp("1970-01-01")
+    SAMPLE_END = pd.Timestamp("2022-12-31")
+    config = pd.read_csv(
+        os.path.join(ROOT, "private/jumbo_data/meta/instrument_config_jumbo.csv")
+    )
+    asset_class = dict(zip(config.instrument, config.asset_class))
     mapping = pd.read_csv(MAPPING)
     instruments = []
     skipped = []
@@ -199,6 +208,7 @@ def main():
                 source=source,
                 path=path,
                 frame=frame,
+                asset_class=asset_class.get(stub),
                 note=SHIPPED_SUBSTITUTES.get(stub, (None, None))[1],
             )
         )
@@ -247,6 +257,8 @@ def main():
     handcrafted = handcraftPortfolio(correlationEstimate(corr_frame)).weights()
     weights = {name: float(handcrafted[name]) for name in names}
     weight_sum = float(sum(weights.values()))
+    vol_names = [item["stub"] for item in prepared if item["asset_class"] == "Vol"]
+    vol_weight = float(sum(weights[name] for name in vol_names))
     top_split = cluster_correlation_matrix(correlationEstimate(corr_frame))
 
     weight_vector = np.array([weights[name] for name in names], dtype=float)
@@ -276,22 +288,27 @@ def main():
             fx_series=item["fx"],
             capital_required=CAPITAL,
         )
+        perc = perc[(perc.index >= SAMPLE_START) & (perc.index <= SAMPLE_END)]
+        position = position[(position.index >= SAMPLE_START) & (position.index <= SAMPLE_END)]
         positions[name] = position
         perc_returns[name] = perc
         stats = calculate_stats(perc.dropna())
         valid_position = position.dropna()
+        priced = item["frame"]["adjusted"].dropna()
+        priced = priced[(priced.index >= SAMPLE_START) & (priced.index <= SAMPLE_END)]
         per_instrument.append(
             dict(
                 stub=name,
                 market_code=item["market_code"],
                 name=item["name"],
+                asset_class=item["asset_class"],
                 currency=item["currency"],
                 multiplier=item["multiplier"],
                 source=item["source"],
                 weight=weights[name],
-                rows=int(item["frame"]["adjusted"].dropna().shape[0]),
-                start=str(item["frame"].index.min().date()),
-                end=str(item["frame"].index.max().date()),
+                rows=int(priced.shape[0]),
+                start=str(priced.index.min().date()) if len(priced) else "",
+                end=str(priced.index.max().date()) if len(priced) else "",
                 ann_mean=float(stats["ann_mean"]),
                 ann_std=float(stats["ann_std"]),
                 sharpe_ratio=float(stats["sharpe_ratio"]),
@@ -321,7 +338,7 @@ def main():
     summary = dict(
         strategy="Strategy four, jumbo portfolio, handcrafted weights",
         method="chapter4_handcrafting.py, book pages 141-145",
-        enough_data_for_full_appendix_c=False,
+        enough_data_for_full_appendix_c=len(skipped) == 0 and len(per_instrument) == 102,
         appendix_c_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
@@ -330,6 +347,10 @@ def main():
             risk_target_tau=RISK_TARGET,
             weights="handcrafted from sub-strategy return correlations",
             weight_sum=weight_sum,
+            volatility_class_weight=vol_weight,
+            volatility_instruments={name: weights[name] for name in vol_names},
+            sample_start=str(SAMPLE_START.date()),
+            sample_end=str(SAMPLE_END.date()),
             idm_raw=raw_idm,
             idm_used=idm,
             idm_cap=IDM_CAP,
@@ -346,6 +367,8 @@ def main():
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
             "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
             "LIW is stub liw, N1U is stub n1u, NIFTY is stub nifty, and RY is stub ry.",
+            "Reported returns run from 1970-01-01 through 2022-12-31.",
+            "The volatility class weight is the sum of the handcrafted weights of the Vol instruments. It is not set to 5.4%.",
         ],
     )
     with open(os.path.join(OUT_DIR, "jumbo_handcraft_summary.json"), "w") as handle:
@@ -363,17 +386,28 @@ def main():
         "Strategy 4 jumbo portfolio, handcrafted weights",
         "==============================================",
         "Method: book pages 141-145, via chapter4_handcrafting.py.",
-        "Enough for the full 102-market Appendix C book test: no.",
+        "Sample: 1970-01-01 through 2022-12-31.",
+        "Enough for the full 102-market Appendix C book test: %s."
+        % ("yes" if len(skipped) == 0 and len(per_instrument) == 102 else "no"),
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, handcrafted weights (sum %.6f), IDM %.3f (raw %.3f, cap %.1f)."
         % (f"{CAPITAL:,.0f}", RISK_TARGET * 100, weight_sum, idm, raw_idm, IDM_CAP),
         "Pre-cost. Correlation input is each instrument's own risk-targeted return.",
+        "Volatility class weight: %.4f%% (%s)."
+        % (
+            vol_weight * 100,
+            ", ".join("%s %.4f%%" % (name, weights[name] * 100) for name in vol_names),
+        ),
         "",
-        "Aggregate Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, max_drawdown=%.4f"
+        "Aggregate Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, skew=%.4f, quant_ratio_lower=%.4f, quant_ratio_upper=%.4f, avg_drawdown=%.4f, max_drawdown=%.4f"
         % (
             aggregate_row["sharpe_ratio"],
             aggregate_row["ann_mean"],
             aggregate_row["ann_std"],
+            aggregate_row["skew"],
+            aggregate_row["quant_ratio_lower"],
+            aggregate_row["quant_ratio_upper"],
+            aggregate_row["avg_drawdown"],
             aggregate_row["max_drawdown"],
         ),
         "Return rows: %d, %s -> %s"
