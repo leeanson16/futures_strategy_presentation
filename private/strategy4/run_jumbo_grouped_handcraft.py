@@ -9,8 +9,9 @@ instruments form a group, each of those groups gets an equal share of the
 asset-class weight, and each instrument gets an equal share of its group.
 Equity sectors sit in the equity group. The instrument diversification
 multiplier is 1 / sqrt(w' C w), capped at 2.5. Risk target is 20% and capital
-is $50,000,000. Reported returns run from 2000-01-01 through 2021-12-31.
-Percentage returns are before costs.
+is $50,000,000. Reported returns run from 1970-01-01 through 2022-12-31.
+Percentage returns are before costs. The shared jumbo window in
+run_jumbo_handcraft.py stays 2000-01-01 through 2021-12-31.
 """
 
 import json
@@ -34,6 +35,10 @@ from chapter3 import (
 )
 from chapter4_static_instrument_selection import div_multiplier_from_np
 import run_jumbo_handcraft as base
+
+# This run only. The shared jumbo window stays 2000-01-01 through 2021-12-31.
+base.SAMPLE_START = pd.Timestamp("1970-01-01")
+base.SAMPLE_END = pd.Timestamp("2022-12-31")
 
 CONFIG = os.path.join(base.ROOT, "private/jumbo_data/meta/instrument_config_jumbo.csv")
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -351,7 +356,7 @@ def main():
         strategy="Strategy four, jumbo portfolio, grouped handcrafted weights",
         method="Volatility is fixed at 5.4%. The other asset classes share the rest equally, then similar groups and instruments share that class equally (book page 142)",
         groups=group_rows,
-        enough_data_for_full_appendix_c=False,
+        enough_data_for_full_appendix_c=len(skipped) == 0 and len(per_instrument) == 102,
         appendix_c_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
@@ -379,8 +384,9 @@ def main():
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
             "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
             "N1U (live symbol YIY) is stub n1u in the swap-futures group. RY is the Barchart YENEUR series.",
-            "Reported returns run from 2000-01-01 through 2021-12-31.",
-            "Prices after 2021-12-31 are excluded. Earlier prices remain in the volatility estimate.",
+            "Reported returns run from 1970-01-01 through 2022-12-31.",
+            "Prices after 2022-12-31 are excluded. Earlier prices remain in the volatility estimate.",
+            "On 1975-04-04 the gold micro series is three days old and the volatility estimate is near zero, so that day is a -34.5% portfolio return. It dominates the full-sample skew.",
         ],
     )
     with open(os.path.join(OUT_DIR, "jumbo_grouped_handcraft_summary.json"), "w") as handle:
@@ -397,10 +403,11 @@ def main():
     lines = [
         "Strategy 4 jumbo portfolio, grouped handcrafted weights",
         "======================================================",
-        "Sample: 2000-01-01 through 2021-12-31.",
+        "Sample: 1970-01-01 through 2022-12-31.",
         "Top split: volatility 5.4%. Agricultural, bonds and interest rates, equity, FX, metals, and energies share the rest equally.",
         "Inside each asset class: similar groups share that class equally, and instruments share their group equally.",
-        "Enough for the full 102-market Appendix C book test: no.",
+        "Enough for the full 102-market Appendix C book test: %s."
+        % ("yes" if len(skipped) == 0 and len(per_instrument) == 102 else "no"),
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (
@@ -413,15 +420,20 @@ def main():
         ),
         "Weight sum %.6f. Pre-cost." % weight_sum,
         "",
-        "Aggregate Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, max_drawdown=%.4f"
+        "Aggregate Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, skew=%.4f, quant_ratio_lower=%.4f, quant_ratio_upper=%.4f, avg_drawdown=%.4f, max_drawdown=%.4f"
         % (
             aggregate_row["sharpe_ratio"],
             aggregate_row["ann_mean"],
             aggregate_row["ann_std"],
+            aggregate_row["skew"],
+            aggregate_row["quant_ratio_lower"],
+            aggregate_row["quant_ratio_upper"],
+            aggregate_row["avg_drawdown"],
             aggregate_row["max_drawdown"],
         ),
         "Return rows: %d, %s -> %s"
         % (int(aggregate.shape[0]), str(aggregate.index.min().date()), str(aggregate.index.max().date())),
+        "On 1975-04-04 gold micro is three days old, volatility is near zero, and the portfolio return is -34.5%. That day dominates the full-sample skew.",
         "From 2000 Sharpe=%.4f. From 2010 Sharpe=%.4f. From 2015 Sharpe=%.4f."
         % (
             windows["from_2000"]["sharpe_ratio"],

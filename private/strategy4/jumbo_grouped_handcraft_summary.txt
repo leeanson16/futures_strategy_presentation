@@ -1,63 +1,60 @@
 Strategy 4 jumbo portfolio, grouped handcrafted weights
 ======================================================
-Sample: 2000-01-01 through 2021-12-31.
+Sample: 1970-01-01 through 2022-12-31.
 Top split: volatility 5.4%. Agricultural, bonds and interest rates, equity, FX, metals, and energies share the rest equally.
 Inside each asset class: similar groups share that class equally, and instruments share their group equally.
-Enough for the full 102-market Appendix C book test: no.
-Ran 97 instruments. Skipped 5.
-Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
+Enough for the full 102-market Appendix C book test: yes.
+Ran 102 instruments. Skipped 0.
+Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.384, cap 2.5).
 Weight sum 1.000000. Pre-cost.
 
-Aggregate Sharpe=0.7814, ann_mean=0.0840, ann_std=0.1075, max_drawdown=0.5445
-Return rows: 6468, 2000-01-03 -> 2021-12-31
-From 2000 Sharpe=0.7821. From 2010 Sharpe=0.4740. From 2015 Sharpe=0.5613.
+Aggregate Sharpe=0.3880, ann_mean=0.0370, ann_std=0.0953, skew=-13.6537, quant_ratio_lower=1.7871, quant_ratio_upper=1.7871, avg_drawdown=0.1608, max_drawdown=0.5632
+Return rows: 14387, 1970-02-06 -> 2022-12-31
+On 1975-04-04 gold micro is three days old, volatility is near zero, and the portfolio return is -34.5%. That day dominates the full-sample skew.
+From 2000 Sharpe=0.6238. From 2010 Sharpe=0.2871. From 2015 Sharpe=0.3099.
 
 Groups:
   Agricultural: risk 15.77%, 13 instruments
     Commodity index: risk 5.26%, 1 instruments, 5.2556% each
     Livestock and dairy: risk 5.26%, 4 instruments, 1.3139% each
     Grains: risk 5.26%, 8 instruments, 0.6569% each
-  Bonds and interest rates: risk 15.77%, 19 instruments
-    US government: risk 3.94%, 7 instruments, 0.5631% each
-    Short-term interest rates: risk 3.94%, 1 instruments, 3.9417% each
-    Europe government: risk 3.94%, 8 instruments, 0.4927% each
-    Asia government: risk 3.94%, 3 instruments, 1.3139% each
-  Equity: risk 15.77%, 33 instruments
+  Bonds and interest rates: risk 15.77%, 21 instruments
+    US government: risk 3.15%, 7 instruments, 0.4505% each
+    Swap futures: risk 3.15%, 2 instruments, 1.5767% each
+    Short-term interest rates: risk 3.15%, 1 instruments, 3.1533% each
+    Europe government: risk 3.15%, 8 instruments, 0.3942% each
+    Asia government: risk 3.15%, 3 instruments, 1.0511% each
+  Equity: risk 15.77%, 34 instruments
     US indexes: risk 3.94%, 6 instruments, 0.6569% each
     Europe indexes: risk 3.94%, 8 instruments, 0.4927% each
     Europe sectors: risk 3.94%, 8 instruments, 0.4927% each
-    Asia indexes: risk 3.94%, 11 instruments, 0.3583% each
-  FX: risk 15.77%, 16 instruments
-    Developed: risk 7.88%, 10 instruments, 0.7883% each
+    Asia indexes: risk 3.94%, 12 instruments, 0.3285% each
+  FX: risk 15.77%, 17 instruments
+    Developed: risk 7.88%, 11 instruments, 0.7167% each
     Emerging: risk 7.88%, 6 instruments, 1.3139% each
   Metals: risk 15.77%, 9 instruments
     Industrial: risk 5.26%, 3 instruments, 1.7519% each
     Precious: risk 5.26%, 4 instruments, 1.3139% each
     Crypto: risk 5.26%, 2 instruments, 2.6278% each
-  Energies: risk 15.77%, 5 instruments
+  Energies: risk 15.77%, 6 instruments
     Crude: risk 5.26%, 2 instruments, 2.6278% each
+    Natural gas: risk 5.26%, 2 instruments, 2.6278% each
     Oil products: risk 5.26%, 2 instruments, 2.6278% each
-    Natural gas: risk 5.26%, 1 instruments, 5.2556% each
   Volatility: risk 5.40%, 2 instruments
     Equity volatility: risk 5.40%, 2 instruments, 2.7000% each
 
 Largest instrument weights:
-  gas_us_mini Henry Hub Gas (mini) [Energies / Natural gas] 5.2556%
   bbcomm Bloomberg Commodity [Agricultural / Commodity index] 5.2556%
-  sofr Eurodollar [Bonds and interest rates / Short-term interest rates] 3.9417%
+  sofr Eurodollar [Bonds and interest rates / Short-term interest rates] 3.1533%
   vix VIX [Volatility / Equity volatility] 2.7000%
   v2x VSTOXX [Volatility / Equity volatility] 2.7000%
   bitcoin Bitcoin (micro) [Metals / Crypto] 2.6278%
   ethereum Ethereum [Metals / Crypto] 2.6278%
   brent_last Brent Crude last day [Energies / Crude] 2.6278%
   crude_w_mini WTI Crude (mini) [Energies / Crude] 2.6278%
+  gas_last Gas last day [Energies / Natural gas] 2.6278%
   gasoiline Gasoline [Energies / Oil products] 2.6278%
+  gas_us_mini Henry Hub Gas (mini) [Energies / Natural gas] 2.6278%
   heatoil Heating Oil [Energies / Oil products] 2.6278%
-  aluminium Aluminium [Metals / Industrial] 1.7519%
 
 Skipped:
-  LIW 5-year US ERIS Swap: no price file in the source dataset
-  N1U 10-year US Swap: no price file in the source dataset
-  NIFTY Indian NIFTY: no price file in the source dataset
-  RY EUR/JPY: no price file in the source dataset
-  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series
