@@ -17,10 +17,10 @@
     },
     "sample_start": "1970-01-01",
     "sample_end": "2022-12-31",
-    "idm_raw": 2.937176978519284,
+    "idm_raw": 2.901182728023785,
     "idm_used": 2.5,
     "idm_cap": 2.5,
-    "correlation_variance": 0.1159150345156259,
+    "correlation_variance": 0.11880913486602832,
     "costs": "not included; chapter 4 percentage returns are pre-cost"
   },
   "top_cluster_split": [
@@ -132,36 +132,36 @@
     ]
   ],
   "aggregate": {
-    "ann_mean": 0.03764179604978038,
-    "ann_std": 0.08784675139167798,
-    "sharpe_ratio": 0.42849388797485244,
-    "skew": 0.007516806846941939,
-    "avg_drawdown": 0.1093161977862082,
+    "ann_mean": 0.037857155621626434,
+    "ann_std": 0.07786812170849765,
+    "sharpe_ratio": 0.4861701398596228,
+    "skew": -0.5490926624578933,
+    "avg_drawdown": 0.08588975973757568,
     "max_drawdown": 0.5310541729246152,
-    "quant_ratio_lower": 1.984000516096292,
-    "quant_ratio_upper": 1.984000516096292
+    "quant_ratio_lower": 1.9846067184622698,
+    "quant_ratio_upper": 1.9846067184622698
   },
   "aggregate_windows": {
     "from_2000": {
-      "sharpe_ratio": 0.6509650383787565,
-      "ann_mean": 0.07350598619306375,
-      "ann_std": 0.11291848541686987,
-      "max_drawdown": 0.5310541729246152,
-      "rows": 6823
+      "sharpe_ratio": 0.6139480139464455,
+      "ann_mean": 0.06429601502240918,
+      "ann_std": 0.10472550372647302,
+      "max_drawdown": 0.5310541729246103,
+      "rows": 6819
     },
     "from_2010": {
-      "sharpe_ratio": 0.42465145697391893,
-      "ann_mean": 0.05449299035937981,
-      "ann_std": 0.12832403954927826,
-      "max_drawdown": 0.5310541729246099,
-      "rows": 4153
+      "sharpe_ratio": 0.34829075999255066,
+      "ann_mean": 0.040544966884030434,
+      "ann_std": 0.11641126191489438,
+      "max_drawdown": 0.5310541729246112,
+      "rows": 4149
     },
     "from_2015": {
-      "sharpe_ratio": 0.24689206624064114,
-      "ann_mean": 0.032777195989928606,
-      "ann_std": 0.13275921129835447,
+      "sharpe_ratio": 0.24810130588302204,
+      "ann_mean": 0.032859046503812855,
+      "ann_std": 0.13244205380888102,
       "max_drawdown": 0.5310541729246108,
-      "rows": 2590
+      "rows": 2586
     }
   },
   "data_notes": [
@@ -172,6 +172,7 @@
     "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
     "LIW is stub liw, N1U is stub n1u, NIFTY is stub nifty, and RY is stub ry.",
     "Reported returns run from 1970-01-01 through 2022-12-31.",
+    "An instrument is added on the first date at least one calendar month after its first price. Earlier prices stay in the volatility estimate and are not traded.",
     "The volatility class weight is the sum of the handcrafted weights of the Vol instruments. It is not set to 5.4%."
   ]
 }

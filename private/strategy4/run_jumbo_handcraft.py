@@ -153,6 +153,16 @@ def instrument_risk_and_fx(item, fx_cache):
     return risk, fx
 
 
+def position_after_one_month(position, price_index):
+    # Trade from the first date that is one calendar month after the first price.
+    # Prices inside that month stay in the volatility estimate.
+    first = price_index.dropna().index.min()
+    add_on = first + pd.DateOffset(months=1)
+    held = position.copy()
+    held.loc[held.index < add_on] = np.nan
+    return held, pd.Timestamp(add_on)
+
+
 def main():
     global SAMPLE_START, SAMPLE_END
     # This run only. The module constants stay 2000-01-01 through 2021-12-31
@@ -227,6 +237,8 @@ def main():
             multiplier=item["multiplier"],
             instrument_risk=risk,
         )
+        position, add_on = position_after_one_month(position, item["frame"]["adjusted"])
+        item["added_on"] = add_on
         perc = calculate_perc_returns(
             position_contracts_held=position,
             adjusted_price=item["frame"]["adjusted"],
@@ -281,6 +293,7 @@ def main():
             multiplier=item["multiplier"],
             instrument_risk=item["risk"],
         )
+        position, _add_on = position_after_one_month(position, item["frame"]["adjusted"])
         perc = calculate_perc_returns(
             position_contracts_held=position,
             adjusted_price=item["frame"]["adjusted"],
@@ -306,6 +319,7 @@ def main():
                 multiplier=item["multiplier"],
                 source=item["source"],
                 weight=weights[name],
+                added_on=str(item["added_on"].date()),
                 rows=int(priced.shape[0]),
                 start=str(priced.index.min().date()) if len(priced) else "",
                 end=str(priced.index.max().date()) if len(priced) else "",
@@ -368,6 +382,7 @@ def main():
             "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
             "LIW is stub liw, N1U is stub n1u, NIFTY is stub nifty, and RY is stub ry.",
             "Reported returns run from 1970-01-01 through 2022-12-31.",
+            "An instrument is added on the first date at least one calendar month after its first price. Earlier prices stay in the volatility estimate and are not traded.",
             "The volatility class weight is the sum of the handcrafted weights of the Vol instruments. It is not set to 5.4%.",
         ],
     )
@@ -387,6 +402,7 @@ def main():
         "==============================================",
         "Method: book pages 141-145, via chapter4_handcrafting.py.",
         "Sample: 1970-01-01 through 2022-12-31.",
+        "An instrument is added once it has one calendar month of prices.",
         "Enough for the full 102-market Appendix C book test: %s."
         % ("yes" if len(skipped) == 0 and len(per_instrument) == 102 else "no"),
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
