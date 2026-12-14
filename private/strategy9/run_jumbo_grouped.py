@@ -12,9 +12,10 @@ speeds uses 1.19, 1.13, 1.08, 1.03, or 1.00. Each kept forecast is capped at
 ±20, the equal-weight average is multiplied by that multiplier, and the
 result is capped at ±20. The position is that forecast times the strategy 4
 size, divided by 10, then a 10% no-trade buffer. The seven asset classes,
-including volatility, share instrument weight equally. Trading costs are
+Volatility instruments take 5.4% of instrument weight. The other asset
+classes share the rest equally. Trading costs are
 included. Roll costs are not in the profit. Reported returns run from
-2000-01-01 through 2021-12-31. Capital
+1970-01-01 through 2022-12-31. Capital
 is $50,000,000 and the risk target is 20%.
 """
 
@@ -43,6 +44,10 @@ from scipy.stats import linregress
 import chapter5
 import run_jumbo_grouped_handcraft as grouped
 import run_jumbo_handcraft as base
+
+# This run only. The shared jumbo window stays 2000-01-01 through 2021-12-31.
+base.SAMPLE_START = pd.Timestamp("1970-01-01")
+base.SAMPLE_END = pd.Timestamp("2022-12-31")
 
 
 def _deflated_costs(stddev_series, cost_per_contract):
@@ -260,8 +265,8 @@ def main():
     for item in prepared:
         by_group[item["group"]].append(item)
     active_groups = [group for group, members in by_group.items() if members]
-    # Equal share for every asset class, including volatility.
-    group_shares = {group: 1.0 / len(active_groups) for group in active_groups}
+    # Shared rule: 5.4% when a volatility instrument is in the book.
+    group_shares = base.group_risk_shares(active_groups)
 
     weights = {}
     for group in active_groups:
@@ -419,8 +424,8 @@ def main():
 
     summary = dict(
         strategy="Strategy nine, jumbo portfolio, grouped handcrafted weights",
-        method="Grouped handcraft with equal weight on every asset class, including volatility. Each market keeps the EWMAC speeds whose book turnover is below [0.15 - cost per trade x rolls per year] / cost per trade. Equal weights and the matching FDM: 1.26, 1.19, 1.13, 1.08, 1.03, or 1.00. Cap +/-20, 10% buffer. Trading costs included, roll costs excluded from profit.",
-        enough_data_for_full_appendix_c=False,
+        method="Grouped handcraft with volatility instruments fixed at 5.4%. The other asset classes share the rest equally. Each market keeps the EWMAC speeds whose book turnover is below [0.15 - cost per trade x rolls per year] / cost per trade. Equal weights and the matching FDM: 1.26, 1.19, 1.13, 1.08, 1.03, or 1.00. Cap +/-20, 10% buffer. Trading costs included, roll costs excluded from profit.",
+        enough_data_for_full_appendix_c=len(per_instrument) == 102 and len(skipped) == 0,
         appendix_c_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
@@ -430,7 +435,8 @@ def main():
             idm_raw=raw_idm,
             idm_used=idm,
             idm_cap=base.IDM_CAP,
-            volatility_weight="equal asset class share",
+            volatility_weight=base.VOLATILITY_WEIGHT,
+            volatility_class_weight=group_shares.get(base.VOLATILITY_GROUP),
             speed_turnover=SPEED_TURNOVER,
             cost_budget=COST_BUDGET,
             fdm_by_rule_count=FDM_BY_COUNT,
@@ -465,10 +471,12 @@ def main():
     lines = [
         "Strategy 9 jumbo portfolio, grouped handcrafted weights",
         "=======================================================",
-        "Sample: 2000-01-01 through 2021-12-31.",
-        "Every asset class, including volatility, gets an equal share of instrument weight.",
+        "Sample: %s through %s." % (sample_start.date(), sample_end.date()),
+        "Volatility instruments weight %.1f%%. The other asset classes share the rest equally."
+        % (group_shares.get(base.VOLATILITY_GROUP, 0.0) * 100),
         "Each market keeps EWMAC speeds whose book turnover is below the 0.15 cost budget after rolls. Weights are equal. FDM is 1.26, 1.19, 1.13, 1.08, 1.03, or 1.00 for six down to one speed. Cap +/-20, then a 10% no-trade buffer. Trading costs included. Roll costs are not in the profit.",
-        "Enough for the full 102-market Appendix C book test: no.",
+        "Enough for the full 102-market Appendix C book test: %s."
+        % ("yes" if len(per_instrument) == 102 and len(skipped) == 0 else "no"),
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Speeds kept: six %d, five %d, four %d, three %d, two %d, one %d, none %d."
         % tuple(summary["parameters"]["rule_counts"][str(count)] for count in range(6, -1, -1)),
