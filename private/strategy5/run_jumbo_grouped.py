@@ -3,8 +3,8 @@ Strategy 5 on the jumbo portfolio, using the strategy 4 grouped handcraft weight
 
 Strategy 5 holds the strategy 4 position only while the EWMAC(16, 64) filter is
 positive, and holds nothing otherwise. Volatility is 5.4% of instrument weight.
-Costs use the jumbo instrument config and exclude rolls, as in chapter5.py. Reported returns run from 2000-01-01 through
-2021-12-31. Capital is $50,000,000 and the risk target is 20%.
+Costs use the jumbo instrument config and exclude rolls, as in chapter5.py. Reported returns run from 1970-01-01 through
+2022-12-31. A market is added after one calendar month of prices. Capital is $50,000,000 and the risk target is 20%.
 """
 
 import json
@@ -22,6 +22,7 @@ sys.path.insert(0, "/workspace")
 sys.path.insert(0, "/workspace/private/strategy4")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import chapter5
 from chapter1 import calculate_stats
 from chapter3 import calculate_perc_returns, calculate_position_series_given_variable_risk
 from chapter4_static_instrument_selection import div_multiplier_from_np
@@ -31,6 +32,21 @@ from chapter5 import (
 )
 import run_jumbo_grouped_handcraft as grouped
 import run_jumbo_handcraft as base
+
+# This run only. The shared jumbo window stays 2000-01-01 through 2021-12-31.
+base.SAMPLE_START = pd.Timestamp("1970-01-01")
+base.SAMPLE_END = pd.Timestamp("2022-12-31")
+
+
+def _deflated_costs(stddev_series, cost_per_contract):
+    # The last point is a position in the series, not a date label.
+    stdev_daily_price = stddev_series.daily_risk_price_terms()
+    final_stdev = stdev_daily_price.iloc[-1]
+    cost_deflator = stdev_daily_price / final_stdev
+    return cost_per_contract * cost_deflator
+
+
+chapter5.calculate_deflated_costs = _deflated_costs
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -118,6 +134,7 @@ def main():
             multiplier=item["multiplier"],
             instrument_risk=risk,
         )
+        position, _add_on = grouped.position_after_one_month(position, item["frame"]["adjusted"])
         perc = calculate_perc_returns(
             position_contracts_held=position,
             adjusted_price=item["frame"]["adjusted"],
@@ -191,6 +208,9 @@ def main():
             multiplier=item["multiplier"],
             instrument_risk=item["risk"],
         )
+        average_position, _add_on = grouped.position_after_one_month(
+            average_position, item["frame"]["adjusted"]
+        )
         position = calculate_position_with_trend_filter_applied(
             adjusted_price=item["frame"]["adjusted"],
             average_position=average_position,
@@ -257,6 +277,7 @@ def main():
     precost_row = {key: float(value) for key, value in precost_stats.items()}
     windows = {}
     for label, start in (
+        ("from_2000", "2000-01-01"),
         ("from_2010", "2010-01-01"),
         ("from_2015", "2015-01-01"),
     ):
@@ -273,7 +294,7 @@ def main():
     summary = dict(
         strategy="Strategy five, jumbo portfolio, grouped handcrafted weights",
         method="Strategy 4 grouped weights with volatility fixed at 5.4%, then long only when EWMAC(16, 64) is positive. Costs included, rolls excluded.",
-        enough_data_for_full_appendix_c=False,
+        enough_data_for_full_appendix_c=len(skipped) == 0 and len(per_instrument) == 102,
         appendix_c_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
@@ -305,10 +326,12 @@ def main():
     lines = [
         "Strategy 5 jumbo portfolio, grouped handcrafted weights",
         "=======================================================",
-        "Sample: 2000-01-01 through 2021-12-31.",
+        "Sample: 1970-01-01 through 2022-12-31.",
+        "A market is added after one calendar month of prices.",
         "Volatility weight 5.4%. The other asset classes share the rest equally.",
         "EWMAC(16, 64) long-only filter on the strategy 4 positions. Costs included, rolls excluded.",
-        "Enough for the full 102-market Appendix C book test: no.",
+        "Enough for the full 102-market Appendix C book test: %s."
+        % ("yes" if len(skipped) == 0 and len(per_instrument) == 102 else "no"),
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (
@@ -320,24 +343,34 @@ def main():
             base.IDM_CAP,
         ),
         "",
-        "With costs: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, max_drawdown=%.4f"
+        "With costs: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, skew=%.4f, quant_ratio_lower=%.4f, quant_ratio_upper=%.4f, avg_drawdown=%.4f, max_drawdown=%.4f"
         % (
             aggregate_row["sharpe_ratio"],
             aggregate_row["ann_mean"],
             aggregate_row["ann_std"],
+            aggregate_row["skew"],
+            aggregate_row["quant_ratio_lower"],
+            aggregate_row["quant_ratio_upper"],
+            aggregate_row["avg_drawdown"],
             aggregate_row["max_drawdown"],
         ),
-        "Before costs: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, max_drawdown=%.4f"
+        "Before costs: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, skew=%.4f, avg_drawdown=%.4f, max_drawdown=%.4f"
         % (
             precost_row["sharpe_ratio"],
             precost_row["ann_mean"],
             precost_row["ann_std"],
+            precost_row["skew"],
+            precost_row["avg_drawdown"],
             precost_row["max_drawdown"],
         ),
         "Return rows: %d, %s -> %s"
         % (int(aggregate.shape[0]), str(aggregate.index.min().date()), str(aggregate.index.max().date())),
-        "From 2010 Sharpe=%.4f. From 2015 Sharpe=%.4f."
-        % (windows["from_2010"]["sharpe_ratio"], windows["from_2015"]["sharpe_ratio"]),
+        "From 2000 Sharpe=%.4f. From 2010 Sharpe=%.4f. From 2015 Sharpe=%.4f."
+        % (
+            windows["from_2000"]["sharpe_ratio"],
+            windows["from_2010"]["sharpe_ratio"],
+            windows["from_2015"]["sharpe_ratio"],
+        ),
         "",
         "Skipped:",
     ]
