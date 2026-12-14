@@ -9,7 +9,7 @@ instruments form a group, each of those groups gets an equal share of the
 asset-class weight, and each instrument gets an equal share of its group.
 Equity sectors sit in the equity group. The instrument diversification
 multiplier is 1 / sqrt(w' C w), capped at 2.5. Risk target is 20% and capital
-is $50,000,000. Reported returns run from 2000-01-01 through 2022-12-31.
+is $50,000,000. Reported returns run from 2000-01-01 through 2021-12-31.
 An instrument is added once it has one calendar month of prices.
 Percentage returns are before costs. The shared jumbo window in
 run_jumbo_handcraft.py stays 2000-01-01 through 2021-12-31.
@@ -39,7 +39,7 @@ import run_jumbo_handcraft as base
 
 # This run only. The shared jumbo window stays 2000-01-01 through 2021-12-31.
 base.SAMPLE_START = pd.Timestamp("2000-01-01")
-base.SAMPLE_END = pd.Timestamp("2022-12-31")
+base.SAMPLE_END = pd.Timestamp("2021-12-31")
 
 
 def position_after_one_month(position, price_index):
@@ -399,8 +399,8 @@ def main():
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
             "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
             "N1U (live symbol YIY) is stub n1u in the swap-futures group. RY is the Barchart YENEUR series.",
-            "Reported returns run from 2000-01-01 through 2022-12-31.",
-            "Prices after 2022-12-31 are excluded. Earlier prices remain in the volatility estimate.",
+            "Reported returns run from 2000-01-01 through 2021-12-31.",
+            "Prices after 2021-12-31 are excluded. Earlier prices remain in the volatility estimate.",
             "An instrument is added on the first date at least one calendar month after its first price. Earlier prices stay in the volatility estimate and are not traded.",
         ],
     )
@@ -418,7 +418,7 @@ def main():
     lines = [
         "Strategy 4 jumbo portfolio, grouped handcrafted weights",
         "======================================================",
-        "Sample: 2000-01-01 through 2022-12-31.",
+        "Sample: 2000-01-01 through 2021-12-31.",
         "An instrument is added once it has one calendar month of prices.",
         "Top split: volatility 5.4%. Agricultural, bonds and interest rates, equity, FX, metals, and energies share the rest equally.",
         "Inside each asset class: similar groups share that class equally, and instruments share their group equally.",
