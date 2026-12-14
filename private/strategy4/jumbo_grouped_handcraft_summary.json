@@ -188,45 +188,55 @@
     "weights": "volatility 5.4%, other asset classes equal, similar groups equal, instruments in a group equal",
     "volatility_weight": 0.054,
     "weight_sum": 0.9999999999999999,
-    "idm_raw": 3.6015482216441512,
+    "idm_raw": 3.357956446439873,
     "idm_used": 2.5,
     "idm_cap": 2.5,
-    "correlation_variance": 0.07709416908990918,
+    "correlation_variance": 0.08868494114518304,
     "costs": "not included; chapter 4 percentage returns are pre-cost",
-    "sample_start": "2000-01-01",
-    "sample_end": "2021-12-31"
+    "sample_start": "1970-01-01",
+    "sample_end": "2022-12-31"
   },
   "aggregate": {
-    "ann_mean": 0.07598592523062064,
-    "ann_std": 0.10347265845430259,
-    "sharpe_ratio": 0.7343575236754827,
-    "skew": -0.27986920214574373,
-    "avg_drawdown": 0.14290934702956587,
-    "max_drawdown": 0.5594622429234561,
-    "quant_ratio_lower": 1.3184934865122937,
-    "quant_ratio_upper": 1.3184934865122937
+    "ann_mean": 0.04344677363261145,
+    "ann_std": 0.08272165403750285,
+    "sharpe_ratio": 0.5252164519451501,
+    "skew": -0.21426845199436476,
+    "avg_drawdown": 0.11277226520577834,
+    "max_drawdown": 0.5594622429234575,
+    "quant_ratio_lower": 1.8022243525672648,
+    "quant_ratio_upper": 1.8022243525672648
+  },
+  "aggregate_monthly": {
+    "ann_mean": 0.04614720647718573,
+    "ann_std": 0.10223579831082795,
+    "sharpe_ratio": 0.4513801157681009,
+    "skew": -0.5064911420000271,
+    "avg_drawdown": 0.1007876258282996,
+    "max_drawdown": 0.49816586839544863,
+    "quant_ratio_lower": 1.500654923784678,
+    "quant_ratio_upper": 1.500654923784678
   },
   "aggregate_windows": {
     "from_2000": {
-      "sharpe_ratio": 0.7350414523573537,
-      "ann_mean": 0.07612725057202911,
-      "ann_std": 0.1035686495338204,
+      "sharpe_ratio": 0.6155110317476468,
+      "ann_mean": 0.06658579149389739,
+      "ann_std": 0.10817968819313849,
       "max_drawdown": 0.5594622429234561,
-      "rows": 6464
+      "rows": 6819
     },
     "from_2010": {
-      "sharpe_ratio": 0.41359876246189076,
-      "ann_mean": 0.04320431463130611,
-      "ann_std": 0.10445948719512183,
+      "sharpe_ratio": 0.2715315105583917,
+      "ann_mean": 0.030352300361468056,
+      "ann_std": 0.11178187127913805,
       "max_drawdown": 0.5594622429234577,
-      "rows": 3794
+      "rows": 4149
     },
     "from_2015": {
-      "sharpe_ratio": 0.5509596621753736,
-      "ann_mean": 0.06142860797037552,
-      "ann_std": 0.11149383918204603,
+      "sharpe_ratio": 0.3152805147401161,
+      "ann_mean": 0.03831101857224119,
+      "ann_std": 0.12151407010934608,
       "max_drawdown": 0.33433795573132546,
-      "rows": 2231
+      "rows": 2586
     }
   },
   "data_notes": [
@@ -237,8 +247,8 @@
     "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
     "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
     "N1U (live symbol YIY) is stub n1u in the swap-futures group. RY is the Barchart YENEUR series.",
-    "Reported returns run from 2000-01-01 through 2021-12-31.",
-    "Prices after 2021-12-31 are excluded. Earlier prices remain in the volatility estimate.",
+    "Reported returns run from 1970-01-01 through 2022-12-31.",
+    "Prices after 2022-12-31 are excluded. Earlier prices remain in the volatility estimate.",
     "An instrument is added on the first date at least one calendar month after its first price. Earlier prices stay in the volatility estimate and are not traded."
   ]
 }

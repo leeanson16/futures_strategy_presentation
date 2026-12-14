@@ -9,7 +9,7 @@ instruments form a group, each of those groups gets an equal share of the
 asset-class weight, and each instrument gets an equal share of its group.
 Equity sectors sit in the equity group. The instrument diversification
 multiplier is 1 / sqrt(w' C w), capped at 2.5. Risk target is 20% and capital
-is $50,000,000. Reported returns run from 2000-01-01 through 2021-12-31.
+is $50,000,000. Reported returns run from 1970-01-01 through 2022-12-31.
 An instrument is added once it has one calendar month of prices.
 Percentage returns are before costs. The shared jumbo window in
 run_jumbo_handcraft.py stays 2000-01-01 through 2021-12-31.
@@ -29,7 +29,19 @@ import pandas as pd
 sys.path.insert(0, "/workspace")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from chapter1 import calculate_stats
+import chapter1
+from chapter1 import calculate_stats, MONTH
+
+
+def _sum_at_frequency(perc_return, at_frequency=chapter1.NATURAL):
+    # Pandas no longer accepts the book's "1M" offset. Month-end is the same bucket.
+    if at_frequency == MONTH:
+        return perc_return.resample("ME").sum()
+    return chapter1._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
+
+
+chapter1._sum_at_frequency_original = chapter1.sum_at_frequency
+chapter1.sum_at_frequency = _sum_at_frequency
 from chapter3 import (
     calculate_perc_returns,
     calculate_position_series_given_variable_risk,
@@ -38,8 +50,8 @@ from chapter4_static_instrument_selection import div_multiplier_from_np
 import run_jumbo_handcraft as base
 
 # This run only. The shared jumbo window stays 2000-01-01 through 2021-12-31.
-base.SAMPLE_START = pd.Timestamp("2000-01-01")
-base.SAMPLE_END = pd.Timestamp("2021-12-31")
+base.SAMPLE_START = pd.Timestamp("1970-01-01")
+base.SAMPLE_END = pd.Timestamp("2022-12-31")
 
 
 def position_after_one_month(position, price_index):
@@ -351,6 +363,8 @@ def main():
     aggregate = pd.DataFrame(perc_returns).sort_index().sum(axis=1, min_count=1).dropna()
     aggregate_stats = calculate_stats(aggregate)
     aggregate_row = {key: float(value) for key, value in aggregate_stats.items()}
+    monthly_stats = calculate_stats(aggregate, MONTH)
+    monthly_row = {key: float(value) for key, value in monthly_stats.items()}
     windows = {}
     for label, start in (
         ("from_2000", "2000-01-01"),
@@ -390,6 +404,7 @@ def main():
             sample_end=str(base.SAMPLE_END.date()),
         ),
         aggregate=aggregate_row,
+        aggregate_monthly=monthly_row,
         aggregate_windows=windows,
         data_notes=[
             "Volatility receives 5.4% of instrument weight. The other six asset classes share the remaining 94.6% equally.",
@@ -399,8 +414,8 @@ def main():
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
             "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
             "N1U (live symbol YIY) is stub n1u in the swap-futures group. RY is the Barchart YENEUR series.",
-            "Reported returns run from 2000-01-01 through 2021-12-31.",
-            "Prices after 2021-12-31 are excluded. Earlier prices remain in the volatility estimate.",
+            "Reported returns run from 1970-01-01 through 2022-12-31.",
+            "Prices after 2022-12-31 are excluded. Earlier prices remain in the volatility estimate.",
             "An instrument is added on the first date at least one calendar month after its first price. Earlier prices stay in the volatility estimate and are not traded.",
         ],
     )
@@ -418,7 +433,7 @@ def main():
     lines = [
         "Strategy 4 jumbo portfolio, grouped handcrafted weights",
         "======================================================",
-        "Sample: 2000-01-01 through 2021-12-31.",
+        "Sample: 1970-01-01 through 2022-12-31.",
         "An instrument is added once it has one calendar month of prices.",
         "Top split: volatility 5.4%. Agricultural, bonds and interest rates, equity, FX, metals, and energies share the rest equally.",
         "Inside each asset class: similar groups share that class equally, and instruments share their group equally.",
@@ -449,8 +464,11 @@ def main():
         ),
         "Return rows: %d, %s -> %s"
         % (int(aggregate.shape[0]), str(aggregate.index.min().date()), str(aggregate.index.max().date())),
-        "From 2010 Sharpe=%.4f. From 2015 Sharpe=%.4f."
+        "Monthly Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f."
+        % (monthly_row["sharpe_ratio"], monthly_row["ann_mean"], monthly_row["ann_std"]),
+        "From 2000 Sharpe=%.4f. From 2010 Sharpe=%.4f. From 2015 Sharpe=%.4f."
         % (
+            windows["from_2000"]["sharpe_ratio"],
             windows["from_2010"]["sharpe_ratio"],
             windows["from_2015"]["sharpe_ratio"],
         ),
