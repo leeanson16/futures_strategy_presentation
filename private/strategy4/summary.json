@@ -1,7 +1,18 @@
 {
-  "strategy": "Strategy four (chapter4.py)",
-  "description": "Two-instrument portfolio (sp500+us10), equal weights, IDM=1.5, tau=0.2, capital=1e6",
-  "enough_data": true,
+  "strategy": "Strategy four, original chapter example",
+  "method": "Chapter 4 variable-risk portfolio. Half S&P 500, half US 10-year, IDM 1.5, capital 1,000,000, risk target 20%. No volatility instrument, so the 5.4% volatility-class weight is not used. No forecast and no costs.",
+  "volatility_weight_applied": false,
+  "volatility_instrument_weight": 0.0,
+  "volatility_weight_reason": "the original book is S&P 500 and US 10-year only",
+  "instrument_weights": {
+    "sp500": 0.5,
+    "us10": 0.5
+  },
+  "requested_start": "1970-01-01",
+  "requested_end": "2022-12-31",
+  "return_start": "1982-09-02",
+  "return_end": "2022-09-30",
+  "return_rows": 10206,
   "data_coverage": {
     "sp500": {
       "rows": 10188,
@@ -15,16 +26,12 @@
     }
   },
   "parameters": {
+    "capital": 1000000,
+    "risk_target_tau": 0.2,
+    "idm": 1.5,
     "multipliers": {
       "sp500": 5,
       "us10": 1000
-    },
-    "risk_target_tau": 0.2,
-    "capital": 1000000,
-    "idm": 1.5,
-    "instrument_weights": {
-      "sp500": 0.5,
-      "us10": 0.5
     },
     "us10_minimum_capital_for_sub_strategy": 249119.2409187446,
     "final_positions": {
@@ -32,36 +39,24 @@
       "us10": 16.056567871867763
     }
   },
-  "stats": {
-    "sp500": {
-      "ann_mean": 0.07544269168228909,
-      "ann_std": 0.15112247563090034,
-      "sharpe_ratio": 0.4992155625252553,
-      "skew": -1.057870111499736,
-      "avg_drawdown": 0.11559291586915477,
-      "max_drawdown": 0.641204590581649,
-      "quant_ratio_lower": 1.2052592921992602,
-      "quant_ratio_upper": 1.2052592921992602
-    },
-    "us10": {
-      "ann_mean": 0.08412156560252226,
-      "ann_std": 0.14895450136074426,
-      "sharpe_ratio": 0.5647467168433744,
-      "skew": -0.031910030758999605,
-      "avg_drawdown": 0.10640941434036309,
-      "max_drawdown": 0.6049200057360391,
-      "quant_ratio_lower": 1.164444089793482,
-      "quant_ratio_upper": 1.164444089793482
-    },
-    "aggregate": {
-      "ann_mean": 0.1585708604323894,
-      "ann_std": 0.21056915227547204,
-      "sharpe_ratio": 0.7530583597778979,
-      "skew": -0.41291386596395635,
-      "avg_drawdown": 0.0929831337526765,
-      "max_drawdown": 0.6420950919285033,
-      "quant_ratio_lower": 1.2731756241760535,
-      "quant_ratio_upper": 1.2731756241760535
-    }
+  "stats_natural": {
+    "ann_mean": 0.15847763829221748,
+    "ann_std": 0.21050737850024628,
+    "sharpe_ratio": 0.7528365011302065,
+    "skew": -0.4129514623765107,
+    "avg_drawdown": 0.09300858634920357,
+    "max_drawdown": 0.6420950919285033,
+    "quant_ratio_lower": 1.2731756241760535,
+    "quant_ratio_upper": 1.2731756241760535
+  },
+  "stats_monthly": {
+    "ann_mean": 0.15762306163042863,
+    "ann_std": 0.20798769200565098,
+    "sharpe_ratio": 0.7578480250944178,
+    "skew": -0.2300198533786352,
+    "avg_drawdown": 0.07426632200528116,
+    "max_drawdown": 0.6089877273153954,
+    "quant_ratio_lower": 1.0981748624232206,
+    "quant_ratio_upper": 1.0981748624232206
   }
 }
