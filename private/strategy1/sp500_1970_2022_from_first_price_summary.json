@@ -1,0 +1,43 @@
+{
+  "strategy": "Strategy one, S&P 500 only",
+  "method": "Chapter 1: hold one S&P 500 contract. Capital required is multiplier times the current price. One instrument, so the 5.4% volatility-class weight is not used. The position starts on the first price. No forecast and no costs.",
+  "wait_one_month": false,
+  "instrument": "sp500",
+  "snp_only": true,
+  "volatility_weight_applied": false,
+  "volatility_weight_reason": "one instrument and no volatility market",
+  "data_file": "sp500.csv",
+  "requested_start": "1970-01-01",
+  "requested_end": "2022-12-31",
+  "data_start": "1982-09-14",
+  "data_end": "2022-09-30",
+  "return_start": "1982-09-15",
+  "return_end": "2022-09-30",
+  "return_rows": 10187,
+  "parameters": {
+    "multiplier": 5.0,
+    "position_contracts": 1.0,
+    "capital": "multiplier times the current underlying price",
+    "fx": 1.0
+  },
+  "stats_natural": {
+    "ann_mean": 0.050194640091978465,
+    "ann_std": 0.19549766807317545,
+    "sharpe_ratio": 0.2567531397519813,
+    "skew": -3.6687529381837205,
+    "avg_drawdown": 0.2333119205507957,
+    "max_drawdown": 1.2141040208288036,
+    "quant_ratio_lower": 1.6017921571611644,
+    "quant_ratio_upper": 1.6017921571611644
+  },
+  "stats_monthly": {
+    "ann_mean": 0.04983102897124981,
+    "ann_std": 0.1611072019146673,
+    "sharpe_ratio": 0.309303546824949,
+    "skew": -1.3409225610283142,
+    "avg_drawdown": 0.21337254956753515,
+    "max_drawdown": 1.1040495598086926,
+    "quant_ratio_lower": 0.9169456242644103,
+    "quant_ratio_upper": 0.9169456242644103
+  }
+}
