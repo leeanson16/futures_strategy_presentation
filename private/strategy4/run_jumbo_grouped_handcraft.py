@@ -9,7 +9,8 @@ instruments form a group, each of those groups gets an equal share of the
 asset-class weight, and each instrument gets an equal share of its group.
 Equity sectors sit in the equity group. The instrument diversification
 multiplier is 1 / sqrt(w' C w), capped at 2.5. Risk target is 20% and capital
-is $50,000,000. Reported returns run from 1970-01-01 through 2022-12-31.
+is $50,000,000. Reported returns run from 2000-01-01 through 2022-12-31.
+An instrument is added once it has one calendar month of prices.
 Percentage returns are before costs. The shared jumbo window in
 run_jumbo_handcraft.py stays 2000-01-01 through 2021-12-31.
 """
@@ -37,8 +38,18 @@ from chapter4_static_instrument_selection import div_multiplier_from_np
 import run_jumbo_handcraft as base
 
 # This run only. The shared jumbo window stays 2000-01-01 through 2021-12-31.
-base.SAMPLE_START = pd.Timestamp("1970-01-01")
+base.SAMPLE_START = pd.Timestamp("2000-01-01")
 base.SAMPLE_END = pd.Timestamp("2022-12-31")
+
+
+def position_after_one_month(position, price_index):
+    # Trade from the first date that is one calendar month after the first price.
+    # Prices inside that month stay in the volatility estimate.
+    first = price_index.dropna().index.min()
+    add_on = pd.Timestamp(first) + pd.DateOffset(months=1)
+    held = position.copy()
+    held.loc[held.index < add_on] = np.nan
+    return held, add_on
 
 CONFIG = os.path.join(base.ROOT, "private/jumbo_data/meta/instrument_config_jumbo.csv")
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -190,6 +201,8 @@ def main():
             multiplier=item["multiplier"],
             instrument_risk=risk,
         )
+        position, add_on = position_after_one_month(position, item["frame"]["adjusted"])
+        item["added_on"] = add_on
         perc = calculate_perc_returns(
             position_contracts_held=position,
             adjusted_price=item["frame"]["adjusted"],
@@ -286,6 +299,7 @@ def main():
             multiplier=item["multiplier"],
             instrument_risk=item["risk"],
         )
+        position, _add_on = position_after_one_month(position, item["frame"]["adjusted"])
         perc = calculate_perc_returns(
             position_contracts_held=position,
             adjusted_price=item["frame"]["adjusted"],
@@ -321,6 +335,7 @@ def main():
                 group_risk_weight=group_shares[item["group"]],
                 subgroup_risk_weight=item["subgroup_risk"],
                 weight=weights[name],
+                added_on=str(item["added_on"].date()),
                 rows=int(priced.shape[0]),
                 start=str(priced.index.min().date()) if len(priced) else "",
                 end=str(priced.index.max().date()) if len(priced) else "",
@@ -384,9 +399,9 @@ def main():
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
             "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
             "N1U (live symbol YIY) is stub n1u in the swap-futures group. RY is the Barchart YENEUR series.",
-            "Reported returns run from 1970-01-01 through 2022-12-31.",
+            "Reported returns run from 2000-01-01 through 2022-12-31.",
             "Prices after 2022-12-31 are excluded. Earlier prices remain in the volatility estimate.",
-            "On 1975-04-04 the gold micro series is three days old and the volatility estimate is near zero, so that day is a -34.5% portfolio return. It dominates the full-sample skew.",
+            "An instrument is added on the first date at least one calendar month after its first price. Earlier prices stay in the volatility estimate and are not traded.",
         ],
     )
     with open(os.path.join(OUT_DIR, "jumbo_grouped_handcraft_summary.json"), "w") as handle:
@@ -403,7 +418,8 @@ def main():
     lines = [
         "Strategy 4 jumbo portfolio, grouped handcrafted weights",
         "======================================================",
-        "Sample: 1970-01-01 through 2022-12-31.",
+        "Sample: 2000-01-01 through 2022-12-31.",
+        "An instrument is added once it has one calendar month of prices.",
         "Top split: volatility 5.4%. Agricultural, bonds and interest rates, equity, FX, metals, and energies share the rest equally.",
         "Inside each asset class: similar groups share that class equally, and instruments share their group equally.",
         "Enough for the full 102-market Appendix C book test: %s."
@@ -433,10 +449,8 @@ def main():
         ),
         "Return rows: %d, %s -> %s"
         % (int(aggregate.shape[0]), str(aggregate.index.min().date()), str(aggregate.index.max().date())),
-        "On 1975-04-04 gold micro is three days old, volatility is near zero, and the portfolio return is -34.5%. That day dominates the full-sample skew.",
-        "From 2000 Sharpe=%.4f. From 2010 Sharpe=%.4f. From 2015 Sharpe=%.4f."
+        "From 2010 Sharpe=%.4f. From 2015 Sharpe=%.4f."
         % (
-            windows["from_2000"]["sharpe_ratio"],
             windows["from_2010"]["sharpe_ratio"],
             windows["from_2015"]["sharpe_ratio"],
         ),

@@ -1,17 +1,17 @@
 Strategy 4 jumbo portfolio, grouped handcrafted weights
 ======================================================
-Sample: 1970-01-01 through 2022-12-31.
+Sample: 2000-01-01 through 2022-12-31.
+An instrument is added once it has one calendar month of prices.
 Top split: volatility 5.4%. Agricultural, bonds and interest rates, equity, FX, metals, and energies share the rest equally.
 Inside each asset class: similar groups share that class equally, and instruments share their group equally.
 Enough for the full 102-market Appendix C book test: yes.
 Ran 102 instruments. Skipped 0.
-Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.384, cap 2.5).
+Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.358, cap 2.5).
 Weight sum 1.000000. Pre-cost.
 
-Aggregate Sharpe=0.3880, ann_mean=0.0370, ann_std=0.0953, skew=-13.6537, quant_ratio_lower=1.7871, quant_ratio_upper=1.7871, avg_drawdown=0.1608, max_drawdown=0.5632
-Return rows: 14387, 1970-02-06 -> 2022-12-31
-On 1975-04-04 gold micro is three days old, volatility is near zero, and the portfolio return is -34.5%. That day dominates the full-sample skew.
-From 2000 Sharpe=0.6238. From 2010 Sharpe=0.2871. From 2015 Sharpe=0.3099.
+Aggregate Sharpe=0.6149, ann_mean=0.0665, ann_std=0.1081, skew=-0.2128, quant_ratio_lower=1.3571, quant_ratio_upper=1.3571, avg_drawdown=0.1425, max_drawdown=0.5595
+Return rows: 6819, 2000-01-03 -> 2022-12-31
+From 2010 Sharpe=0.2715. From 2015 Sharpe=0.3153.
 
 Groups:
   Agricultural: risk 15.77%, 13 instruments
