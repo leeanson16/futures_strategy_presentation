@@ -1,11 +1,14 @@
 """
 Strategy 7 on the jumbo portfolio, using the strategy 4 grouped handcraft weights.
 
-Strategy 7 scales the strategy 4 position by a capped EWMAC(64, 256) forecast:
+Strategy 7 scales the strategy 4 position by a capped EWMAC(16, 64) forecast:
 position = forecast * average position / 10, with the forecast clipped to ±20.
+From strategy 7 onward the single trend forecast is EWMAC(16, 64).
 Volatility is 5.4% of instrument weight. Costs use the jumbo instrument config
-and exclude rolls, as in chapter7.py. Reported returns run from 2000-01-01
-through 2021-12-31. Capital is $50,000,000 and the risk target is 20%.
+and exclude rolls, as in chapter7.py. A market is added after one calendar month of prices.
+This file runs 1970-01-01 through 2022-12-31, 2000-01-01 through 2022-12-31,
+and 2000-01-01 through 2021-12-31.
+Capital is $50,000,000 and the risk target is 20%.
 """
 
 import json
@@ -52,7 +55,12 @@ def cash_cost_per_contract(per_block, percentage, per_trade, price, multiplier):
     return float(per_block) + float(percentage) * float(price) * float(multiplier) + float(per_trade)
 
 
-def main():
+def main(sample_start, sample_end, stem, fast_span=16):
+    # Price loading stops at SAMPLE_END, so set the window before reading files.
+    base.SAMPLE_START = pd.Timestamp(sample_start)
+    base.SAMPLE_END = pd.Timestamp(sample_end)
+    sample_start = base.SAMPLE_START
+    sample_end = base.SAMPLE_END
     config = pd.read_csv(grouped.CONFIG)
     asset_class = dict(zip(config.instrument, config.asset_class))
     costs = config.set_index("instrument")[
@@ -130,6 +138,7 @@ def main():
             multiplier=item["multiplier"],
             instrument_risk=risk,
         )
+        position, _add_on = grouped.position_after_one_month(position, item["frame"]["adjusted"])
         perc = calculate_perc_returns(
             position_contracts_held=position,
             adjusted_price=item["frame"]["adjusted"],
@@ -189,8 +198,6 @@ def main():
     raw_idm = float(div_multiplier_from_np(weight_vector, aligned))
     idm = min(raw_idm, base.IDM_CAP)
 
-    sample_start = base.SAMPLE_START
-    sample_end = base.SAMPLE_END
     perc_returns = {}
     precost_returns = {}
     long_only_returns = {}
@@ -204,11 +211,14 @@ def main():
             multiplier=item["multiplier"],
             instrument_risk=item["risk"],
         )
+        average_position, _add_on = grouped.position_after_one_month(
+            average_position, item["frame"]["adjusted"]
+        )
         position = calculate_position_with_trend_forecast_applied(
             adjusted_price=item["frame"]["adjusted"],
             average_position=average_position,
             stdev_ann_perc=item["risk"],
-            fast_span=64,
+            fast_span=fast_span,
         )
         final_price = item["frame"]["underlying"].dropna().iloc[-1]
         cost_scalar = cash_cost_per_contract(
@@ -288,10 +298,10 @@ def main():
     aggregate_row = {key: float(value) for key, value in aggregate_stats.items()}
     precost_row = {key: float(value) for key, value in precost_stats.items()}
     windows = {}
-    for label, start in (
-        ("from_2010", "2010-01-01"),
-        ("from_2015", "2015-01-01"),
-    ):
+    window_starts = [("from_2010", "2010-01-01"), ("from_2015", "2015-01-01")]
+    if sample_start < pd.Timestamp("2000-01-01"):
+        window_starts = [("from_2000", "2000-01-01")] + window_starts
+    for label, start in window_starts:
         window = aggregate[aggregate.index >= start]
         window_stats = calculate_stats(window)
         windows[label] = {
@@ -304,8 +314,11 @@ def main():
 
     summary = dict(
         strategy="Strategy seven, jumbo portfolio, grouped handcrafted weights",
-        method="Strategy 4 grouped weights with volatility fixed at 5.4%, then scaled by a capped EWMAC(64, 256) forecast (forecast * position / 10). Costs included, rolls excluded.",
-        enough_data_for_full_appendix_c=False,
+        method=(
+            "Strategy 4 grouped weights with volatility fixed at 5.4%%, then scaled by a capped EWMAC(%d, %d) forecast (forecast * position / 10). A market is added after one calendar month of prices. Costs included, rolls excluded."
+            % (fast_span, fast_span * 4)
+        ),
+        enough_data_for_full_appendix_c=len(skipped) == 0 and len(per_instrument) == 102,
         appendix_c_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
@@ -316,6 +329,8 @@ def main():
             idm_used=idm,
             idm_cap=base.IDM_CAP,
             volatility_weight=base.VOLATILITY_WEIGHT,
+            ewmac_fast=fast_span,
+            ewmac_slow=fast_span * 4,
             sample_start=str(sample_start.date()),
             sample_end=str(sample_end.date()),
             costs="instrument config cash cost, deflated with volatility; no roll costs",
@@ -329,23 +344,30 @@ def main():
         ),
         aggregate_windows=windows,
     )
-    with open(os.path.join(OUT_DIR, "jumbo_grouped_summary.json"), "w") as handle:
+    with open(os.path.join(OUT_DIR, stem + "_summary.json"), "w") as handle:
         json.dump(summary, handle, indent=2)
         handle.write("\n")
     pd.DataFrame(per_instrument).sort_values("weight", ascending=False).to_csv(
-        os.path.join(OUT_DIR, "jumbo_grouped_instrument_stats.csv"), index=False
+        os.path.join(OUT_DIR, stem + "_instrument_stats.csv"), index=False
     )
     aggregate.rename("aggregate_perc_return").to_csv(
-        os.path.join(OUT_DIR, "jumbo_grouped_aggregate_returns.csv")
+        os.path.join(OUT_DIR, stem + "_aggregate_returns.csv")
     )
 
+    full_book = len(skipped) == 0 and len(per_instrument) == 102
+    window_line = ". ".join(
+        "From %s Sharpe=%.4f" % (label.replace("from_", ""), windows[label]["sharpe_ratio"])
+        for label, _start in window_starts
+    )
     lines = [
         "Strategy 7 jumbo portfolio, grouped handcrafted weights",
         "=======================================================",
-        "Sample: 2000-01-01 through 2021-12-31.",
+        "Sample: %s through %s." % (sample_start.date(), sample_end.date()),
+        "A market is added after one calendar month of prices.",
         "Volatility weight 5.4%. The other asset classes share the rest equally.",
-        "EWMAC(64, 256) forecast, capped at +/-20, times the strategy 4 position divided by 10. Costs included, rolls excluded.",
-        "Enough for the full 102-market Appendix C book test: no.",
+        "EWMAC(%d, %d) forecast, capped at +/-20, times the strategy 4 position divided by 10. Costs included, rolls excluded."
+        % (fast_span, fast_span * 4),
+        "Enough for the full 102-market Appendix C book test: %s." % ("yes" if full_book else "no"),
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (
@@ -357,18 +379,24 @@ def main():
             base.IDM_CAP,
         ),
         "",
-        "With costs: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, max_drawdown=%.4f"
+        "With costs: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, skew=%.4f, quant_ratio_lower=%.4f, quant_ratio_upper=%.4f, avg_drawdown=%.4f, max_drawdown=%.4f"
         % (
             aggregate_row["sharpe_ratio"],
             aggregate_row["ann_mean"],
             aggregate_row["ann_std"],
+            aggregate_row["skew"],
+            aggregate_row["quant_ratio_lower"],
+            aggregate_row["quant_ratio_upper"],
+            aggregate_row["avg_drawdown"],
             aggregate_row["max_drawdown"],
         ),
-        "Before costs: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, max_drawdown=%.4f"
+        "Before costs: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, skew=%.4f, avg_drawdown=%.4f, max_drawdown=%.4f"
         % (
             precost_row["sharpe_ratio"],
             precost_row["ann_mean"],
             precost_row["ann_std"],
+            precost_row["skew"],
+            precost_row["avg_drawdown"],
             precost_row["max_drawdown"],
         ),
         "Long-only with costs: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, max_drawdown=%.4f"
@@ -382,18 +410,19 @@ def main():
         % (regression.slope, 100 * regression.intercept * BUSINESS_DAYS_IN_YEAR),
         "Return rows: %d, %s -> %s"
         % (int(aggregate.shape[0]), str(aggregate.index.min().date()), str(aggregate.index.max().date())),
-        "From 2010 Sharpe=%.4f. From 2015 Sharpe=%.4f."
-        % (windows["from_2010"]["sharpe_ratio"], windows["from_2015"]["sharpe_ratio"]),
+        window_line + ".",
         "",
         "Skipped:",
     ]
     for row in skipped:
         lines.append("  %s %s: %s" % (row["market_code"], row["name"], row["reason"]))
     text = "\n".join(lines) + "\n"
-    with open(os.path.join(OUT_DIR, "jumbo_grouped_summary.txt"), "w") as handle:
+    with open(os.path.join(OUT_DIR, stem + "_summary.txt"), "w") as handle:
         handle.write(text)
     print(text)
 
 
 if __name__ == "__main__":
-    main()
+    main("1970-01-01", "2022-12-31", "jumbo_1970_2022")
+    main("2000-01-01", "2022-12-31", "jumbo_2000_2022")
+    main("2000-01-01", "2021-12-31", "jumbo_2000_2021")
