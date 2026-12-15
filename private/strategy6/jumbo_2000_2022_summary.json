@@ -1,0 +1,69 @@
+{
+  "strategy": "Strategy six, jumbo portfolio, grouped handcrafted weights",
+  "method": "Strategy 4 grouped weights with volatility fixed at 5.4%, then long or short with the sign of EWMAC(16, 64). A market is added after one calendar month of prices. Costs included, rolls excluded.",
+  "enough_data_for_full_appendix_c": true,
+  "appendix_c_instruments": 102,
+  "instruments_run": 102,
+  "skipped": [],
+  "parameters": {
+    "capital": 50000000,
+    "risk_target_tau": 0.2,
+    "idm_raw": 3.357956446439873,
+    "idm_used": 2.5,
+    "idm_cap": 2.5,
+    "volatility_weight": 0.054,
+    "sample_start": "2000-01-01",
+    "sample_end": "2022-12-31",
+    "costs": "instrument config cash cost, deflated with volatility; no roll costs"
+  },
+  "aggregate_with_costs": {
+    "ann_mean": 0.07468445897917109,
+    "ann_std": 0.09775232126380604,
+    "sharpe_ratio": 0.7640172429012578,
+    "skew": -0.02335877788028759,
+    "avg_drawdown": 0.06070359957972539,
+    "max_drawdown": 0.24081553843665326,
+    "quant_ratio_lower": 1.6450513257757293,
+    "quant_ratio_upper": 1.6450513257757293
+  },
+  "aggregate_precost": {
+    "ann_mean": 0.07661203004143517,
+    "ann_std": 0.09774367967752456,
+    "sharpe_ratio": 0.7838054623500279,
+    "skew": -0.020444098227582325,
+    "avg_drawdown": 0.05928811857615431,
+    "max_drawdown": 0.2360705873105604,
+    "quant_ratio_lower": 1.649598376173098,
+    "quant_ratio_upper": 1.649598376173098
+  },
+  "long_only_with_costs": {
+    "ann_mean": 0.06560390920306604,
+    "ann_std": 0.1080770163022508,
+    "sharpe_ratio": 0.6070107359329439,
+    "skew": -0.21411116623105264,
+    "avg_drawdown": 0.14417408168267423,
+    "max_drawdown": 0.5613238838172898,
+    "quant_ratio_lower": 1.3569690220667352,
+    "quant_ratio_upper": 1.3569690220667352
+  },
+  "regression_vs_long_only": {
+    "beta": 0.014409036063346833,
+    "annual_alpha": 0.07379333799699277
+  },
+  "aggregate_windows": {
+    "from_2010": {
+      "sharpe_ratio": 0.4870918681172619,
+      "ann_mean": 0.050298064217589956,
+      "ann_std": 0.10326196660191679,
+      "max_drawdown": 0.24081553843665643,
+      "rows": 4149
+    },
+    "from_2015": {
+      "sharpe_ratio": 0.404492292030919,
+      "ann_mean": 0.04592573085557477,
+      "ann_std": 0.11353919904131139,
+      "max_drawdown": 0.24081553843665568,
+      "rows": 2586
+    }
+  }
+}
