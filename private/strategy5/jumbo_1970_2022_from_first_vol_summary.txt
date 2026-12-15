@@ -1,0 +1,9 @@
+Strategy 5, jumbo portfolio, grouped handcraft
+==============================================
+Window 1970-01-01 through 2022-09-30. Position starts when the volatility estimate exists.
+Volatility class weight 5.4000%. IDM 2.500 (raw 3.451, cap 2.5).
+EWMAC(16, 64) long-only filter. Costs included, rolls excluded. Ran 102 instruments.
+Returns: 14296, 1970-02-05 -> 2022-09-30. Capital 50,000,000.
+With costs daily: Sharpe=0.9542, ann_mean=0.0540, ann_std=0.0566, skew=-0.3061, avg_drawdown=0.0308, max_drawdown=0.1935
+With costs monthly: Sharpe=0.8528, ann_mean=0.0572, ann_std=0.0671, avg_drawdown=0.0234, max_drawdown=0.1657
+Before costs daily: Sharpe=0.9719, ann_mean=0.0549, ann_std=0.0565
