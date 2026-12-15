@@ -62,7 +62,8 @@ def calculate_position_with_symmetric_trend_filter_applied(
 ) -> pd.Series:
 
     filtered_position = copy(average_position)
-    ewmac_values = ewmac(adjusted_price)
+    # Strategy 6 onward uses EWMAC(16, 64) for the trend filter.
+    ewmac_values = ewmac(adjusted_price, fast_span=16, slow_span=64)
     bearish = ewmac_values < 0
     filtered_position[bearish] = -filtered_position[bearish]
 

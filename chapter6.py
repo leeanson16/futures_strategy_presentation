@@ -6,6 +6,7 @@ This is the provided example python code for Chapter six of the book:
 This code is copyright, Robert Carver 2022.
 Shared under https://www.gnu.org/licenses/gpl-3.0.en.html
 You may copy, modify, and share this code as long as this header is retained, and you disclose that it has been edited.
+Edited to pass EWMAC(16, 64) explicitly. Strategy 6 onward uses that speed.
 This code comes with no warranty, is not guaranteed to be accurate, and the author is not responsible for any losses that may result from it’s use.
 
 Results may not match the book exactly as different data may be used
@@ -61,7 +62,8 @@ def calculate_position_with_symmetric_trend_filter_applied(
 ) -> pd.Series:
 
     filtered_position = copy(average_position)
-    ewmac_values = ewmac(adjusted_price)
+    # Strategy 6 onward uses EWMAC(16, 64) for the trend filter.
+    ewmac_values = ewmac(adjusted_price, fast_span=16, slow_span=64)
     bearish = ewmac_values < 0
     filtered_position[bearish] = -filtered_position[bearish]
 

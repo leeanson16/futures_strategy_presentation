@@ -1,3 +1,4 @@
-Strategy 6 = chapter6.py: symmetric EWMAC(16,64) trend filter (long when bullish, short when bearish).
+Strategy 6 = chapter6.py: symmetric EWMAC(16, 64) trend filter (long when bullish, short when bearish).
+From strategy 6 onward the trend speed is EWMAC(16, 64). The spans are passed in chapter6.py.
 Demo portfolio: sp500+us10, 50/50, IDM=1.5, capital=$1m, tau=0.2, with costs.
 Root chapter6.py left unchanged.
