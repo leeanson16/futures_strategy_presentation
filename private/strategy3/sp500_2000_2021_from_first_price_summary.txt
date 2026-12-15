@@ -1,0 +1,31 @@
+Strategy 3, S&P 500 only
+========================
+Requested window: 2000-01-01 through 2021-12-31.
+One instrument. The 5.4% volatility-class weight is not used.
+The position starts when the volatility estimate exists. No forecast and no costs.
+Reported returns: 5622, 2000-01-03 -> 2021-12-31.
+Capital 100,000, risk target 20%, multiplier 5.
+Final instrument risk (ann %): 0.151943
+Minimum capital: 72,347.68
+Final position contracts: 5.5289
+Annualised turnover: 5.706300
+
+Stats (natural / daily):
+  ann_mean: 0.083205
+  ann_std: 0.198367
+  sharpe_ratio: 0.419452
+  skew: -0.492320
+  avg_drawdown: 0.204667
+  max_drawdown: 0.854939
+  quant_ratio_lower: 1.171014
+  quant_ratio_upper: 1.171014
+
+Stats (monthly):
+  ann_mean: 0.083058
+  ann_std: 0.171961
+  sharpe_ratio: 0.483002
+  skew: -0.483900
+  avg_drawdown: 0.186637
+  max_drawdown: 0.789038
+  quant_ratio_lower: 0.696058
+  quant_ratio_upper: 0.696058
