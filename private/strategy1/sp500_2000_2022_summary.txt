@@ -1,0 +1,28 @@
+Strategy 1, S&P 500 only
+========================
+Requested window: 2000-01-01 through 2022-12-31.
+One contract. The 5.4% volatility-class weight is not used.
+The position starts after one calendar month of prices. No forecast and no costs.
+Data: sp500.csv (1982-09-14 -> 2022-09-30, 10188 price rows).
+Reported returns: 5810, 2000-01-03 -> 2022-09-30.
+Position: 1 contract. Capital required: multiplier 5 times the current price.
+
+Stats (natural / daily):
+  ann_mean: 0.019328
+  ann_std: 0.194753
+  sharpe_ratio: 0.099245
+  skew: -0.430547
+  avg_drawdown: 0.328818
+  max_drawdown: 1.214104
+  quant_ratio_lower: 1.698349
+  quant_ratio_upper: 1.698349
+
+Stats (monthly):
+  ann_mean: 0.019282
+  ann_std: 0.161674
+  sharpe_ratio: 0.119263
+  skew: -0.829096
+  avg_drawdown: 0.306094
+  max_drawdown: 1.102386
+  quant_ratio_lower: 0.910475
+  quant_ratio_upper: 0.910475

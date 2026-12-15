@@ -1,0 +1,44 @@
+{
+  "book": "sp500",
+  "volatility_weight_applied": false,
+  "wait_one_month": false,
+  "capital": 1000000.0,
+  "idm": 1.0,
+  "weight": 1.0,
+  "cost_per_contract": 0.875,
+  "sample_start": "1970-01-01",
+  "sample_end": "2022-09-30",
+  "return_start": "1982-09-17",
+  "return_end": "2022-09-30",
+  "return_rows": 10185,
+  "stats_daily_with_costs": {
+    "ann_mean": 0.03428091635400121,
+    "ann_std": 0.20160050958455053,
+    "sharpe_ratio": 0.17004379812653161,
+    "skew": 0.1291042312350386,
+    "avg_drawdown": 0.2525698208094042,
+    "max_drawdown": 0.8994759766302998,
+    "quant_ratio_lower": 1.2667473756464727,
+    "quant_ratio_upper": 1.2667473756464727
+  },
+  "stats_monthly_with_costs": {
+    "ann_mean": 0.03402590304042706,
+    "ann_std": 0.1766714975999336,
+    "sharpe_ratio": 0.1925941847024896,
+    "skew": 0.0298587371433345,
+    "avg_drawdown": 0.22745261230937142,
+    "max_drawdown": 0.8435680705796897,
+    "quant_ratio_lower": 0.8629571906893204,
+    "quant_ratio_upper": 0.8629571906893204
+  },
+  "stats_daily_precost": {
+    "ann_mean": 0.03496801771374878,
+    "ann_std": 0.20158285040837623,
+    "sharpe_ratio": 0.17346722522728936,
+    "skew": 0.1304540638897723,
+    "avg_drawdown": 0.2486949217477894,
+    "max_drawdown": 0.8950588971326041,
+    "quant_ratio_lower": 1.2425227286682448,
+    "quant_ratio_upper": 1.2425227286682448
+  }
+}

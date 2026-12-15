@@ -1,0 +1,30 @@
+Strategy 2, S&P 500 only
+========================
+Requested window: 2000-01-01 through 2021-12-31.
+One instrument. The 5.4% volatility-class weight is not used.
+The position starts after one calendar month of prices. No forecast and no costs.
+Fixed annual risk from the last 30 percentage changes: 0.187031.
+Data in the risk estimate: 1982-09-14 -> 2021-12-31, 10000 price rows.
+Reported returns: 5622, 2000-01-03 -> 2021-12-31.
+Capital 100,000, risk target 20%, multiplier 5.
+Final position contracts: 4.4916. Minimum capital: 89,054.62.
+
+Stats (natural / daily):
+  ann_mean: 0.075269
+  ann_std: 0.205985
+  sharpe_ratio: 0.365408
+  skew: 0.028634
+  avg_drawdown: 0.159224
+  max_drawdown: 0.827449
+  quant_ratio_lower: 1.840990
+  quant_ratio_upper: 1.840990
+
+Stats (monthly):
+  ann_mean: 0.075135
+  ann_std: 0.160405
+  sharpe_ratio: 0.468409
+  skew: -0.493785
+  avg_drawdown: 0.140650
+  max_drawdown: 0.712993
+  quant_ratio_lower: 1.042965
+  quant_ratio_upper: 1.042965

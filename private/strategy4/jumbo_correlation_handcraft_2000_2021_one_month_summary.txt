@@ -1,0 +1,38 @@
+Strategy 4, jumbo portfolio, correlation handcrafted weights
+============================================================
+Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
+Method: book pages 141-145, via chapter4_handcrafting.py.
+Correlation of each instrument's own risk-targeted return sets the weights and the IDM.
+Volatility class weight 3.1250% (vix 1.5625%, v2x 1.5625%).
+IDM 2.500 (raw 3.128, cap 2.5). Ran 102 instruments. Skipped 0. Capital 50,000,000.
+Weight sum 1.000000. Risk target 20%. No forecast and no costs.
+Returns: 6464, 2000-01-03 -> 2021-12-31.
+Daily: Sharpe=0.8452, ann_mean=0.0821, ann_std=0.0972, skew=-0.5080, avg_drawdown=0.0640, max_drawdown=0.3446
+Monthly: Sharpe=0.7527, ann_mean=0.0943, ann_std=0.1252, avg_drawdown=0.0529, max_drawdown=0.2795
+
+Largest weights:
+  eu_insure EU Insurance 1.5625%
+  eu_oil EU Oil 1.5625%
+  eu_tech EU Technology 1.5625%
+  eu_travel EU Travel 1.5625%
+  eu_utils EU Utilities 1.5625%
+  msciasia MSCI Asia 1.5625%
+  ftsechinaa FTSE China A 1.5625%
+  ftsechinah FTSE China H 1.5625%
+  nifty Indian NIFTY 1.5625%
+  nikkei Japan NIKKEI 1.5625%
+  nikkei400 Japan NIKKEI 400 1.5625%
+  mummy Japan Mothers index 1.5625%
+
+Smallest weights:
+  livecow Live Cattle 0.7812%
+  oaties Oats 0.7812%
+  redwheat Red Wheat 0.7812%
+  rice Rice 0.7812%
+  soybean Soybeans 0.7812%
+  soymeal Soybean Meal 0.7812%
+  soyoil Soybean Oil 0.7812%
+  wheat Wheat 0.7812%
+
+Skipped:
+  none

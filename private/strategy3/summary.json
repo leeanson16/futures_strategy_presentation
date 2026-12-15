@@ -1,13 +1,20 @@
 {
-  "strategy": "Strategy three (chapter3.py)",
-  "description": "Variable-risk (EWMA) position sizing on S&P futures; tau=0.2, capital=100000",
+  "strategy": "Strategy three, S&P 500 only",
+  "method": "Chapter 3 variable risk sizing on the shipped S&P 500 future. One instrument, so the 5.4% volatility-class weight is not used. Capital 100,000, risk target 20%, multiplier 5. No forecast and no costs.",
+  "instrument": "sp500",
+  "snp_only": true,
+  "volatility_weight_applied": false,
+  "volatility_weight_reason": "one instrument and no volatility market",
   "data_file": "sp500.csv",
-  "data_rows": 10188,
+  "requested_start": "1970-01-01",
+  "requested_end": "2022-12-31",
   "data_start": "1982-09-14",
   "data_end": "2022-09-30",
-  "enough_data": true,
+  "return_start": "1982-09-17",
+  "return_end": "2022-09-30",
+  "return_rows": 10185,
   "parameters": {
-    "multiplier": 5,
+    "multiplier": 5.0,
     "risk_target_tau": 0.2,
     "capital": 100000.0,
     "fx": 1.0,
@@ -21,7 +28,7 @@
     "ann_mean": 0.10059025557638546,
     "ann_std": 0.20149663417453378,
     "sharpe_ratio": 0.4992155625252553,
-    "skew": -1.0578701114997369,
+    "skew": -1.0578701114997366,
     "avg_drawdown": 0.15412388782553824,
     "max_drawdown": 0.854939454108862,
     "quant_ratio_lower": 1.20525929219926,
@@ -36,6 +43,5 @@
     "max_drawdown": 0.8099720098160157,
     "quant_ratio_lower": 0.7907870429579373,
     "quant_ratio_upper": 0.7907870429579373
-  },
-  "code_saved": "private/strategy3/chapter3.py"
+  }
 }

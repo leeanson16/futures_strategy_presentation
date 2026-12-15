@@ -1,30 +1,31 @@
-Strategy 3 results
-==================
-Data: sp500.csv (1982-09-14 -> 2022-09-30, 10188 rows)
-Enough data: yes
+Strategy 3, S&P 500 only
+========================
+Requested window: 1970-01-01 through 2022-12-31.
+One instrument. The 5.4% volatility-class weight is not used.
+Data: sp500.csv (1982-09-14 -> 2022-09-30, 10188 price rows).
+Reported returns: 10185, 1982-09-17 -> 2022-09-30.
+Capital 100,000, risk target 20%, multiplier 5.
 Final instrument risk (ann %): 0.200260
 Minimum capital: 72,924.74
 Final position contracts: 5.4851
 Annualised turnover: 5.698037
 
 Stats (natural / daily):
-  ann_mean: 0.10059025557638546
-  ann_std: 0.20149663417453378
-  sharpe_ratio: 0.4992155625252553
-  skew: -1.0578701114997369
-  avg_drawdown: 0.15412388782553824
-  max_drawdown: 0.854939454108862
-  quant_ratio_lower: 1.20525929219926
-  quant_ratio_upper: 1.20525929219926
+  ann_mean: 0.100590
+  ann_std: 0.201497
+  sharpe_ratio: 0.499216
+  skew: -1.057870
+  avg_drawdown: 0.154124
+  max_drawdown: 0.854939
+  quant_ratio_lower: 1.205259
+  quant_ratio_upper: 1.205259
 
 Stats (monthly):
-  ann_mean: 0.09984197177548262
-  ann_std: 0.18280907283364892
-  sharpe_ratio: 0.5461543578109823
-  skew: -0.6764033585552146
-  avg_drawdown: 0.1404180848660624
-  max_drawdown: 0.8099720098160157
-  quant_ratio_lower: 0.7907870429579373
-  quant_ratio_upper: 0.7907870429579373
-
-Files: chapter3.py, NOTES.txt, summary.json, returns_and_positions.csv
+  ann_mean: 0.099842
+  ann_std: 0.182809
+  sharpe_ratio: 0.546154
+  skew: -0.676403
+  avg_drawdown: 0.140418
+  max_drawdown: 0.809972
+  quant_ratio_lower: 0.790787
+  quant_ratio_upper: 0.790787

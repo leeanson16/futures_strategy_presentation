@@ -1,0 +1,9 @@
+Strategy 6, S&P 500 only
+========================
+Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
+Weight 100%. IDM 1. No volatility market, so the 5.4% class weight is not used.
+EWMAC(16, 64) long or short. Cost $0.875 per contract, scaled with volatility. Rolls excluded.
+Returns: 5622, 2000-01-03 -> 2021-12-31. Capital 1,000,000.
+With costs daily: Sharpe=0.2870, ann_mean=0.0569, ann_std=0.1984, skew=-0.3688, avg_drawdown=0.1576, max_drawdown=0.4573
+With costs monthly: Sharpe=0.3354, ann_mean=0.0568, ann_std=0.1695, avg_drawdown=0.1381, max_drawdown=0.4139
+Before costs daily: Sharpe=0.2903, ann_mean=0.0576, ann_std=0.1984

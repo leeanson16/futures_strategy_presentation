@@ -1,0 +1,57 @@
+{
+  "book": "jumbo",
+  "weighting": "Page 142 groups. Asset classes share equally, so the volatility class is not fixed at 5.4%. Similar groups and instruments share that class equally. Correlation sets the IDM only.",
+  "volatility_class_fixed": false,
+  "asset_classes": [
+    "Agricultural",
+    "Bonds and interest rates",
+    "Energies",
+    "Equity",
+    "FX",
+    "Metals",
+    "Volatility"
+  ],
+  "asset_class_count": 7,
+  "volatility_class_weight": 0.14285714285714285,
+  "volatility_instruments": [
+    {
+      "stub": "vix",
+      "market": "VIX",
+      "weight": 0.07142857142857142
+    },
+    {
+      "stub": "v2x",
+      "market": "V2TX",
+      "weight": 0.07142857142857142
+    }
+  ],
+  "wait_one_month": false,
+  "instruments": 102,
+  "idm_raw": 4.148055007277521,
+  "idm_used": 2.5,
+  "sample_start": "2000-01-01",
+  "sample_end": "2021-12-31",
+  "return_start": "2000-01-03",
+  "return_end": "2021-12-31",
+  "return_rows": 6468,
+  "stats_daily": {
+    "ann_mean": 0.06453307030811811,
+    "ann_std": 0.09343874442282885,
+    "sharpe_ratio": 0.690645734879454,
+    "skew": -0.09109838880271696,
+    "avg_drawdown": 0.17388804037500344,
+    "max_drawdown": 0.5662979220046306,
+    "quant_ratio_lower": 1.3067362865446044,
+    "quant_ratio_upper": 1.3067362865446044
+  },
+  "stats_monthly": {
+    "ann_mean": 0.07411219793197941,
+    "ann_std": 0.11504334443214762,
+    "sharpe_ratio": 0.6442110866803831,
+    "skew": -0.20276005336952113,
+    "avg_drawdown": 0.15704598182646337,
+    "max_drawdown": 0.5156074658387799,
+    "quant_ratio_lower": 0.9287152630606288,
+    "quant_ratio_upper": 0.9287152630606288
+  }
+}

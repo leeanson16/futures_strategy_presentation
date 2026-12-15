@@ -1,0 +1,20 @@
+Strategy 3, static instrument selection
+=======================================
+Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
+Selected 11 instruments. Handcrafted volatility weight before the cap: 18.7500%.
+Volatility class weight used: 5.4000%. IDM 2.500 (raw 3.415, cap 2.5).
+Returns: 6279, 2000-01-03 -> 2021-12-31. Capital 50,000,000. No forecast and no costs.
+Daily: Sharpe=0.7723, ann_mean=0.0997, ann_std=0.1291, skew=-0.2254, avg_drawdown=0.0666, max_drawdown=0.2909
+Monthly: Sharpe=0.8331, ann_mean=0.1112, ann_std=0.1335, avg_drawdown=0.0505, max_drawdown=0.2361
+Selected:
+  PA pallad weight 7.2769%
+  SND sgd weight 7.2769%
+  GBP gbp weight 7.2769%
+  VIX vix weight 3.6000%
+  MNQ nasdaq_micro weight 14.5538%
+  RP gbpeur weight 14.5538%
+  ESTX50 eurostx weight 14.5538%
+  GBM bobl weight 14.5538%
+  MXP mxp weight 7.2769%
+  V2TX v2x weight 1.8000%
+  ETHUSDRR ethereum weight 7.2769%

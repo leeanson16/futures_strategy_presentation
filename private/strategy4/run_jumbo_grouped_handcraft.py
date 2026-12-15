@@ -9,8 +9,10 @@ instruments form a group, each of those groups gets an equal share of the
 asset-class weight, and each instrument gets an equal share of its group.
 Equity sectors sit in the equity group. The instrument diversification
 multiplier is 1 / sqrt(w' C w), capped at 2.5. Risk target is 20% and capital
-is $50,000,000. Reported returns run from 2000-01-01 through 2021-12-31.
-Percentage returns are before costs.
+is $50,000,000. Reported returns run from 1970-01-01 through 2022-12-31.
+An instrument is added once it has one calendar month of prices.
+Percentage returns are before costs. The shared jumbo window in
+run_jumbo_handcraft.py stays 2000-01-01 through 2021-12-31.
 """
 
 import json
@@ -27,13 +29,39 @@ import pandas as pd
 sys.path.insert(0, "/workspace")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from chapter1 import calculate_stats
+import chapter1
+from chapter1 import calculate_stats, MONTH
+
+
+def _sum_at_frequency(perc_return, at_frequency=chapter1.NATURAL):
+    # Pandas no longer accepts the book's "1M" offset. Month-end is the same bucket.
+    if at_frequency == MONTH:
+        return perc_return.resample("ME").sum()
+    return chapter1._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
+
+
+chapter1._sum_at_frequency_original = chapter1.sum_at_frequency
+chapter1.sum_at_frequency = _sum_at_frequency
 from chapter3 import (
     calculate_perc_returns,
     calculate_position_series_given_variable_risk,
 )
 from chapter4_static_instrument_selection import div_multiplier_from_np
 import run_jumbo_handcraft as base
+
+# This run only. The shared jumbo window stays 2000-01-01 through 2021-12-31.
+base.SAMPLE_START = pd.Timestamp("1970-01-01")
+base.SAMPLE_END = pd.Timestamp("2022-12-31")
+
+
+def position_after_one_month(position, price_index):
+    # Trade from the first date that is one calendar month after the first price.
+    # Prices inside that month stay in the volatility estimate.
+    first = price_index.dropna().index.min()
+    add_on = pd.Timestamp(first) + pd.DateOffset(months=1)
+    held = position.copy()
+    held.loc[held.index < add_on] = np.nan
+    return held, add_on
 
 CONFIG = os.path.join(base.ROOT, "private/jumbo_data/meta/instrument_config_jumbo.csv")
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -69,7 +97,7 @@ SIMILAR_GROUPS = {
         "Europe government": ["oat", "shatz", "bobl", "bund", "buxl", "btp3", "btp", "bono"],
         "Asia government": ["jgb", "kr3", "kr10"],
         "Short-term interest rates": ["sofr"],
-        "Swap futures": ["liw"],
+        "Swap futures": ["liw", "n1u"],
     },
     "Equity": {
         "US indexes": ["dow_mini", "nasdaq_micro", "r1000", "russell_mini", "sp400", "sp500_micro"],
@@ -124,15 +152,6 @@ def main():
                     market_code=row.market_code,
                     name=row.appendix_name,
                     reason="no price file in the source dataset",
-                )
-            )
-            continue
-        if stub == "gas_last":
-            skipped.append(
-                dict(
-                    market_code=row.market_code,
-                    name=row.appendix_name,
-                    reason="jumbo gas_last was removed and there is no separate shipped last-day gas series",
                 )
             )
             continue
@@ -194,6 +213,8 @@ def main():
             multiplier=item["multiplier"],
             instrument_risk=risk,
         )
+        position, add_on = position_after_one_month(position, item["frame"]["adjusted"])
+        item["added_on"] = add_on
         perc = calculate_perc_returns(
             position_contracts_held=position,
             adjusted_price=item["frame"]["adjusted"],
@@ -290,6 +311,7 @@ def main():
             multiplier=item["multiplier"],
             instrument_risk=item["risk"],
         )
+        position, _add_on = position_after_one_month(position, item["frame"]["adjusted"])
         perc = calculate_perc_returns(
             position_contracts_held=position,
             adjusted_price=item["frame"]["adjusted"],
@@ -325,6 +347,7 @@ def main():
                 group_risk_weight=group_shares[item["group"]],
                 subgroup_risk_weight=item["subgroup_risk"],
                 weight=weights[name],
+                added_on=str(item["added_on"].date()),
                 rows=int(priced.shape[0]),
                 start=str(priced.index.min().date()) if len(priced) else "",
                 end=str(priced.index.max().date()) if len(priced) else "",
@@ -340,6 +363,8 @@ def main():
     aggregate = pd.DataFrame(perc_returns).sort_index().sum(axis=1, min_count=1).dropna()
     aggregate_stats = calculate_stats(aggregate)
     aggregate_row = {key: float(value) for key, value in aggregate_stats.items()}
+    monthly_stats = calculate_stats(aggregate, MONTH)
+    monthly_row = {key: float(value) for key, value in monthly_stats.items()}
     windows = {}
     for label, start in (
         ("from_2000", "2000-01-01"),
@@ -360,7 +385,7 @@ def main():
         strategy="Strategy four, jumbo portfolio, grouped handcrafted weights",
         method="Volatility is fixed at 5.4%. The other asset classes share the rest equally, then similar groups and instruments share that class equally (book page 142)",
         groups=group_rows,
-        enough_data_for_full_appendix_c=False,
+        enough_data_for_full_appendix_c=len(skipped) == 0 and len(per_instrument) == 102,
         appendix_c_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
@@ -379,6 +404,7 @@ def main():
             sample_end=str(base.SAMPLE_END.date()),
         ),
         aggregate=aggregate_row,
+        aggregate_monthly=monthly_row,
         aggregate_windows=windows,
         data_notes=[
             "Volatility receives 5.4% of instrument weight. The other six asset classes share the remaining 94.6% equally.",
@@ -386,10 +412,11 @@ def main():
             "Bitcoin and ether are a crypto group inside metals, because the instrument config places them in metals and they are not similar to gold or copper.",
             "Inside an asset class, each similar group gets an equal share, and each instrument in that group gets an equal share.",
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
-            "gas_last is omitted so shipped gas is not counted twice.",
-            "N1U (live symbol YIY) has no source prices. RY is the Barchart YENEUR series.",
-            "Reported returns run from 2000-01-01 through 2021-12-31.",
-            "Prices after 2021-12-31 are excluded. Earlier prices remain in the volatility estimate.",
+            "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
+            "N1U (live symbol YIY) is stub n1u in the swap-futures group. RY is the Barchart YENEUR series.",
+            "Reported returns run from 1970-01-01 through 2022-12-31.",
+            "Prices after 2022-12-31 are excluded. Earlier prices remain in the volatility estimate.",
+            "An instrument is added on the first date at least one calendar month after its first price. Earlier prices stay in the volatility estimate and are not traded.",
         ],
     )
     with open(os.path.join(OUT_DIR, "jumbo_grouped_handcraft_summary.json"), "w") as handle:
@@ -406,10 +433,12 @@ def main():
     lines = [
         "Strategy 4 jumbo portfolio, grouped handcrafted weights",
         "======================================================",
-        "Sample: 2000-01-01 through 2021-12-31.",
+        "Sample: 1970-01-01 through 2022-12-31.",
+        "An instrument is added once it has one calendar month of prices.",
         "Top split: volatility 5.4%. Agricultural, bonds and interest rates, equity, FX, metals, and energies share the rest equally.",
         "Inside each asset class: similar groups share that class equally, and instruments share their group equally.",
-        "Enough for the full 102-market Appendix C book test: no.",
+        "Enough for the full 102-market Appendix C book test: %s."
+        % ("yes" if len(skipped) == 0 and len(per_instrument) == 102 else "no"),
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (
@@ -422,15 +451,21 @@ def main():
         ),
         "Weight sum %.6f. Pre-cost." % weight_sum,
         "",
-        "Aggregate Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, max_drawdown=%.4f"
+        "Aggregate Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, skew=%.4f, quant_ratio_lower=%.4f, quant_ratio_upper=%.4f, avg_drawdown=%.4f, max_drawdown=%.4f"
         % (
             aggregate_row["sharpe_ratio"],
             aggregate_row["ann_mean"],
             aggregate_row["ann_std"],
+            aggregate_row["skew"],
+            aggregate_row["quant_ratio_lower"],
+            aggregate_row["quant_ratio_upper"],
+            aggregate_row["avg_drawdown"],
             aggregate_row["max_drawdown"],
         ),
         "Return rows: %d, %s -> %s"
         % (int(aggregate.shape[0]), str(aggregate.index.min().date()), str(aggregate.index.max().date())),
+        "Monthly Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f."
+        % (monthly_row["sharpe_ratio"], monthly_row["ann_mean"], monthly_row["ann_std"]),
         "From 2000 Sharpe=%.4f. From 2010 Sharpe=%.4f. From 2015 Sharpe=%.4f."
         % (
             windows["from_2000"]["sharpe_ratio"],

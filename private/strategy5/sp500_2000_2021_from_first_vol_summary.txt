@@ -1,0 +1,9 @@
+Strategy 5, S&P 500 only
+========================
+Window 2000-01-01 through 2021-12-31. Position starts when the volatility estimate exists.
+Weight 100%. IDM 1. No volatility market, so the 5.4% class weight is not used.
+EWMAC(16, 64) long-only filter. Cost $0.875 per contract, scaled with volatility. Rolls excluded.
+Returns: 5622, 2000-01-03 -> 2021-12-31. Capital 1,000,000.
+With costs daily: Sharpe=0.4613, ann_mean=0.0700, ann_std=0.1518, skew=-0.8990, avg_drawdown=0.1255, max_drawdown=0.4627
+With costs monthly: Sharpe=0.5199, ann_mean=0.0699, ann_std=0.1345, avg_drawdown=0.0996, max_drawdown=0.4124
+Before costs daily: Sharpe=0.4636, ann_mean=0.0704, ann_std=0.1518

@@ -30,38 +30,44 @@
     {
       "group": "Bonds and interest rates",
       "risk_weight": 0.15766666666666665,
-      "instruments": 19,
+      "instruments": 21,
       "subgroups": [
         {
           "subgroup": "US government",
-          "risk_weight": 0.03941666666666666,
+          "risk_weight": 0.03153333333333333,
           "instruments": 7,
-          "instrument_weight": 0.005630952380952381
+          "instrument_weight": 0.004504761904761905
+        },
+        {
+          "subgroup": "Swap futures",
+          "risk_weight": 0.03153333333333333,
+          "instruments": 2,
+          "instrument_weight": 0.015766666666666665
         },
         {
           "subgroup": "Short-term interest rates",
-          "risk_weight": 0.03941666666666666,
+          "risk_weight": 0.03153333333333333,
           "instruments": 1,
-          "instrument_weight": 0.03941666666666666
+          "instrument_weight": 0.03153333333333333
         },
         {
           "subgroup": "Europe government",
-          "risk_weight": 0.03941666666666666,
+          "risk_weight": 0.03153333333333333,
           "instruments": 8,
-          "instrument_weight": 0.004927083333333333
+          "instrument_weight": 0.003941666666666666
         },
         {
           "subgroup": "Asia government",
-          "risk_weight": 0.03941666666666666,
+          "risk_weight": 0.03153333333333333,
           "instruments": 3,
-          "instrument_weight": 0.013138888888888887
+          "instrument_weight": 0.01051111111111111
         }
       ]
     },
     {
       "group": "Equity",
       "risk_weight": 0.15766666666666665,
-      "instruments": 33,
+      "instruments": 34,
       "subgroups": [
         {
           "subgroup": "US indexes",
@@ -84,21 +90,21 @@
         {
           "subgroup": "Asia indexes",
           "risk_weight": 0.03941666666666666,
-          "instruments": 11,
-          "instrument_weight": 0.003583333333333333
+          "instruments": 12,
+          "instrument_weight": 0.003284722222222222
         }
       ]
     },
     {
       "group": "FX",
       "risk_weight": 0.15766666666666665,
-      "instruments": 16,
+      "instruments": 17,
       "subgroups": [
         {
           "subgroup": "Developed",
           "risk_weight": 0.07883333333333332,
-          "instruments": 10,
-          "instrument_weight": 0.007883333333333332
+          "instruments": 11,
+          "instrument_weight": 0.007166666666666666
         },
         {
           "subgroup": "Emerging",
@@ -136,10 +142,16 @@
     {
       "group": "Energies",
       "risk_weight": 0.15766666666666665,
-      "instruments": 5,
+      "instruments": 6,
       "subgroups": [
         {
           "subgroup": "Crude",
+          "risk_weight": 0.05255555555555555,
+          "instruments": 2,
+          "instrument_weight": 0.026277777777777775
+        },
+        {
+          "subgroup": "Natural gas",
           "risk_weight": 0.05255555555555555,
           "instruments": 2,
           "instrument_weight": 0.026277777777777775
@@ -149,12 +161,6 @@
           "risk_weight": 0.05255555555555555,
           "instruments": 2,
           "instrument_weight": 0.026277777777777775
-        },
-        {
-          "subgroup": "Natural gas",
-          "risk_weight": 0.05255555555555555,
-          "instruments": 1,
-          "instrument_weight": 0.05255555555555555
         }
       ]
     },
@@ -172,81 +178,65 @@
       ]
     }
   ],
-  "enough_data_for_full_appendix_c": false,
+  "enough_data_for_full_appendix_c": true,
   "appendix_c_instruments": 102,
-  "instruments_run": 97,
-  "skipped": [
-    {
-      "market_code": "LIW",
-      "name": "5-year US ERIS Swap",
-      "reason": "no price file in the source dataset"
-    },
-    {
-      "market_code": "N1U",
-      "name": "10-year US Swap",
-      "reason": "no price file in the source dataset"
-    },
-    {
-      "market_code": "NIFTY",
-      "name": "Indian NIFTY",
-      "reason": "no price file in the source dataset"
-    },
-    {
-      "market_code": "RY",
-      "name": "EUR/JPY",
-      "reason": "no price file in the source dataset"
-    },
-    {
-      "market_code": "HH",
-      "name": "Gas last day",
-      "reason": "jumbo gas_last was removed and there is no separate shipped last-day gas series"
-    }
-  ],
+  "instruments_run": 102,
+  "skipped": [],
   "parameters": {
     "capital": 50000000,
     "risk_target_tau": 0.2,
     "weights": "volatility 5.4%, other asset classes equal, similar groups equal, instruments in a group equal",
     "volatility_weight": 0.054,
     "weight_sum": 0.9999999999999999,
-    "idm_raw": 3.553020374329063,
+    "idm_raw": 3.357956446439873,
     "idm_used": 2.5,
     "idm_cap": 2.5,
-    "correlation_variance": 0.07921448520770151,
+    "correlation_variance": 0.08868494114518304,
     "costs": "not included; chapter 4 percentage returns are pre-cost",
-    "sample_start": "2000-01-01",
-    "sample_end": "2021-12-31"
+    "sample_start": "1970-01-01",
+    "sample_end": "2022-12-31"
   },
   "aggregate": {
-    "ann_mean": 0.08399208439728018,
-    "ann_std": 0.10749177785392212,
-    "sharpe_ratio": 0.7813814793483341,
-    "skew": -0.15821281868577253,
-    "avg_drawdown": 0.13327928981119364,
-    "max_drawdown": 0.5444591351620076,
-    "quant_ratio_lower": 1.3105170231221555,
-    "quant_ratio_upper": 1.3105170231221555
+    "ann_mean": 0.04344677363261145,
+    "ann_std": 0.08272165403750285,
+    "sharpe_ratio": 0.5252164519451501,
+    "skew": -0.21426845199436476,
+    "avg_drawdown": 0.11277226520577834,
+    "max_drawdown": 0.5594622429234575,
+    "quant_ratio_lower": 1.8022243525672648,
+    "quant_ratio_upper": 1.8022243525672648
+  },
+  "aggregate_monthly": {
+    "ann_mean": 0.04614720647718573,
+    "ann_std": 0.10223579831082795,
+    "sharpe_ratio": 0.4513801157681009,
+    "skew": -0.5064911420000271,
+    "avg_drawdown": 0.1007876258282996,
+    "max_drawdown": 0.49816586839544863,
+    "quant_ratio_lower": 1.500654923784678,
+    "quant_ratio_upper": 1.500654923784678
   },
   "aggregate_windows": {
     "from_2000": {
-      "sharpe_ratio": 0.7821089546215323,
-      "ann_mean": 0.08414820351326024,
-      "ann_std": 0.10759140784160963,
-      "max_drawdown": 0.5444591351620076,
-      "rows": 6468
+      "sharpe_ratio": 0.6155110317476468,
+      "ann_mean": 0.06658579149389739,
+      "ann_std": 0.10817968819313849,
+      "max_drawdown": 0.5594622429234561,
+      "rows": 6819
     },
     "from_2010": {
-      "sharpe_ratio": 0.4740164435015039,
-      "ann_mean": 0.05075647155752277,
-      "ann_std": 0.10707744900702318,
-      "max_drawdown": 0.5444591351620055,
-      "rows": 3798
+      "sharpe_ratio": 0.2715315105583917,
+      "ann_mean": 0.030352300361468056,
+      "ann_std": 0.11178187127913805,
+      "max_drawdown": 0.5594622429234577,
+      "rows": 4149
     },
     "from_2015": {
-      "sharpe_ratio": 0.5612733655075908,
-      "ann_mean": 0.06383085999130948,
-      "ann_std": 0.11372508284547526,
-      "max_drawdown": 0.3325477925133151,
-      "rows": 2235
+      "sharpe_ratio": 0.3152805147401161,
+      "ann_mean": 0.03831101857224119,
+      "ann_std": 0.12151407010934608,
+      "max_drawdown": 0.33433795573132546,
+      "rows": 2586
     }
   },
   "data_notes": [
@@ -255,9 +245,10 @@
     "Bitcoin and ether are a crypto group inside metals, because the instrument config places them in metals and they are not similar to gold or copper.",
     "Inside an asset class, each similar group gets an equal share, and each instrument in that group gets an equal share.",
     "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs.",
-    "gas_last is omitted so shipped gas is not counted twice.",
-    "LIW, N1U, NIFTY, and RY have no source prices.",
-    "Reported returns run from 2000-01-01 through 2021-12-31.",
-    "Prices after 2021-12-31 are excluded. Earlier prices remain in the volatility estimate."
+    "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
+    "N1U (live symbol YIY) is stub n1u in the swap-futures group. RY is the Barchart YENEUR series.",
+    "Reported returns run from 1970-01-01 through 2022-12-31.",
+    "Prices after 2022-12-31 are excluded. Earlier prices remain in the volatility estimate.",
+    "An instrument is added on the first date at least one calendar month after its first price. Earlier prices stay in the volatility estimate and are not traded."
   ]
 }

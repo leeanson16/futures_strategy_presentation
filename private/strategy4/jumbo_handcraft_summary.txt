@@ -1,19 +1,19 @@
 Strategy 4 jumbo portfolio, handcrafted weights
 ==============================================
 Method: book pages 141-145, via chapter4_handcrafting.py.
-Enough for the full 102-market Appendix C book test: no.
-Ran 97 instruments. Skipped 5.
-Capital 50,000,000, risk target 20%, handcrafted weights (sum 1.000000), IDM 2.500 (raw 2.849, cap 2.5).
+Sample: 1970-01-01 through 2022-12-31.
+An instrument is added once it has one calendar month of prices.
+Enough for the full 102-market Appendix C book test: yes.
+Ran 102 instruments. Skipped 0.
+Capital 50,000,000, risk target 20%, handcrafted weights (sum 1.000000), IDM 2.500 (raw 2.901, cap 2.5).
 Pre-cost. Correlation input is each instrument's own risk-targeted return.
+Volatility class weight: 3.1250% (vix 1.5625%, v2x 1.5625%).
 
-Aggregate Sharpe=0.4271, ann_mean=0.0392, ann_std=0.0919, max_drawdown=0.5404
-Return rows: 14808, 1970-02-06 -> 2024-03-29
-From 2000 Sharpe=0.6339. From 2010 Sharpe=0.4525. From 2015 Sharpe=0.3304.
+Aggregate Sharpe=0.4862, ann_mean=0.0379, ann_std=0.0779, skew=-0.5491, quant_ratio_lower=1.9846, quant_ratio_upper=1.9846, avg_drawdown=0.0859, max_drawdown=0.5311
+Return rows: 14366, 1970-03-04 -> 2022-12-31
+From 2000 Sharpe=0.6139. From 2010 Sharpe=0.3483. From 2015 Sharpe=0.2481.
 
 Largest weights:
-  eu_auto EU Auto 1.5625%
-  eu_basic EU Basic materials 1.5625%
-  eu_health EU Health 1.5625%
   eu_insure EU Insurance 1.5625%
   eu_oil EU Oil 1.5625%
   eu_tech EU Technology 1.5625%
@@ -22,7 +22,10 @@ Largest weights:
   msciasia MSCI Asia 1.5625%
   ftsechinaa FTSE China A 1.5625%
   ftsechinah FTSE China H 1.5625%
+  nifty Indian NIFTY 1.5625%
   nikkei Japan NIKKEI 1.5625%
+  nikkei400 Japan NIKKEI 400 1.5625%
+  mummy Japan Mothers index 1.5625%
 
 Smallest weights:
   livecow Live Cattle 0.7812%
@@ -35,8 +38,3 @@ Smallest weights:
   wheat Wheat 0.7812%
 
 Skipped:
-  LIW 5-year US ERIS Swap: no price file in the source dataset
-  N1U 10-year US Swap: no price file in the source dataset
-  NIFTY Indian NIFTY: no price file in the source dataset
-  RY EUR/JPY: no price file in the source dataset
-  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series

@@ -1,0 +1,67 @@
+{
+  "book": "static_instrument_selection",
+  "weighting": "Selector from chapter 4. Weights are the correlation-cluster handcraft: groups split by correlation, equal risk in each group. The volatility class is then reset to 5.4% when a volatility market is selected.",
+  "selected": [
+    "pallad",
+    "sgd",
+    "cad",
+    "bund",
+    "cac",
+    "v2x",
+    "dax",
+    "vix",
+    "eur"
+  ],
+  "handcraft_weights": {
+    "pallad": 0.0625,
+    "sgd": 0.125,
+    "cad": 0.125,
+    "bund": 0.125,
+    "cac": 0.125,
+    "v2x": 0.125,
+    "dax": 0.125,
+    "vix": 0.125,
+    "eur": 0.0625
+  },
+  "weights_after_vol_cap": {
+    "v2x": 0.027,
+    "vix": 0.027,
+    "pallad": 0.07883333333333332,
+    "sgd": 0.15766666666666665,
+    "cad": 0.15766666666666665,
+    "bund": 0.15766666666666665,
+    "cac": 0.15766666666666665,
+    "dax": 0.15766666666666665,
+    "eur": 0.07883333333333332
+  },
+  "handcraft_volatility_weight": 0.25,
+  "volatility_class_weight": 0.054,
+  "wait_one_month": true,
+  "idm_raw": 3.240570630003113,
+  "idm_used": 2.5,
+  "sample_start": "1970-01-01",
+  "sample_end": "2022-09-30",
+  "return_start": "1972-10-17",
+  "return_end": "2022-09-30",
+  "return_rows": 13456,
+  "stats_daily": {
+    "ann_mean": 0.030847739237649757,
+    "ann_std": 0.13316896970882963,
+    "sharpe_ratio": 0.2316435976421347,
+    "skew": -0.25666308050776243,
+    "avg_drawdown": 0.2730803770665112,
+    "max_drawdown": 0.9338480309975787,
+    "quant_ratio_lower": 1.353217860843952,
+    "quant_ratio_upper": 1.353217860843952
+  },
+  "stats_monthly": {
+    "ann_mean": 0.032428685873579305,
+    "ann_std": 0.1486677488858402,
+    "sharpe_ratio": 0.21812858617023131,
+    "skew": -0.24329305988160949,
+    "avg_drawdown": 0.270234111167456,
+    "max_drawdown": 0.8955048957177961,
+    "quant_ratio_lower": 1.0696431928188332,
+    "quant_ratio_upper": 1.0696431928188332
+  }
+}

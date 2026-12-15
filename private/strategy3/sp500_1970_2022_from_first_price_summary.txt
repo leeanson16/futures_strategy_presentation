@@ -1,0 +1,31 @@
+Strategy 3, S&P 500 only
+========================
+Requested window: 1970-01-01 through 2022-12-31.
+One instrument. The 5.4% volatility-class weight is not used.
+The position starts when the volatility estimate exists. No forecast and no costs.
+Reported returns: 10185, 1982-09-17 -> 2022-09-30.
+Capital 100,000, risk target 20%, multiplier 5.
+Final instrument risk (ann %): 0.200260
+Minimum capital: 72,924.74
+Final position contracts: 5.4851
+Annualised turnover: 5.696292
+
+Stats (natural / daily):
+  ann_mean: 0.100590
+  ann_std: 0.201497
+  sharpe_ratio: 0.499216
+  skew: -1.057870
+  avg_drawdown: 0.154124
+  max_drawdown: 0.854939
+  quant_ratio_lower: 1.205259
+  quant_ratio_upper: 1.205259
+
+Stats (monthly):
+  ann_mean: 0.099842
+  ann_std: 0.182809
+  sharpe_ratio: 0.546154
+  skew: -0.676403
+  avg_drawdown: 0.140418
+  max_drawdown: 0.809972
+  quant_ratio_lower: 0.790787
+  quant_ratio_upper: 0.790787

@@ -1,0 +1,48 @@
+{
+  "strategy": "Strategy two, S&P 500 only",
+  "method": "Chapter 2: one fixed annual risk from the last 30 percentage changes in the window. Capital 100,000, risk target 20%, multiplier 5. One instrument, so the 5.4% volatility-class weight is not used. The position starts on the first price. No forecast and no costs.",
+  "instrument": "sp500",
+  "snp_only": true,
+  "volatility_weight_applied": false,
+  "volatility_weight_reason": "one instrument and no volatility market",
+  "wait_one_month": false,
+  "data_file": "sp500.csv",
+  "requested_start": "1970-01-01",
+  "requested_end": "2022-12-31",
+  "data_start": "1982-09-14",
+  "data_end": "2022-09-30",
+  "return_start": "1982-09-15",
+  "return_end": "2022-09-30",
+  "return_rows": 10187,
+  "parameters": {
+    "multiplier": 5.0,
+    "capital": 100000.0,
+    "risk_target_tau": 0.2,
+    "fx": 1.0,
+    "fixed_instrument_risk_ann_perc": 0.23405868594200582,
+    "risk_window_days": 30,
+    "final_price": 3641.5,
+    "final_position_contracts": 4.693047118313067,
+    "minimum_capital": 85232.4704857814
+  },
+  "stats_natural": {
+    "ann_mean": 0.07454854722720042,
+    "ann_std": 0.16282700280125678,
+    "sharpe_ratio": 0.4578389698555884,
+    "skew": -1.055853433159313,
+    "avg_drawdown": 0.08994888999409513,
+    "max_drawdown": 0.6611944812307216,
+    "quant_ratio_lower": 1.6951062518784825,
+    "quant_ratio_upper": 1.6951062518784825
+  },
+  "stats_monthly": {
+    "ann_mean": 0.07400851584623415,
+    "ann_std": 0.12757119693417662,
+    "sharpe_ratio": 0.5801349961811567,
+    "skew": -0.5142429555363429,
+    "avg_drawdown": 0.07684189416165182,
+    "max_drawdown": 0.5697351141031377,
+    "quant_ratio_lower": 0.9932301706526572,
+    "quant_ratio_upper": 0.9932301706526572
+  }
+}

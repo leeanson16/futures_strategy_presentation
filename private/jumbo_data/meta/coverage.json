@@ -3,8 +3,8 @@
   "source_path": "data/futures/",
   "dest": "private/jumbo_data/",
   "jumbo_instruments_required": 102,
-  "copied": 101,
-  "missing": 1,
+  "copied": 102,
+  "missing": 0,
   "enough_data_for_jumbo_strat4_backtest": true,
   "fx_series_copied": [
     {
@@ -68,14 +68,7 @@
       "source": "SGDUSD.csv"
     }
   ],
-  "missing_instruments": [
-    {
-      "market_code": "N1U",
-      "appendix_name": "10-year US Swap",
-      "currency": "USD",
-      "reason": "Live CBOT symbol is YIY (USIRS10). N1U is the delisted 10-year MAC swap. Roll calendar only; no adjusted or multiple price CSV."
-    }
-  ],
+  "missing_instruments": [],
   "substitutes": [
     {
       "market_code": "GE",

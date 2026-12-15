@@ -6,6 +6,7 @@ This is the provided example python code for Chapter seven of the book:
 This code is copyright, Robert Carver 2022.
 Shared under https://www.gnu.org/licenses/gpl-3.0.en.html
 You may copy, modify, and share this code as long as this header is retained, and you disclose that it has been edited.
+Edited so the strategy 7 worked example uses EWMAC(16, 64). That speed is for strategy 7 only.
 This code comes with no warranty, is not guaranteed to be accurate, and the author is not responsible for any losses that may result from it’s use.
 
 Results may not match the book exactly as different data may be used
@@ -38,7 +39,7 @@ def calculate_position_dict_with_trend_forecast_applied(
     adjusted_prices_dict: dict,
     average_position_contracts_dict: dict,
     std_dev_dict: dict,
-    fast_span: int = 64,
+    fast_span: int = 16,
 ) -> dict:
 
     list_of_instruments = list(adjusted_prices_dict.keys())
@@ -60,11 +61,12 @@ def calculate_position_dict_with_trend_forecast_applied(
     return position_dict_with_trend_filter
 
 
+# Strategy 7 uses EWMAC(16, 64). Other strategies pass their own fast span.
 def calculate_position_with_trend_forecast_applied(
     adjusted_price: pd.Series,
     average_position: pd.Series,
     stdev_ann_perc: standardDeviation,
-    fast_span: int = 64,
+    fast_span: int = 16,
 ) -> pd.Series:
 
     forecast = calculate_forecast_for_ewmac(
@@ -160,7 +162,7 @@ if __name__ == "__main__":
         adjusted_prices_dict=adjusted_prices_dict,
         average_position_contracts_dict=average_position_contracts_dict,
         std_dev_dict=std_dev_dict,
-        fast_span=64,
+        fast_span=16,
     )
 
     ## note doesn't include roll costs

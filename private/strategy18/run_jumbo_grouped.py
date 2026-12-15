@@ -11,7 +11,7 @@ price volatility, scaled by 1.26, and capped at ±20. The position is that
 forecast times the strategy 4 size, divided by 10, then a 10% no-trade
 buffer. Profits use the adjusted futures price. Volatility instruments take
 5.4% of instrument weight. Costs use the jumbo instrument config and exclude
-rolls. Reported returns run from 2000-01-01 through 2021-12-31. Capital is
+rolls. Reported returns run from 1970-01-01 through 2022-12-31. Capital is
 $50,000,000 and the risk target is 20%.
 """
 
@@ -42,6 +42,10 @@ from scipy.stats import linregress
 import chapter5
 import run_jumbo_grouped_handcraft as grouped
 import run_jumbo_handcraft as base
+
+# This run only. The shared jumbo window stays 2000-01-01 through 2021-12-31.
+base.SAMPLE_START = pd.Timestamp("1970-01-01")
+base.SAMPLE_END = pd.Timestamp("2022-12-31")
 
 
 def _deflated_costs(stddev_series, cost_per_contract):
@@ -139,15 +143,6 @@ def main():
                     market_code=row.market_code,
                     name=row.appendix_name,
                     reason="no price file in the source dataset",
-                )
-            )
-            continue
-        if stub == "gas_last":
-            skipped.append(
-                dict(
-                    market_code=row.market_code,
-                    name=row.appendix_name,
-                    reason="jumbo gas_last was removed and there is no separate shipped last-day gas series",
                 )
             )
             continue
@@ -398,23 +393,21 @@ def main():
     precost_row = {key: float(value) for key, value in precost_stats.items()}
     windows = {}
     for label, start in (
+        ("from_2000", "2000-01-01"),
         ("from_2010", "2010-01-01"),
         ("from_2015", "2015-01-01"),
     ):
         window = aggregate[aggregate.index >= start]
         window_stats = calculate_stats(window)
-        windows[label] = {
-            "sharpe_ratio": float(window_stats["sharpe_ratio"]),
-            "ann_mean": float(window_stats["ann_mean"]),
-            "ann_std": float(window_stats["ann_std"]),
-            "max_drawdown": float(window_stats["max_drawdown"]),
-            "rows": int(window.shape[0]),
-        }
+        windows[label] = {key: float(value) for key, value in window_stats.items()}
+        windows[label]["rows"] = int(window.shape[0])
+        windows[label]["start"] = str(window.index.min().date())
+        windows[label]["end"] = str(window.index.max().date())
 
     summary = dict(
         strategy="Strategy eighteen, jumbo portfolio, grouped handcrafted weights",
         method="Strategy 4 grouped weights with volatility instruments fixed at 5.4%. Asset-class trend: equal mix of EWMAC speeds 2, 4, 8, 16, 32, and 64 on the cumulative average normalised price of the handcraft asset class, scaled by the instrument's own daily price volatility, FDM 1.26, 10% buffer. Profits use the adjusted price. Costs included, roll costs excluded.",
-        enough_data_for_full_appendix_c=False,
+        enough_data_for_full_appendix_c=len(per_instrument) == 102 and len(skipped) == 0,
         appendix_c_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
@@ -456,11 +449,12 @@ def main():
     lines = [
         "Strategy 18 jumbo portfolio, grouped handcrafted weights",
         "========================================================",
-        "Sample: 2000-01-01 through 2021-12-31.",
+        "Sample: %s through %s." % (sample_start.date(), sample_end.date()),
         "Volatility instruments weight 5.4%. The other asset classes share the rest equally.",
         "Asset-class trend. Equal mix of EWMAC speeds 2, 4, 8, 16, 32, and 64 on the cumulative average normalised price of the handcraft asset class. Each forecast is divided by that instrument's own daily price volatility. FDM %.2f, cap +/-20, times the strategy 4 position divided by 10, then a 10%% no-trade buffer. Profits use the adjusted price. Costs included, roll costs excluded."
         % FORECAST_DIVERSIFICATION_MULTIPLIER,
-        "Enough for the full 102-market Appendix C book test: no.",
+        "Enough for the full 102-market Appendix C book test: %s."
+        % ("yes" if len(per_instrument) == 102 and len(skipped) == 0 else "no"),
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (
@@ -497,6 +491,20 @@ def main():
         % (regression.slope, 100 * regression.intercept * BUSINESS_DAYS_IN_YEAR),
         "Return rows: %d, %s -> %s"
         % (int(aggregate.shape[0]), str(aggregate.index.min().date()), str(aggregate.index.max().date())),
+        "From 2000, with costs: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f, skew=%.4f, quant_ratio_lower=%.4f, quant_ratio_upper=%.4f, avg_drawdown=%.4f, max_drawdown=%.4f, rows=%d, %s -> %s."
+        % (
+            windows["from_2000"]["sharpe_ratio"],
+            windows["from_2000"]["ann_mean"],
+            windows["from_2000"]["ann_std"],
+            windows["from_2000"]["skew"],
+            windows["from_2000"]["quant_ratio_lower"],
+            windows["from_2000"]["quant_ratio_upper"],
+            windows["from_2000"]["avg_drawdown"],
+            windows["from_2000"]["max_drawdown"],
+            windows["from_2000"]["rows"],
+            windows["from_2000"]["start"],
+            windows["from_2000"]["end"],
+        ),
         "From 2010 Sharpe=%.4f. From 2015 Sharpe=%.4f."
         % (windows["from_2010"]["sharpe_ratio"], windows["from_2015"]["sharpe_ratio"]),
         "",

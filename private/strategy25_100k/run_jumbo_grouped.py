@@ -153,15 +153,6 @@ def main():
                 )
             )
             continue
-        if stub == "gas_last":
-            skipped.append(
-                dict(
-                    market_code=row.market_code,
-                    name=row.appendix_name,
-                    reason="jumbo gas_last was removed and there is no separate shipped last-day gas series",
-                )
-            )
-            continue
         group = grouped.CLASS_TO_GROUP.get(asset_class.get(stub))
         if group is None:
             skipped.append(

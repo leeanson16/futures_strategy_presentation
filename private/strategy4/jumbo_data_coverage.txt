@@ -2,14 +2,8 @@ Strat 4 Jumbo portfolio (Appendix C) — data check
 =================================================
 
 Appendix C Jumbo instruments: 102
-Copied into private/jumbo_data/prices: 98
-Still missing: 4
-
-Missing:
-  - LIW (5-year US ERIS Swap): live CBOT symbol YIW (USIRS5ERIS, 5-year Eris SOFR). LIW is the delisted Eris LIBOR code. Roll calendar only; no adjusted or multiple price CSV.
-  - N1U (10-year US Swap): live CBOT symbol YIY (USIRS10). N1U is the delisted 10-year MAC swap. Roll calendar only; no adjusted or multiple price CSV.
-  - NIFTY (Indian NIFTY): Indian NIFTY — listed in instrumentconfig but no price CSV in this dataset.
-  - RY (EUR/JPY): EUR/JPY FX futures — no matching series in adjusted/multiple prices.
+Copied into private/jumbo_data/prices: 102
+Still missing: 0
 
 Source: https://github.com/leeanson16/futures_trading_strategies (data/futures/)
 See private/jumbo_data/README.txt and meta/mapping_appendix_c_to_pst.csv
