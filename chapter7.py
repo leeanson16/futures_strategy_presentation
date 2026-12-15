@@ -6,7 +6,7 @@ This is the provided example python code for Chapter seven of the book:
 This code is copyright, Robert Carver 2022.
 Shared under https://www.gnu.org/licenses/gpl-3.0.en.html
 You may copy, modify, and share this code as long as this header is retained, and you disclose that it has been edited.
-Edited so the worked example uses EWMAC(16, 64). Strategy 6 onward uses that speed.
+Edited so the strategy 7 worked example uses EWMAC(16, 64). That speed is for strategy 7 only.
 This code comes with no warranty, is not guaranteed to be accurate, and the author is not responsible for any losses that may result from it’s use.
 
 Results may not match the book exactly as different data may be used
@@ -61,7 +61,7 @@ def calculate_position_dict_with_trend_forecast_applied(
     return position_dict_with_trend_filter
 
 
-# Strategy 6 onward uses EWMAC(16, 64), so the forecast default is fast span 16.
+# Strategy 7 uses EWMAC(16, 64). Other strategies pass their own fast span.
 def calculate_position_with_trend_forecast_applied(
     adjusted_price: pd.Series,
     average_position: pd.Series,
@@ -69,16 +69,17 @@ def calculate_position_with_trend_forecast_applied(
     fast_span: int = 16,
 ) -> pd.Series:
 
-    # Strategy 7 is EWMAC(16, 64). The speed-16 forecast scalar is 4.1.
-    ewmac_values = ewmac(adjusted_price, fast_span=16, slow_span=64)
-    daily_price_vol = stdev_ann_perc.daily_risk_price_terms()
-    forecast = (ewmac_values / daily_price_vol * 4.1).clip(-20, 20)
+    forecast = calculate_forecast_for_ewmac(
+        adjusted_price=adjusted_price,
+        stdev_ann_perc=stdev_ann_perc,
+        fast_span=fast_span,
+    )
 
     return forecast * average_position / 10
 
 
 def calculate_forecast_for_ewmac(
-    adjusted_price: pd.Series, stdev_ann_perc: standardDeviation, fast_span: int = 16
+    adjusted_price: pd.Series, stdev_ann_perc: standardDeviation, fast_span: int = 64
 ):
 
     scaled_ewmac = calculate_scaled_forecast_for_ewmac(
@@ -94,7 +95,7 @@ def calculate_forecast_for_ewmac(
 def calculate_scaled_forecast_for_ewmac(
     adjusted_price: pd.Series,
     stdev_ann_perc: standardDeviation,
-    fast_span: int = 16,
+    fast_span: int = 64,
 ):
 
     scalar_dict = {64: 1.91, 32: 2.79, 16: 4.1, 8: 5.95, 4: 8.53, 2: 12.1}
@@ -112,7 +113,7 @@ def calculate_scaled_forecast_for_ewmac(
 def calculate_risk_adjusted_forecast_for_ewmac(
     adjusted_price: pd.Series,
     stdev_ann_perc: standardDeviation,
-    fast_span: int = 16,
+    fast_span: int = 64,
 ):
 
     ewmac_values = ewmac(adjusted_price, fast_span=fast_span, slow_span=fast_span * 4)
