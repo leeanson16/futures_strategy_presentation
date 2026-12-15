@@ -1,13 +1,17 @@
 """
 Strategy 11 on the jumbo book.
 
-Strategy 11 mixes carry and trend. The forecast is an equal mix of carry
-smoothed over 5, 20, 60, and 120 days and EWMAC at speeds 16, 32, and 64.
-Each rule is capped at +/-20. The mix is multiplied by the forecast
-diversification multiplier for seven rules and capped at +/-20. The
-position is that forecast times the variable-risk position, divided by 10,
-then a 10% no-trade buffer. Costs are the volatility-scaled cash cost.
-Rolls are not charged.
+Strategy 11 mixes carry and trend. Each instrument keeps the EWMAC speeds
+2, 4, 8, 16, 32, and 64 and the carry spans 5, 20, 60, and 120 whose book
+turnover is inside the cost limit. The limit is
+[0.15 - cost per trade x rolls per year x 2] / cost per trade, because each
+roll is charged twice. When both styles remain, trend shares 60% and carry
+shares 40%, split equally inside the style. A style that is empty leaves
+its share with the style that remains. The weighted forecast is multiplied
+by the forecast diversification multiplier for the number of rules kept,
+capped at +/-20, times the variable-risk position divided by 10, then a
+10% no-trade buffer. Costs are the volatility-scaled cash cost. Rolls are
+not charged on the backtest, only in the speed limit.
 
 The jumbo book uses the page 142 groups. The volatility class is 5.4%. The
 other classes, then similar groups, then instruments, share equally. The
@@ -45,7 +49,7 @@ from chapter3 import (
 from chapter4_static_instrument_selection import div_multiplier_from_np
 from chapter5 import calculate_perc_returns_with_costs
 from chapter8 import apply_buffer_single_period
-from chapter11 import calculate_position_with_forecast_applied, get_fdm
+from chapter11 import calculate_forecast, get_fdm
 import run_jumbo_grouped_handcraft as grouped
 import run_jumbo_handcraft as base
 
@@ -58,16 +62,11 @@ WINDOWS = (
     ("1970-01-01", "2022-09-30", "1970_2022"),
     ("2000-01-01", "2021-12-31", "2000_2021"),
 )
-RULE_SPEC = [
-    dict(function="carry", span=5),
-    dict(function="carry", span=20),
-    dict(function="carry", span=60),
-    dict(function="carry", span=120),
-    dict(function="ewmac", fast_span=16),
-    dict(function="ewmac", fast_span=32),
-    dict(function="ewmac", fast_span=64),
-]
-FORECAST_DIVERSIFICATION_MULTIPLIER = get_fdm(len(RULE_SPEC))
+EWMAC_TURNOVER = [(2, 98.5), (4, 50.2), (8, 25.4), (16, 13.2), (32, 7.6), (64, 5.2)]
+CARRY_TURNOVER = [(5, 5.75), (20, 3.12), (60, 1.82), (120, 1.22)]
+COST_BUDGET = 0.15
+TREND_WEIGHT = 0.60
+CARRY_WEIGHT = 0.40
 
 
 def stats_rows(series):
@@ -108,16 +107,87 @@ def read_carry(path):
     return frame[needed]
 
 
-def forecast_position(average, risk, carry, adjusted):
-    optimal = calculate_position_with_forecast_applied(
-        average_position=average,
-        stdev_ann_perc=risk,
-        carry_price=carry,
-        adjusted_price=adjusted,
-        rule_spec=RULE_SPEC,
+def rolls_per_year(carry):
+    # Median number of times the priced contract month changes in a year.
+    if carry is None or "PRICE_CONTRACT" not in carry.columns:
+        return 4
+    contract = pd.to_numeric(carry["PRICE_CONTRACT"], errors="coerce").dropna()
+    if contract.empty:
+        return 4
+    month_id = contract.astype("int64") // 100
+    changed = month_id.ne(month_id.shift())
+    changed.iloc[0] = False
+    counts = changed.groupby(changed.index.year).sum()
+    if counts.empty:
+        return 4
+    rolls = int(round(float(counts.median())))
+    return min(12, max(1, rolls))
+
+
+def turnover_limit(sr_cost, rolls):
+    # Holding cost counts the close and the open of each roll.
+    if sr_cost is None or not np.isfinite(sr_cost) or sr_cost <= 0:
+        return None
+    return (COST_BUDGET - sr_cost * rolls * 2) / sr_cost
+
+
+def rules_inside_limit(limit):
+    if limit is None:
+        return list(EWMAC_TURNOVER), list(CARRY_TURNOVER)
+    ewmac = [rule for rule in EWMAC_TURNOVER if rule[1] < limit]
+    carry = [rule for rule in CARRY_TURNOVER if rule[1] < limit]
+    return ewmac, carry
+
+
+def weighted_rules(ewmac, carry):
+    # Both styles present: 60% trend, 40% carry. One style: it takes 100%.
+    chosen = []
+    if ewmac and carry:
+        trend_each = TREND_WEIGHT / len(ewmac)
+        carry_each = CARRY_WEIGHT / len(carry)
+        chosen.extend(("ewmac", span, trend_each) for span, _turnover in ewmac)
+        chosen.extend(("carry", span, carry_each) for span, _turnover in carry)
+    elif ewmac:
+        each = 1.0 / len(ewmac)
+        chosen.extend(("ewmac", span, each) for span, _turnover in ewmac)
+    elif carry:
+        each = 1.0 / len(carry)
+        chosen.extend(("carry", span, each) for span, _turnover in carry)
+    return chosen
+
+
+def forecast_position(average, risk, carry, adjusted, cost, price, multiplier, rolls):
+    ann_vol = float(risk.dropna().iloc[-1])
+    annual_risk = price * multiplier * ann_vol
+    sr_cost = cost / annual_risk if annual_risk > 0 else np.nan
+    limit = turnover_limit(sr_cost, rolls)
+    chosen = weighted_rules(*rules_inside_limit(limit))
+    detail = dict(
+        rules=len(chosen),
+        ewmac=[span for kind, span, _weight in chosen if kind == "ewmac"],
+        carry=[span for kind, span, _weight in chosen if kind == "carry"],
+        fdm=None if not chosen else float(get_fdm(len(chosen))),
     )
-    optimal = optimal.reindex(average.index)
-    return buffer_position(optimal, average)
+    if not chosen:
+        optimal = average * 0.0
+        return buffer_position(optimal, average), detail
+    weighted = []
+    for kind, span, weight in chosen:
+        if kind == "ewmac":
+            rule = dict(function="ewmac", fast_span=span)
+        else:
+            rule = dict(function="carry", span=span)
+        forecast = calculate_forecast(
+            stdev_ann_perc=risk,
+            carry_price=carry,
+            adjusted_price=adjusted,
+            rule=rule,
+        )
+        weighted.append(forecast * weight)
+    combined = pd.concat(weighted, axis=1, sort=False).sum(axis=1, min_count=1)
+    capped = (combined * detail["fdm"]).clip(-20, 20)
+    optimal = (capped * average / 10).reindex(average.index)
+    return buffer_position(optimal, average), detail
 
 
 def buffer_position(optimal_position, average_position, buffer_size=0.10):
@@ -296,6 +366,7 @@ def run_jumbo(prepared):
             idm = min(raw_idm, base.IDM_CAP)
             costs = {}
             plain = {}
+            mixes = {}
             for name in names:
                 item = by_stub[name]
                 average = calculate_position_series_given_variable_risk(
@@ -305,9 +376,22 @@ def run_jumbo(prepared):
                     multiplier=item["multiplier"],
                     instrument_risk=item["risk"],
                 )
-                position = forecast_position(
-                    average, item["risk"], item["carry"], item["frame"]["adjusted"]
+                price = float(item["frame"]["underlying"].dropna().iloc[-1])
+                position, detail = forecast_position(
+                    average,
+                    item["risk"],
+                    item["carry"],
+                    item["frame"]["adjusted"],
+                    item["cost"],
+                    price,
+                    item["multiplier"],
+                    rolls_per_year(item["carry"]),
                 )
+                mix = "EWMAC %s; carry %s" % (
+                    ",".join(str(span) for span in detail["ewmac"]) or "none",
+                    ",".join(str(span) for span in detail["carry"]) or "none",
+                )
+                mixes[mix] = mixes.get(mix, 0) + 1
                 position = held_position(position, item["frame"]["adjusted"], wait)
                 costs[name] = calculate_perc_returns_with_costs(
                     position_contracts_held=position,
@@ -349,6 +433,10 @@ def run_jumbo(prepared):
                 stats_daily_with_costs=daily,
                 stats_monthly_with_costs=monthly,
                 stats_daily_precost=pre_daily,
+                rule_mixes=mixes,
+            )
+            mix_line = "; ".join(
+                "%s (%d)" % (name, count) for name, count in sorted(mixes.items())
             )
             lines = [
                 "Strategy 11, jumbo portfolio, grouped handcraft",
@@ -357,8 +445,9 @@ def run_jumbo(prepared):
                 % (start.date(), end.date(), rule),
                 "Volatility class weight %.4f%%. IDM %.3f (raw %.3f, cap 2.5)."
                 % (100 * vol_weight, idm, raw_idm),
-                "Equal mix of carry spans 5, 20, 60, and 120 and EWMAC 16, 32, and 64. FDM %.2f, then a 10%% buffer. Costs included, rolls excluded. Ran %d instruments."
-                % (FORECAST_DIVERSIFICATION_MULTIPLIER, len(names)),
+                "Rules whose turnover exceeds [0.15 - cost x rolls x 2] / cost are dropped. Trend 60%%, carry 40%% when both remain. Costs included, rolls excluded from the backtest. Ran %d instruments."
+                % len(names),
+                "Rule sets: %s" % mix_line,
                 "Returns: %d, %s -> %s. Capital %s."
                 % (
                     aggregate.shape[0],

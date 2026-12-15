@@ -11,33 +11,38 @@
   "return_end": "2022-09-30",
   "return_rows": 14296,
   "stats_daily_with_costs": {
-    "ann_mean": 0.09063805653407653,
-    "ann_std": 0.1184047537192013,
-    "sharpe_ratio": 0.7654933918364973,
-    "skew": 48.167974337186294,
-    "avg_drawdown": 0.03840146513552381,
-    "max_drawdown": 0.28800608001693817,
-    "quant_ratio_lower": 2.197100179120759,
-    "quant_ratio_upper": 2.197100179120759
+    "ann_mean": 0.0946943364798693,
+    "ann_std": 0.11701778678720846,
+    "sharpe_ratio": 0.8092302809663171,
+    "skew": 50.09403524423421,
+    "avg_drawdown": 0.036259873621789694,
+    "max_drawdown": 0.24886247364301983,
+    "quant_ratio_lower": 2.30965391626054,
+    "quant_ratio_upper": 2.30965391626054
   },
   "stats_monthly_with_costs": {
-    "ann_mean": 0.09610573992863611,
-    "ann_std": 0.1234621306311718,
-    "sharpe_ratio": 0.7784228203200251,
-    "skew": 10.12303021921928,
-    "avg_drawdown": 0.024910819046191975,
-    "max_drawdown": 0.2473588117405825,
-    "quant_ratio_lower": 2.026253954866153,
-    "quant_ratio_upper": 2.026253954866153
+    "ann_mean": 0.10040671239489306,
+    "ann_std": 0.12383414034064057,
+    "sharpe_ratio": 0.8108160812413783,
+    "skew": 10.24699906152272,
+    "avg_drawdown": 0.020498566843685537,
+    "max_drawdown": 0.19853886004073384,
+    "quant_ratio_lower": 2.845579511504385,
+    "quant_ratio_upper": 2.845579511504385
   },
   "stats_daily_precost": {
-    "ann_mean": 0.09215030041988893,
-    "ann_std": 0.11883112002458843,
-    "sharpe_ratio": 0.775472791982616,
-    "skew": 47.92150015061206,
-    "avg_drawdown": 0.038562872841442865,
-    "max_drawdown": 0.29670566874624704,
-    "quant_ratio_lower": 2.189590351405644,
-    "quant_ratio_upper": 2.189590351405644
+    "ann_mean": 0.0970118619311894,
+    "ann_std": 0.11741672114612672,
+    "sharpe_ratio": 0.8262184549546124,
+    "skew": 49.86280460480673,
+    "avg_drawdown": 0.03559849642156392,
+    "max_drawdown": 0.25105135650613075,
+    "quant_ratio_lower": 2.2866150271173837,
+    "quant_ratio_upper": 2.2866150271173837
+  },
+  "rule_mixes": {
+    "EWMAC 2,4,8,16,32,64; carry 5,20,60,120": 98,
+    "EWMAC 4,8,16,32,64; carry 5,20,60,120": 3,
+    "EWMAC 8,16,32,64; carry 5,20,60,120": 1
   }
 }
