@@ -1,0 +1,11 @@
+Strategy 3, jumbo portfolio, volatility class not fixed
+=======================================================
+Window 1970-01-01 through 2022-09-30. Position starts after one calendar month.
+Active asset classes: 7. Each class, including volatility, gets 14.2857%.
+Volatility instruments:
+  VIX vix weight 7.1429%
+  V2TX v2x weight 7.1429%
+IDM 2.500 (raw 3.974, cap 2.5). Ran 102 instruments. Capital 50,000,000.
+Returns: 14274, 1970-03-04 -> 2022-09-30. No forecast and no costs.
+Daily: Sharpe=0.5067, ann_mean=0.0372, ann_std=0.0733, skew=-0.1372, avg_drawdown=0.1182, max_drawdown=0.5392
+Monthly: Sharpe=0.4499, ann_mean=0.0394, ann_std=0.0876, avg_drawdown=0.1043, max_drawdown=0.4885
