@@ -1,0 +1,9 @@
+Strategy 10, S&P 500 only
+=========================
+Window 1970-01-01 through 2022-09-30. Position starts when the volatility estimate exists.
+Weight 100%. IDM 1. No volatility market, so the 5.4% class weight is not used.
+Carry smoothed over 5, 20, 60, and 120 days, FDM 1.04, then a 10% buffer. Cost $0.875 per contract, scaled with volatility. Rolls excluded.
+Returns: 10186, 1982-09-16 -> 2022-09-30. Capital 1,000,000.
+With costs daily: Sharpe=-0.1423, ann_mean=-0.0180, ann_std=0.1263, skew=1.4841, avg_drawdown=1.1122, max_drawdown=1.8746
+With costs monthly: Sharpe=-0.1491, ann_mean=-0.0178, ann_std=0.1196, avg_drawdown=1.0699, max_drawdown=1.8219
+Before costs daily: Sharpe=-0.1419, ann_mean=-0.0179, ann_std=0.1263
