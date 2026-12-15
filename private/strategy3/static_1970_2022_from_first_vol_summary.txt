@@ -1,0 +1,14 @@
+Strategy 3, static instrument selection
+=======================================
+Window 1970-01-01 through 2022-09-30. Position starts when the volatility estimate exists.
+Selected 5 instruments. Handcrafted volatility weight before the cap: none.
+Volatility class weight used: not used. IDM 2.500 (raw 3.334, cap 2.5).
+Returns: 11650, 1977-06-06 -> 2022-09-30. Capital 50,000,000. No forecast and no costs.
+Daily: Sharpe=0.4378, ann_mean=0.0564, ann_std=0.1289, skew=-0.0462, avg_drawdown=0.1572, max_drawdown=0.7821
+Monthly: Sharpe=0.4356, ann_mean=0.0567, ann_std=0.1301, avg_drawdown=0.1402, max_drawdown=0.7340
+Selected:
+  PA pallad weight 12.5000%
+  SND sgd weight 25.0000%
+  EUR eur weight 25.0000%
+  GBM bobl weight 25.0000%
+  EOE aex weight 12.5000%

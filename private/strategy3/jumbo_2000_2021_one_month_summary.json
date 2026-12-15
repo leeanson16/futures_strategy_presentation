@@ -1,0 +1,34 @@
+{
+  "book": "jumbo",
+  "weighting": "Page 142 handcrafted groups. Volatility class fixed at 5.4%. Other classes, then similar groups, then instruments, share equally. Correlation sets the IDM only.",
+  "volatility_class_weight": 0.054,
+  "wait_one_month": true,
+  "instruments": 102,
+  "idm_raw": 3.5787129630863923,
+  "idm_used": 2.5,
+  "sample_start": "2000-01-01",
+  "sample_end": "2021-12-31",
+  "return_start": "2000-01-03",
+  "return_end": "2021-12-31",
+  "return_rows": 6464,
+  "stats_daily": {
+    "ann_mean": 0.07598592523062063,
+    "ann_std": 0.10347265845430259,
+    "sharpe_ratio": 0.7343575236754825,
+    "skew": -0.27986920214574385,
+    "avg_drawdown": 0.1429093470295658,
+    "max_drawdown": 0.5594622429234564,
+    "quant_ratio_lower": 1.3184934865122948,
+    "quant_ratio_upper": 1.3184934865122948
+  },
+  "stats_monthly": {
+    "ann_mean": 0.08721111873059868,
+    "ann_std": 0.13457284911948694,
+    "sharpe_ratio": 0.6480587971587354,
+    "skew": -0.44315551807254355,
+    "avg_drawdown": 0.12930062278158888,
+    "max_drawdown": 0.49816586839544885,
+    "quant_ratio_lower": 0.9706939367158737,
+    "quant_ratio_upper": 0.9706939367158737
+  }
+}

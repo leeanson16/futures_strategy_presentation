@@ -1,0 +1,8 @@
+Strategy 3, jumbo portfolio, grouped handcraft
+==============================================
+Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
+Volatility class weight 5.4000%. IDM 2.500 (raw 3.579, cap 2.5).
+Ran 102 instruments. Capital 50,000,000. No forecast and no costs.
+Returns: 6464, 2000-01-03 -> 2021-12-31.
+Daily: Sharpe=0.7344, ann_mean=0.0760, ann_std=0.1035, skew=-0.2799, avg_drawdown=0.1429, max_drawdown=0.5595
+Monthly: Sharpe=0.6481, ann_mean=0.0872, ann_std=0.1346, avg_drawdown=0.1293, max_drawdown=0.4982
