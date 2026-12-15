@@ -1,3 +1,4 @@
-Strategy 7 = chapter7.py: EWMAC forecast (default fast_span=64, slow=256), scaled/capped ±20, position = forecast * avg_pos / 10.
+Strategy 7 = chapter7.py: EWMAC(16, 64) forecast, scaled/capped ±20, position = forecast * avg_pos / 10.
+From strategy 6 onward the trend speed is EWMAC(16, 64).
 Demo: sp500+us10 50/50, IDM=1.5, capital=$1m, tau=0.2, with costs.
 Root chapter7.py left unchanged.

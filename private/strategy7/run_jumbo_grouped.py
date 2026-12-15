@@ -3,7 +3,7 @@ Strategy 7 on the jumbo portfolio, using the strategy 4 grouped handcraft weight
 
 Strategy 7 scales the strategy 4 position by a capped EWMAC(16, 64) forecast:
 position = forecast * average position / 10, with the forecast clipped to ±20.
-From strategy 7 onward the single trend forecast is EWMAC(16, 64).
+From strategy 6 onward the single trend forecast is EWMAC(16, 64).
 Volatility is 5.4% of instrument weight. Costs use the jumbo instrument config
 and exclude rolls, as in chapter7.py. A market is added after one calendar month of prices.
 This file runs 1970-01-01 through 2022-12-31, 2000-01-01 through 2022-12-31,
