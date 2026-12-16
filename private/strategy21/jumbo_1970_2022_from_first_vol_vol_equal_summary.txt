@@ -1,0 +1,10 @@
+Strategy 21, jumbo portfolio, grouped handcraft
+===============================================
+Window 1970-01-01 through 2022-09-30. Position starts when the volatility estimate exists.
+Volatility class weight 14.2857%, equal with the other asset classes. IDM 2.500 (raw 3.999, cap 2.5).
+Asset classes: Agricultural 14.3%, Bonds and interest rates 14.3%, Energies 14.3%, Equity 14.3%, FX 14.3%, Metals 14.3%, Volatility 14.3%.
+Breakout horizons 10, 20, 40, 80, 160, and 320, scalars 0.60, 0.67, 0.70, 0.73, 0.74, and 0.74. Each cap +/-20, equal weights, FDM 1.33, cap +/-20, then a 10% buffer. Costs included, rolls excluded. Ran 102 instruments.
+Returns: 14296, 1970-02-05 -> 2022-09-30. Capital 50,000,000.
+With costs daily: Sharpe=0.7809, ann_mean=0.0799, ann_std=0.1023, skew=43.7508, avg_drawdown=0.0339, max_drawdown=0.2443
+With costs monthly: Sharpe=0.7659, ann_mean=0.0847, ann_std=0.1106, avg_drawdown=0.0206, max_drawdown=0.1967
+Before costs daily: Sharpe=0.7992, ann_mean=0.0820, ann_std=0.1026

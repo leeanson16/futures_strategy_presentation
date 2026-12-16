@@ -1,0 +1,10 @@
+Strategy 25, jumbo portfolio, grouped handcraft
+===============================================
+Window 1970-01-01 through 2022-09-30. Position starts after one calendar month.
+Volatility class weight 14.2857%, equal with the other asset classes. IDM 2.500 (raw 3.974, cap 2.5).
+Asset classes: Agricultural 14.3%, Bonds and interest rates 14.3%, Energies 14.3%, Equity 14.3%, FX 14.3%, Metals 14.3%, Volatility 14.3%.
+Unrounded book is EWMAC 16, 32, and 64, equal weight, FDM 1.03, cap +/-20. Dynamic optimisation adds one contract at a time to minimise tracking error plus 50 times trade cost, then a 1% tracking-error buffer. Costs included, rolls excluded. Ran 102 instruments.
+Returns: 14296, 1970-02-05 -> 2022-09-30. Capital 50,000,000.
+With costs daily: Sharpe=0.3075, ann_mean=0.0225, ann_std=0.0731, skew=-0.7701, avg_drawdown=0.0572, max_drawdown=0.3899
+With costs monthly: Sharpe=0.3057, ann_mean=0.0238, ann_std=0.0779, avg_drawdown=0.0430, max_drawdown=0.3459
+Before costs daily: Sharpe=0.3291, ann_mean=0.0240, ann_std=0.0730
