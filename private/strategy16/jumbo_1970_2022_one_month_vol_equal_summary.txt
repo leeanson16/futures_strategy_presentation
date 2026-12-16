@@ -1,0 +1,10 @@
+Strategy 16, jumbo portfolio, grouped handcraft
+===============================================
+Window 1970-01-01 through 2022-09-30. Position starts after one calendar month.
+Volatility class weight 14.2857%, equal with the other asset classes. IDM 2.500 (raw 3.974, cap 2.5).
+Asset classes: Agricultural 14.3%, Bonds and interest rates 14.3%, Energies 14.3%, Equity 14.3%, FX 14.3%, Metals 14.3%, Volatility 14.3%.
+Equities are 10% trend and 90% carry, EWMAC 16, 32, and 64 and carry spans 5, 20, 60, and 120. Other classes use those seven rules equally, FDM 1.29. Cap +/-20, then a 10% buffer. Costs included, rolls excluded. Ran 102 instruments.
+Returns: 14274, 1970-03-04 -> 2022-09-30. Capital 50,000,000.
+With costs daily: Sharpe=0.8683, ann_mean=0.0728, ann_std=0.0838, skew=-1.3089, avg_drawdown=0.0519, max_drawdown=0.4073
+With costs monthly: Sharpe=0.8867, ann_mean=0.0772, ann_std=0.0871, avg_drawdown=0.0350, max_drawdown=0.3451
+Before costs daily: Sharpe=0.8811, ann_mean=0.0742, ann_std=0.0843

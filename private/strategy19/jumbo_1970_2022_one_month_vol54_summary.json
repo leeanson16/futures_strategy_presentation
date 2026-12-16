@@ -1,0 +1,53 @@
+{
+  "book": "jumbo",
+  "fix_volatility_weight": true,
+  "volatility_class_weight": 0.054,
+  "asset_class_weights": {
+    "Bonds and interest rates": 0.15766666666666665,
+    "Equity": 0.15766666666666665,
+    "FX": 0.15766666666666665,
+    "Metals": 0.15766666666666665,
+    "Energies": 0.15766666666666665,
+    "Agricultural": 0.15766666666666665,
+    "Volatility": 0.054
+  },
+  "wait_one_month": true,
+  "instruments": 102,
+  "idm_raw": 3.425554230869533,
+  "idm_used": 2.5,
+  "sample_start": "1970-01-01",
+  "sample_end": "2022-09-30",
+  "return_start": "1970-03-04",
+  "return_end": "2022-09-30",
+  "return_rows": 14274,
+  "stats_daily_with_costs": {
+    "ann_mean": 0.0037693123301217463,
+    "ann_std": 0.035960625646323525,
+    "sharpe_ratio": 0.1048177628274136,
+    "skew": -0.2470618596390169,
+    "avg_drawdown": 0.09277812423765598,
+    "max_drawdown": 0.4585041208963638,
+    "quant_ratio_lower": 2.0812957651082202,
+    "quant_ratio_upper": 2.0812957651082202
+  },
+  "stats_monthly_with_costs": {
+    "ann_mean": 0.0039968673880862084,
+    "ann_std": 0.03661842965388392,
+    "sharpe_ratio": 0.10914906580824069,
+    "skew": 1.2728254504488246,
+    "avg_drawdown": 0.07611717248728503,
+    "max_drawdown": 0.44063625157366393,
+    "quant_ratio_lower": 1.8567064216193718,
+    "quant_ratio_upper": 1.8567064216193718
+  },
+  "stats_daily_precost": {
+    "ann_mean": 0.006106435128183601,
+    "ann_std": 0.036284519068286225,
+    "sharpe_ratio": 0.1682931256906423,
+    "skew": -0.23281032093268095,
+    "avg_drawdown": 0.08073736418479527,
+    "max_drawdown": 0.3707632239808382,
+    "quant_ratio_lower": 2.0908410687894143,
+    "quant_ratio_upper": 2.0908410687894143
+  }
+}

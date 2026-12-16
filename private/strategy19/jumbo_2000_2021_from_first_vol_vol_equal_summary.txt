@@ -1,0 +1,10 @@
+Strategy 19, jumbo portfolio, grouped handcraft
+===============================================
+Window 2000-01-01 through 2021-12-31. Position starts when the volatility estimate exists.
+Volatility class weight 14.2857%, equal with the other asset classes. IDM 2.500 (raw 4.148, cap 2.5).
+Asset classes: Agricultural 14.3%, Bonds and interest rates 14.3%, Energies 14.3%, Equity 14.3%, FX 14.3%, Metals 14.3%, Volatility 14.3%.
+Relative outperformance over 5, 10, 20, 40, 80, and 160 days, smoothed with spans 2, 3, 5, 10, 20, and 40. Equal weights, FDM 1.26, cap +/-20, then a 10% buffer. Profits use the adjusted price. Costs included, rolls excluded. Ran 102 instruments.
+Returns: 6468, 2000-01-03 -> 2021-12-31. Capital 50,000,000.
+With costs daily: Sharpe=-0.2878, ann_mean=-0.0123, ann_std=0.0429, skew=0.0027, avg_drawdown=0.1694, max_drawdown=0.4390
+With costs monthly: Sharpe=-0.3180, ann_mean=-0.0142, ann_std=0.0446, avg_drawdown=0.1502, max_drawdown=0.4131
+Before costs daily: Sharpe=-0.1992, ann_mean=-0.0086, ann_std=0.0433
