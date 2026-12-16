@@ -1,0 +1,10 @@
+Strategy 15, chapter 15 seasonality set, grouped handcraft
+===========================================================
+Window 1970-01-01 through 2022-09-30. Position starts when the volatility estimate exists.
+No volatility instrument in the set, so the 5.4% slice is not reserved. IDM 2.212 (raw 2.212, cap 2.5).
+Asset classes: Agricultural 33.3%, Bonds and interest rates 33.3%, Equity 33.3%.
+Nearest contract, FX and metals excluded, at least three years of carry. Seasonally adjusted carry, smoothed over 20 days, scalar 30, cap +/-20. No buffer. Costs included, rolls excluded. Ran 48 instruments.
+Returns: 12103, 1978-06-05 -> 2022-09-30. Capital 50,000,000.
+With costs daily: Sharpe=0.3846, ann_mean=0.0519, ann_std=0.1348, skew=0.7852, avg_drawdown=0.0969, max_drawdown=0.7853
+With costs monthly: Sharpe=0.3885, ann_mean=0.0553, ann_std=0.1423, avg_drawdown=0.0771, max_drawdown=0.7297
+Before costs daily: Sharpe=0.3937, ann_mean=0.0531, ann_std=0.1348
