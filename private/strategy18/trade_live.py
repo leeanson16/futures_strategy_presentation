@@ -1,9 +1,11 @@
 """
 Keep the live strategy 18 futures position aligned with Interactive Brokers.
 
-The book starts from the jumbo portfolio. Instruments, page-142 groups, and
-the 5.4% volatility class weight are the jumbo handcraft. The forecast is
-the jumbo strategy 18 mix: EWMAC 2, 4, 8, 16, 32, and 64 on the handcraft
+The book is the initial possible pool of the jumbo portfolio. A market stays
+only when four contracts fit this account at a one-fifth weight, an instrument
+diversification multiplier of 2.5, and a 20% risk target. Markets that pass
+keep the jumbo handcraft: page-142 groups, the 5.4% volatility class weight,
+and the strategy 18 mix of EWMAC 2, 4, 8, 16, 32, and 64 on the handcraft
 group price, divided by each instrument's own daily price volatility, times
 1.26, capped at +/-20, then a 10% buffer. The multiplier is 1/sqrt(w'Cw),
 capped at 2.5.
@@ -31,8 +33,15 @@ import numpy as np
 import pandas as pd
 from ib_insync import IB, ContFuture, Contract, Forex, Future, MarketOrder
 
-from chapter3 import calculate_perc_returns, calculate_position_series_given_variable_risk
-from chapter4 import calculate_variable_standard_deviation_for_risk_targeting_from_dict
+from chapter3 import (
+    calculate_perc_returns,
+    calculate_position_series_given_variable_risk,
+    standardDeviation,
+)
+from chapter4 import (
+    calculate_variable_standard_deviation_for_risk_targeting_from_dict,
+    minimum_capital_for_sub_strategy,
+)
 from chapter4_static_instrument_selection import div_multiplier_from_np
 from chapter5 import ewmac
 from chapter8 import apply_buffering_to_position_dict
@@ -49,6 +58,10 @@ CLIENT_ID = 18
 INTERVAL_MINUTES = 60
 HOST = "127.0.0.1"
 MIN_ROWS = 60
+# Chapter 4 opening test: four contracts in a one-fifth slot.
+APPROX_INSTRUMENTS = 5
+APPROX_IDM = 2.5
+JUMBO_FX = os.path.join(ROOT, "private", "jumbo_data", "fx")
 
 PST = r"C:\Users\Anson\Documents\python workspace\pysystemtrade_ori\data\futures"
 APPENDIX = os.path.join(ROOT, "private/strategy4/jumbo_appendix_c_instruments.csv")
@@ -121,10 +134,64 @@ def extend_history(hist_adj, hist_und, live):
     return adj.loc[common].astype(float), und.loc[common].astype(float)
 
 
+def latest_fx(currency, index):
+    if str(currency).lower() == "usd":
+        return 1.0
+    for folder in (JUMBO_FX, ROOT):
+        path = os.path.join(folder, "%s_fx.csv" % str(currency).lower())
+        if not os.path.exists(path):
+            continue
+        frame = pd.read_csv(path)
+        series = pd.Series(
+            pd.to_numeric(frame["price"], errors="coerce").values,
+            index=pd.to_datetime(frame["index"], format="mixed"),
+        )
+        series = series.sort_index()
+        series = series[~series.index.duplicated(keep="last")]
+        series.index = series.index.normalize()
+        series = series.groupby(level=0).last()
+        aligned = series.reindex(index.normalize()).ffill().bfill().dropna()
+        if aligned.empty:
+            return None
+        return float(aligned.iloc[-1])
+    return None
+
+
+def minimum_capital_for_spec(spec):
+    adjusted, underlying = load_pst(spec["pst"])
+    risk = pd.Series(
+        standardDeviation(
+            adjusted_price=adjusted,
+            current_price=underlying,
+            use_perc_returns=True,
+            annualise_stdev=True,
+        )
+    ).dropna()
+    if risk.empty:
+        return None
+    price = float(underlying.dropna().iloc[-1])
+    fx = latest_fx(spec["currency"], underlying.index)
+    ann_std = float(risk.iloc[-1])
+    if fx is None or price <= 0 or ann_std <= 0:
+        return None
+    return minimum_capital_for_sub_strategy(
+        multiplier=spec["multiplier"],
+        price=price,
+        fx=fx,
+        instrument_risk_ann_perc=ann_std,
+        risk_target=RISK_TARGET,
+        idm=APPROX_IDM,
+        weight=1.0 / APPROX_INSTRUMENTS,
+    )
+
+
 def load_jumbo_book():
-    # Every mapped jumbo market that has a price file and a handcraft group.
+    # Jumbo markets with a price file and a handcraft group, then the opening capital test.
     appendix = pd.read_csv(APPENDIX).set_index("market_code")
-    mapping = pd.read_csv(base.MAPPING)
+    mapping_path = base.MAPPING
+    if not os.path.exists(mapping_path):
+        mapping_path = os.path.join(ROOT, "private/jumbo_data/meta/mapping_appendix_c_to_pst.csv")
+    mapping = pd.read_csv(mapping_path)
     book = {}
     skipped = []
     for _, row in mapping.iterrows():
@@ -148,7 +215,7 @@ def load_jumbo_book():
         if not os.path.exists(price_path):
             skipped.append((stub, "no price file"))
             continue
-        book[stub] = dict(
+        spec = dict(
             symbol=SYMBOL_OVERRIDE.get(code, code),
             exchange=exchange,
             currency=str(row.currency).upper(),
@@ -157,9 +224,27 @@ def load_jumbo_book():
             group=group,
             subgroup=subgroup,
         )
+        minimum_capital = minimum_capital_for_spec(spec)
+        if minimum_capital is None or minimum_capital > CAPITAL:
+            skipped.append(
+                (
+                    stub,
+                    "minimum capital %s"
+                    % ("missing" if minimum_capital is None else "%.0f" % minimum_capital),
+                )
+            )
+            continue
+        spec["min_capital"] = float(minimum_capital)
+        book[stub] = spec
     for stub, reason in skipped:
         print("%s  skip %s: %s" % (stamp(), stub, reason))
-    print("%s  jumbo book %d instruments" % (stamp(), len(book)))
+    print("%s  initial possible pool %d" % (stamp(), len(book)))
+    for name in sorted(book, key=lambda key: book[key]["min_capital"]):
+        spec = book[name]
+        print(
+            "%s  %s %s %s min_capital=%.0f"
+            % (stamp(), name, spec["symbol"], spec["exchange"], spec["min_capital"])
+        )
     return book
 
 
@@ -457,6 +542,9 @@ def trade_once():
 def main():
     global BOOK
     BOOK = load_jumbo_book()
+    if not BOOK:
+        print("%s  empty pool, stopped" % stamp())
+        return
     print(
         "%s  strategy 18 live jumbo, port %s, account %s, capital %s, risk %.0f%%, every %s minutes"
         % (stamp(), PORT, ACCOUNT, f"{CAPITAL:,.0f}", RISK_TARGET * 100, INTERVAL_MINUTES)
