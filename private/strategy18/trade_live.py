@@ -1,15 +1,15 @@
 """
 Keep the live strategy 18 futures position aligned with Interactive Brokers.
 
-This is the four-market chapter 18 book, not the $50m jumbo backtest:
-MES, ESTX50, ZN, and ZT. Capital is $81,871, risk target 20%, IDM 2,
-equal weights. Forecasts are EWMAC 16, 32, and 64 on the asset-class
-normalised price. The forecast is divided by the volatility of that
-asset-class series (daily vol near 100), then scaled and capped. The
-chapter function divides by the instrument price volatility instead, which
-pins the bond forecasts at the cap.
+The book starts from the jumbo portfolio. Instruments, page-142 groups, and
+the 5.4% volatility class weight are the jumbo handcraft. The forecast is
+the jumbo strategy 18 mix: EWMAC 2, 4, 8, 16, 32, and 64 on the handcraft
+group price, divided by each instrument's own daily price volatility, times
+1.26, capped at +/-20, then a 10% buffer. The multiplier is 1/sqrt(w'Cw),
+capped at 2.5.
 
-Port 4001. Orders go to account U3205788 only. Leave this process running.
+Capital is the live account, $81,871, and the risk target is 20%. Port 4001.
+Orders go to account U3205788 only. Leave this process running.
 """
 
 import os
@@ -18,43 +18,66 @@ import time
 import traceback
 from datetime import datetime, timedelta
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, ROOT)
+sys.path.insert(0, os.path.join(ROOT, "private/strategy4"))
 os.environ["MPLBACKEND"] = "Agg"
 
 import matplotlib
 
 matplotlib.use("Agg")
 
+import numpy as np
 import pandas as pd
 from ib_insync import IB, ContFuture, Contract, Forex, Future, MarketOrder
 
-from chapter1 import BUSINESS_DAYS_IN_YEAR
-from chapter4 import (
-    calculate_position_series_given_variable_risk_for_dict,
-    calculate_variable_standard_deviation_for_risk_targeting_from_dict,
-)
+from chapter3 import calculate_perc_returns, calculate_position_series_given_variable_risk
+from chapter4 import calculate_variable_standard_deviation_for_risk_targeting_from_dict
+from chapter4_static_instrument_selection import div_multiplier_from_np
 from chapter5 import ewmac
 from chapter8 import apply_buffering_to_position_dict
-from chapter11 import get_fdm
 from chapter17 import calculate_normalised_price_dict
 from chapter18 import calculate_asset_class_price_dict
+import run_jumbo_grouped_handcraft as grouped
+import run_jumbo_handcraft as base
 
 PORT = 4001
 ACCOUNT = "U3205788"
 CAPITAL = 81871.0
+RISK_TARGET = 0.2
 CLIENT_ID = 18
 INTERVAL_MINUTES = 60
 HOST = "127.0.0.1"
+MIN_ROWS = 60
 
 PST = r"C:\Users\Anson\Documents\python workspace\pysystemtrade_ori\data\futures"
-INSTRUMENTS = {
-    "sp500": dict(symbol="MES", exchange="CME", currency="USD", multiplier=5, pst="SP500"),
-    "eurostx": dict(symbol="ESTX50", exchange="EUREX", currency="EUR", multiplier=10, pst="EUROSTX"),
-    "us10": dict(symbol="ZN", exchange="CBOT", currency="USD", multiplier=1000, pst="US10"),
-    "us2": dict(symbol="ZT", exchange="CBOT", currency="USD", multiplier=2000, pst="US2"),
+APPENDIX = os.path.join(ROOT, "private/strategy4/jumbo_appendix_c_instruments.csv")
+# Book exchange names, then the exchange IB uses for the same contract.
+IB_EXCHANGE = {
+    "ECBOT": "CBOT",
+    "GLOBEX": "CME",
+    "DTB": "EUREX",
+    "SOFFEX": "EUREX",
+    "Osaka": "OSE",
+    "Korea": "KRX",
+    "Euronext": "FTA",
+    "MONEP": "MONEP",
+    "NYMEX": "NYMEX",
+    "CFE": "CFE",
+    "SGX": "SGX",
+    "CME": "CME",
 }
-GROUPS = dict(bonds=["us2", "us10"], stocks=["sp500", "eurostx"])
-SCALARS = {16: 4.1, 32: 2.79, 64: 1.91}
+# The jumbo code is the price series. These are the contracts the account can hold.
+SYMBOL_OVERRIDE = {"N1U": "YIY", "GE": "SR3"}
+# IB quote is USD per one unit of the currency, or the inverse.
+FX_DIRECT = {"eur": "EURUSD", "gbp": "GBPUSD"}
+FX_INVERT = {"jpy": "USDJPY", "krw": "USDKRW", "chf": "USDCHF", "sgd": "USDSGD", "cnh": "USDCNH"}
+FAST_SPANS = [2, 4, 8, 16, 32, 64]
+FORECAST_SCALAR = {64: 1.91, 32: 2.79, 16: 4.1, 8: 5.95, 4: 8.53, 2: 12.1}
+FORECAST_DIVERSIFICATION_MULTIPLIER = 1.26
+
+INSTRUMENTS = {}
+BOOK = {}
 
 
 def stamp():
@@ -98,44 +121,143 @@ def extend_history(hist_adj, hist_und, live):
     return adj.loc[common].astype(float), und.loc[common].astype(float)
 
 
-def targets_from_prices(adjusted, underlying, fx):
+def load_jumbo_book():
+    # Every mapped jumbo market that has a price file and a handcraft group.
+    appendix = pd.read_csv(APPENDIX).set_index("market_code")
+    mapping = pd.read_csv(base.MAPPING)
+    book = {}
+    skipped = []
+    for _, row in mapping.iterrows():
+        stub = row.afts_stub
+        if not isinstance(stub, str) or not stub:
+            continue
+        group, subgroup = grouped.subgroup_of(stub)
+        if group is None:
+            skipped.append((stub, "no handcraft group"))
+            continue
+        code = str(row.market_code)
+        if code not in appendix.index:
+            skipped.append((stub, "no exchange"))
+            continue
+        exchange = IB_EXCHANGE.get(str(appendix.loc[code, "exchange"]))
+        if exchange is None:
+            skipped.append((stub, "no IB exchange"))
+            continue
+        pst = str(row.pst_instrument)
+        price_path = os.path.join(PST, "adjusted_prices_csv", "%s.csv" % pst)
+        if not os.path.exists(price_path):
+            skipped.append((stub, "no price file"))
+            continue
+        book[stub] = dict(
+            symbol=SYMBOL_OVERRIDE.get(code, code),
+            exchange=exchange,
+            currency=str(row.currency).upper(),
+            multiplier=float(row.multiplier),
+            pst=pst,
+            group=group,
+            subgroup=subgroup,
+        )
+    for stub, reason in skipped:
+        print("%s  skip %s: %s" % (stamp(), stub, reason))
+    print("%s  jumbo book %d instruments" % (stamp(), len(book)))
+    return book
+
+
+def handcraft_weights(specs):
+    by_group = {}
+    for name, spec in specs.items():
+        by_group.setdefault(spec["group"], []).append(name)
+    shares = base.group_risk_shares(list(by_group))
+    weights = {}
+    for group, names in by_group.items():
+        subgroups = {}
+        for name in names:
+            subgroups.setdefault(specs[name]["subgroup"], []).append(name)
+        subgroup_risk = shares[group] / len(subgroups)
+        for members in subgroups.values():
+            each = subgroup_risk / len(members)
+            for name in members:
+                weights[name] = each
+    return weights, shares.get(base.VOLATILITY_GROUP)
+
+
+def idm_for(specs, adjusted, underlying, fx_aligned, std_dev):
+    unit = {}
+    for name, spec in specs.items():
+        position = calculate_position_series_given_variable_risk(
+            capital=CAPITAL,
+            risk_target_tau=RISK_TARGET,
+            fx=fx_aligned[name],
+            multiplier=spec["multiplier"],
+            instrument_risk=std_dev[name],
+        )
+        unit[name] = calculate_perc_returns(
+            position_contracts_held=position,
+            adjusted_price=adjusted[name],
+            multiplier=spec["multiplier"],
+            fx_series=fx_aligned[name],
+            capital_required=CAPITAL,
+        )
+    panel = pd.DataFrame(unit).sort_index()
+    names = [name for name in panel.columns if panel[name].dropna().shape[0] >= MIN_ROWS]
+    values = np.array(panel[names].corr().fillna(0.0).values, dtype=float, copy=True)
+    np.fill_diagonal(values, 1.0)
+    weights, vol_weight = handcraft_weights({name: specs[name] for name in names})
+    vector = np.array([weights[name] for name in names], dtype=float)
+    raw = float(div_multiplier_from_np(vector, values))
+    return names, weights, min(raw, base.IDM_CAP), raw, vol_weight
+
+
+def targets_from_prices(adjusted, underlying, fx_by_currency):
+    global INSTRUMENTS
     fx_aligned = {}
-    for name in INSTRUMENTS:
-        if name == "eurostx":
-            fx_aligned[name] = fx.reindex(adjusted[name].index).ffill().bfill()
-        else:
+    for name, spec in INSTRUMENTS.items():
+        currency = spec["currency"].lower()
+        if currency == "usd":
             fx_aligned[name] = pd.Series(1.0, index=adjusted[name].index)
+        else:
+            fx_aligned[name] = fx_by_currency[currency].reindex(adjusted[name].index).ffill().bfill()
     std_dev = calculate_variable_standard_deviation_for_risk_targeting_from_dict(
         adjusted_prices=adjusted, current_prices=underlying
     )
-    average_position = calculate_position_series_given_variable_risk_for_dict(
-        capital=CAPITAL,
-        risk_target_tau=0.2,
-        idm=2.0,
-        weights={name: 0.25 for name in INSTRUMENTS},
-        std_dev_dict=std_dev,
-        fx_series_dict=fx_aligned,
-        multipliers={name: spec["multiplier"] for name, spec in INSTRUMENTS.items()},
+    names, weights, idm, raw_idm, vol_weight = idm_for(
+        INSTRUMENTS, adjusted, underlying, fx_aligned, std_dev
     )
-    normalised = calculate_normalised_price_dict(adjusted, std_dev)
-    asset_prices = calculate_asset_class_price_dict(normalised, GROUPS)
-    fdm = get_fdm(3)
+    INSTRUMENTS = {name: INSTRUMENTS[name] for name in names}
+    print(
+        "%s  instruments %d, vol weight %s, IDM %.3f (raw %.3f)"
+        % (stamp(), len(names), "none" if vol_weight is None else "%.4f" % vol_weight, idm, raw_idm)
+    )
+    average_position = {}
+    for name in names:
+        spec = INSTRUMENTS[name]
+        average_position[name] = calculate_position_series_given_variable_risk(
+            capital=CAPITAL * idm * weights[name],
+            risk_target_tau=RISK_TARGET,
+            fx=fx_aligned[name],
+            multiplier=spec["multiplier"],
+            instrument_risk=std_dev[name],
+        )
+    kept_prices = {name: adjusted[name] for name in names}
+    kept_risk = {name: std_dev[name] for name in names}
+    normalised = calculate_normalised_price_dict(kept_prices, kept_risk)
+    groupings = {}
+    for name in names:
+        groupings.setdefault(INSTRUMENTS[name]["group"], []).append(name)
+    asset_prices = calculate_asset_class_price_dict(normalised, groupings)
     optimal = {}
-    for name in INSTRUMENTS:
+    for name in names:
         asset_px = asset_prices[name].reindex(average_position[name].index).ffill()
-        changes = asset_px.diff()
-        daily_vol = changes.ewm(span=32).std()
-        ten_year = daily_vol.rolling(BUSINESS_DAYS_IN_YEAR * 10, min_periods=1).mean()
-        use_vol = (0.3 * ten_year + 0.7 * daily_vol).replace(0, pd.NA)
+        daily_vol = std_dev[name].daily_risk_price_terms().reindex(asset_px.index).ffill()
         parts = []
-        for fast in (16, 32, 64):
-            raw = ewmac(asset_px, fast_span=fast, slow_span=fast * 4) / use_vol
-            parts.append((raw * SCALARS[fast]).clip(-20, 20))
-        forecast = (pd.concat(parts, axis=1).mean(axis=1) * fdm).clip(-20, 20)
+        for fast in FAST_SPANS:
+            raw = ewmac(asset_px, fast_span=fast, slow_span=fast * 4) / daily_vol.replace(0, pd.NA)
+            parts.append((raw * FORECAST_SCALAR[fast]).clip(-20, 20))
+        forecast = (pd.concat(parts, axis=1).mean(axis=1) * FORECAST_DIVERSIFICATION_MULTIPLIER).clip(-20, 20)
         optimal[name] = forecast * average_position[name] / 10
     buffered = apply_buffering_to_position_dict(optimal, average_position)
     out = {}
-    for name in INSTRUMENTS:
+    for name in names:
         out[name] = int(round(float(buffered[name].dropna().iloc[-1])))
     return out
 
@@ -254,33 +376,66 @@ def historical_closes(ib, contract):
     return daily_last(frame.set_index("date")["close"])
 
 
+def fx_history(ib, pair, invert):
+    bars = ib.reqHistoricalData(
+        Forex(pair),
+        endDateTime="",
+        durationStr="4 Y",
+        barSizeSetting="1 day",
+        whatToShow="MIDPOINT",
+        useRTH=False,
+        formatDate=1,
+    )
+    if not bars:
+        raise RuntimeError("no FX history for %s" % pair)
+    frame = pd.DataFrame([{"date": bar.date, "close": bar.close} for bar in bars])
+    frame["date"] = pd.to_datetime(frame["date"])
+    series = daily_last(frame.set_index("date")["close"])
+    if invert:
+        series = 1.0 / series
+    return series
+
+
 def trade_once():
+    global INSTRUMENTS
     ib = IB()
     ib.connect(HOST, PORT, clientId=CLIENT_ID, timeout=20)
     try:
         live = {}
+        ready = {}
         last_dates = []
-        for name, spec in INSTRUMENTS.items():
-            contract = ContFuture(spec["symbol"], spec["exchange"], currency=spec["currency"])
-            ib.qualifyContracts(contract)
-            live[name] = historical_closes(ib, contract)
+        for name, spec in BOOK.items():
+            try:
+                contract = ContFuture(spec["symbol"], spec["exchange"], currency=spec["currency"])
+                ib.qualifyContracts(contract)
+                live[name] = historical_closes(ib, contract)
+            except Exception as exc:
+                print("%s  skip %s: %s" % (stamp(), name, exc))
+                continue
+            ready[name] = spec
             last_dates.append(live[name].index.max())
             print(
                 "%s  %s %s -> %s last=%s"
                 % (stamp(), name, live[name].index.min().date(), live[name].index.max().date(), live[name].iloc[-1])
             )
-        fx_bars = ib.reqHistoricalData(
-            Forex("EURUSD"),
-            endDateTime="",
-            durationStr="4 Y",
-            barSizeSetting="1 day",
-            whatToShow="MIDPOINT",
-            useRTH=False,
-            formatDate=1,
-        )
-        fx_frame = pd.DataFrame([{"date": bar.date, "close": bar.close} for bar in fx_bars])
-        fx_frame["date"] = pd.to_datetime(fx_frame["date"])
-        fx = daily_last(fx_frame.set_index("date")["close"])
+        if not ready:
+            print("%s  no instruments, no orders" % stamp())
+            return
+        INSTRUMENTS = ready
+        currencies = {spec["currency"].lower() for spec in ready.values()} - {"usd"}
+        fx_by_currency = {}
+        for currency in sorted(currencies):
+            if currency in FX_DIRECT:
+                fx_by_currency[currency] = fx_history(ib, FX_DIRECT[currency], invert=False)
+            elif currency in FX_INVERT:
+                fx_by_currency[currency] = fx_history(ib, FX_INVERT[currency], invert=True)
+            else:
+                print("%s  skip currency %s" % (stamp(), currency))
+                INSTRUMENTS = {
+                    name: spec
+                    for name, spec in INSTRUMENTS.items()
+                    if spec["currency"].lower() != currency
+                }
         newest = max(last_dates)
         if newest < pd.Timestamp(datetime.now().date()) - pd.Timedelta(days=4):
             print("%s  prices end %s, no orders" % (stamp(), newest.date()))
@@ -290,7 +445,9 @@ def trade_once():
         for name, spec in INSTRUMENTS.items():
             hist_adj, hist_und = load_pst(spec["pst"])
             adjusted[name], underlying[name] = extend_history(hist_adj, hist_und, live[name])
-        targets = targets_from_prices(adjusted, underlying, fx)
+        targets = targets_from_prices(adjusted, underlying, fx_by_currency)
+        held_names = [name for name, qty in targets.items() if qty != 0]
+        print("%s  non-zero targets %d of %d" % (stamp(), len(held_names), len(targets)))
         print("%s  targets %s" % (stamp(), targets))
         align_positions(ib, targets)
     finally:
@@ -298,9 +455,11 @@ def trade_once():
 
 
 def main():
+    global BOOK
+    BOOK = load_jumbo_book()
     print(
-        "%s  strategy 18 live, port %s, account %s, capital %s, every %s minutes"
-        % (stamp(), PORT, ACCOUNT, f"{CAPITAL:,.0f}", INTERVAL_MINUTES)
+        "%s  strategy 18 live jumbo, port %s, account %s, capital %s, risk %.0f%%, every %s minutes"
+        % (stamp(), PORT, ACCOUNT, f"{CAPITAL:,.0f}", RISK_TARGET * 100, INTERVAL_MINUTES)
     )
     while True:
         try:
