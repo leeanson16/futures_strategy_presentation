@@ -13,13 +13,15 @@ capped at +/-20, times the variable-risk position divided by 10, then a
 10% no-trade buffer. Costs are the volatility-scaled cash cost. Rolls are
 not charged on the backtest, only in the speed limit.
 
-The jumbo book uses the page 142 groups. The volatility class is 5.4%. The
-other classes, then similar groups, then instruments, share equally. The
-multiplier is 1 / sqrt(w' C w), capped at 2.5. Capital is $50,000,000.
+The jumbo book uses the page 142 groups. Similar groups, then instruments,
+share equally. One set of results fixes the volatility class at 5.4% and
+splits the rest across the other classes. The other set gives every asset
+class, including volatility, the same share. The multiplier is
+1 / sqrt(w' C w), capped at 2.5. Capital is $50,000,000.
 
-Each book is saved with and without the one-month wait, for 1970 through
-2022-09-30 and for 2000-2021. Prices inside the first month stay in the
-volatility estimate when the wait is on.
+Each weighting is saved with and without the one-month wait, for 1970
+through 2022-09-30 and for 2000-2021. Prices inside the first month stay
+in the volatility estimate when the wait is on.
 """
 
 import json
@@ -308,11 +310,16 @@ def load_jumbo():
     return prepared
 
 
-def grouped_weights(prepared):
+def grouped_weights(prepared, fix_volatility):
     by_group = {}
     for item in prepared:
         by_group.setdefault(item["group"], []).append(item)
-    shares = base.group_risk_shares(list(by_group))
+    groups = list(by_group)
+    if fix_volatility:
+        shares = base.group_risk_shares(groups)
+    else:
+        share = 1.0 / len(groups)
+        shares = {group: share for group in groups}
     weights = {}
     for group, members in by_group.items():
         subgroups = {}
@@ -360,109 +367,128 @@ def run_jumbo(prepared):
             values = np.array(panel[names].corr().fillna(0.0).values, dtype=float, copy=True)
             np.fill_diagonal(values, 1.0)
             corr = pd.DataFrame(values, index=names, columns=names)
-            weights, vol_weight = grouped_weights([by_stub[name] for name in names])
-            vector = np.array([weights[name] for name in names], dtype=float)
-            raw_idm = float(div_multiplier_from_np(vector, corr.loc[names, names].values))
-            idm = min(raw_idm, base.IDM_CAP)
-            costs = {}
-            plain = {}
-            mixes = {}
-            for name in names:
-                item = by_stub[name]
-                average = calculate_position_series_given_variable_risk(
-                    capital=base.CAPITAL * idm * weights[name],
-                    risk_target_tau=base.RISK_TARGET,
-                    fx=item["fx"],
-                    multiplier=item["multiplier"],
-                    instrument_risk=item["risk"],
+            for fix_volatility in (True, False):
+                run_one(
+                    by_stub,
+                    names,
+                    corr,
+                    start,
+                    end,
+                    label,
+                    wait,
+                    fix_volatility,
                 )
-                price = float(item["frame"]["underlying"].dropna().iloc[-1])
-                position, detail = forecast_position(
-                    average,
-                    item["risk"],
-                    item["carry"],
-                    item["frame"]["adjusted"],
-                    item["cost"],
-                    price,
-                    item["multiplier"],
-                    rolls_per_year(item["carry"]),
-                )
-                mix = "EWMAC %s; carry %s" % (
-                    ",".join(str(span) for span in detail["ewmac"]) or "none",
-                    ",".join(str(span) for span in detail["carry"]) or "none",
-                )
-                mixes[mix] = mixes.get(mix, 0) + 1
-                position = held_position(position, item["frame"]["adjusted"], wait)
-                costs[name] = calculate_perc_returns_with_costs(
-                    position_contracts_held=position,
-                    adjusted_price=item["frame"]["adjusted"],
-                    fx_series=item["fx"],
-                    stdev_series=item["risk"],
-                    multiplier=item["multiplier"],
-                    capital_required=base.CAPITAL,
-                    cost_per_contract=item["cost"],
-                )
-                plain[name] = calculate_perc_returns(
-                    position_contracts_held=position,
-                    adjusted_price=item["frame"]["adjusted"],
-                    multiplier=item["multiplier"],
-                    fx_series=item["fx"],
-                    capital_required=base.CAPITAL,
-                )
-            aggregate = window_of(
-                pd.DataFrame(costs).sort_index().sum(axis=1, min_count=1), start, end
-            ).dropna()
-            precost = window_of(
-                pd.DataFrame(plain).sort_index().sum(axis=1, min_count=1), start, end
-            ).dropna()
-            daily, monthly = stats_rows(aggregate)
-            pre_daily, _pre_monthly = stats_rows(precost)
-            rule = "after one calendar month" if wait else "when the volatility estimate exists"
-            summary = dict(
-                book="jumbo",
-                volatility_class_weight=vol_weight,
-                wait_one_month=wait,
-                instruments=len(names),
-                idm_raw=raw_idm,
-                idm_used=idm,
-                sample_start=str(start.date()),
-                sample_end=str(end.date()),
-                return_start=str(aggregate.index.min().date()),
-                return_end=str(aggregate.index.max().date()),
-                return_rows=int(aggregate.shape[0]),
-                stats_daily_with_costs=daily,
-                stats_monthly_with_costs=monthly,
-                stats_daily_precost=pre_daily,
-                rule_mixes=mixes,
-            )
-            mix_line = "; ".join(
-                "%s (%d)" % (name, count) for name, count in sorted(mixes.items())
-            )
-            lines = [
-                "Strategy 11, jumbo portfolio, grouped handcraft",
-                "===============================================",
-                "Window %s through %s. Position starts %s."
-                % (start.date(), end.date(), rule),
-                "Volatility class weight %.4f%%. IDM %.3f (raw %.3f, cap 2.5)."
-                % (100 * vol_weight, idm, raw_idm),
-                "Rules whose turnover exceeds [0.15 - cost x rolls x 2] / cost are dropped. Trend 60%%, carry 40%% when both remain. Costs included, rolls excluded from the backtest. Ran %d instruments."
-                % len(names),
-                "Rule sets: %s" % mix_line,
-                "Returns: %d, %s -> %s. Capital %s."
-                % (
-                    aggregate.shape[0],
-                    aggregate.index.min().date(),
-                    aggregate.index.max().date(),
-                    f"{base.CAPITAL:,.0f}",
-                ),
-            ]
-            lines.extend(format_block("With costs", daily, monthly))
-            lines.append(
-                "Before costs daily: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f"
-                % (pre_daily["sharpe_ratio"], pre_daily["ann_mean"], pre_daily["ann_std"])
-            )
-            stem = "jumbo_%s_%s" % (label, "one_month" if wait else "from_first_vol")
-            write_result(stem, "\n".join(lines) + "\n", summary, aggregate)
+
+
+def run_one(by_stub, names, corr, start, end, label, wait, fix_volatility):
+    weights, vol_weight = grouped_weights(
+        [by_stub[name] for name in names], fix_volatility
+    )
+    vector = np.array([weights[name] for name in names], dtype=float)
+    raw_idm = float(div_multiplier_from_np(vector, corr.loc[names, names].values))
+    idm = min(raw_idm, base.IDM_CAP)
+    costs = {}
+    plain = {}
+    mixes = {}
+    for name in names:
+        item = by_stub[name]
+        average = calculate_position_series_given_variable_risk(
+            capital=base.CAPITAL * idm * weights[name],
+            risk_target_tau=base.RISK_TARGET,
+            fx=item["fx"],
+            multiplier=item["multiplier"],
+            instrument_risk=item["risk"],
+        )
+        price = float(item["frame"]["underlying"].dropna().iloc[-1])
+        position, detail = forecast_position(
+            average,
+            item["risk"],
+            item["carry"],
+            item["frame"]["adjusted"],
+            item["cost"],
+            price,
+            item["multiplier"],
+            rolls_per_year(item["carry"]),
+        )
+        mix = "EWMAC %s; carry %s" % (
+            ",".join(str(span) for span in detail["ewmac"]) or "none",
+            ",".join(str(span) for span in detail["carry"]) or "none",
+        )
+        mixes[mix] = mixes.get(mix, 0) + 1
+        position = held_position(position, item["frame"]["adjusted"], wait)
+        costs[name] = calculate_perc_returns_with_costs(
+            position_contracts_held=position,
+            adjusted_price=item["frame"]["adjusted"],
+            fx_series=item["fx"],
+            stdev_series=item["risk"],
+            multiplier=item["multiplier"],
+            capital_required=base.CAPITAL,
+            cost_per_contract=item["cost"],
+        )
+        plain[name] = calculate_perc_returns(
+            position_contracts_held=position,
+            adjusted_price=item["frame"]["adjusted"],
+            multiplier=item["multiplier"],
+            fx_series=item["fx"],
+            capital_required=base.CAPITAL,
+        )
+    aggregate = window_of(
+        pd.DataFrame(costs).sort_index().sum(axis=1, min_count=1), start, end
+    ).dropna()
+    precost = window_of(
+        pd.DataFrame(plain).sort_index().sum(axis=1, min_count=1), start, end
+    ).dropna()
+    daily, monthly = stats_rows(aggregate)
+    pre_daily, _pre_monthly = stats_rows(precost)
+    rule = "after one calendar month" if wait else "when the volatility estimate exists"
+    if fix_volatility:
+        weight_line = "Volatility class weight %.4f%%, fixed. IDM %.3f (raw %.3f, cap 2.5)."
+    else:
+        weight_line = "Volatility class weight %.4f%%, equal with the other asset classes. IDM %.3f (raw %.3f, cap 2.5)."
+    summary = dict(
+        book="jumbo",
+        fix_volatility_weight=fix_volatility,
+        volatility_class_weight=vol_weight,
+        wait_one_month=wait,
+        instruments=len(names),
+        idm_raw=raw_idm,
+        idm_used=idm,
+        sample_start=str(start.date()),
+        sample_end=str(end.date()),
+        return_start=str(aggregate.index.min().date()),
+        return_end=str(aggregate.index.max().date()),
+        return_rows=int(aggregate.shape[0]),
+        stats_daily_with_costs=daily,
+        stats_monthly_with_costs=monthly,
+        stats_daily_precost=pre_daily,
+        rule_mixes=mixes,
+    )
+    mix_line = "; ".join("%s (%d)" % (name, count) for name, count in sorted(mixes.items()))
+    lines = [
+        "Strategy 11, jumbo portfolio, grouped handcraft",
+        "===============================================",
+        "Window %s through %s. Position starts %s." % (start.date(), end.date(), rule),
+        weight_line % (100 * vol_weight, idm, raw_idm),
+        "Rules whose turnover exceeds [0.15 - cost x rolls x 2] / cost are dropped. Trend 60%%, carry 40%% when both remain. Costs included, rolls excluded from the backtest. Ran %d instruments."
+        % len(names),
+        "Rule sets: %s" % mix_line,
+        "Returns: %d, %s -> %s. Capital %s."
+        % (
+            aggregate.shape[0],
+            aggregate.index.min().date(),
+            aggregate.index.max().date(),
+            f"{base.CAPITAL:,.0f}",
+        ),
+    ]
+    lines.extend(format_block("With costs", daily, monthly))
+    lines.append(
+        "Before costs daily: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f"
+        % (pre_daily["sharpe_ratio"], pre_daily["ann_mean"], pre_daily["ann_std"])
+    )
+    warmup = "one_month" if wait else "from_first_vol"
+    vol_label = "vol54" if fix_volatility else "vol_equal"
+    stem = "jumbo_%s_%s_%s" % (label, warmup, vol_label)
+    write_result(stem, "\n".join(lines) + "\n", summary, aggregate)
 
 
 def main():
