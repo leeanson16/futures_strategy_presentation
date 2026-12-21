@@ -1,0 +1,75 @@
+Strategy 3, stitched expanding calendar years, volatility class fixed at 5.4%
+==========================================
+Requested window: 1970-01-01 through latest, 2026-12-16.
+Merged S&P 500. Data 1982-09-14 -> 2026-12-16.
+Shipped rows stay marked source=shipped. Later rows are source=updated.
+One instrument. The 5.4% volatility-class weight is not used.
+First in-sample year starts only after one year of prices, on 1983-09-14.
+First in-sample year: 1984. Out-of-sample years: 1985 through 2025. Windows: 41.
+Chapter 3 risk used on a date is estimated from prices before that date.
+No forecast and no costs.
+Stitched out-of-sample returns: 10422, 1985-01-02 -> 2025-12-31.
+The figures below are the stats of the stitched out-of-sample returns.
+
+Stitched out-of-sample stats (natural / daily):
+  ann_mean: 0.112755
+  ann_std: 0.204684
+  sharpe_ratio: 0.550872
+  skew: -1.349145
+  avg_drawdown: 0.144801
+  max_drawdown: 0.838706
+  quant_ratio_lower: 1.198804
+  quant_ratio_upper: 1.198804
+
+Stitched out-of-sample stats (monthly):
+  ann_mean: 0.111960
+  ann_std: 0.183262
+  sharpe_ratio: 0.610928
+  skew: -0.729739
+  avg_drawdown: 0.129801
+  max_drawdown: 0.787324
+  quant_ratio_lower: 0.767805
+  quant_ratio_upper: 0.767805
+
+Out-of-sample windows:
+  IS 1984-01-01 to 1984-12-31 (1 year), OOS 1985, risk before OOS 0.145149, daily Sharpe 1.3474, monthly Sharpe 1.2225
+  IS 1984-01-01 to 1985-12-31 (2 years), OOS 1986, risk before OOS 0.129765, daily Sharpe 0.5127, monthly Sharpe 0.4570
+  IS 1984-01-01 to 1986-12-31 (3 years), OOS 1987, risk before OOS 0.137495, daily Sharpe 0.1875, monthly Sharpe 0.1708
+  IS 1984-01-01 to 1987-12-31 (4 years), OOS 1988, risk before OOS 0.355837, daily Sharpe 0.5284, monthly Sharpe 0.8444
+  IS 1984-01-01 to 1988-12-31 (5 years), OOS 1989, risk before OOS 0.123947, daily Sharpe 1.2782, monthly Sharpe 1.6070
+  IS 1984-01-01 to 1989-12-31 (6 years), OOS 1990, risk before OOS 0.143767, daily Sharpe -0.6742, monthly Sharpe -0.5908
+  IS 1984-01-01 to 1990-12-31 (7 years), OOS 1991, risk before OOS 0.151513, daily Sharpe 1.3042, monthly Sharpe 1.2614
+  IS 1984-01-01 to 1991-12-31 (8 years), OOS 1992, risk before OOS 0.163517, daily Sharpe 0.3850, monthly Sharpe 0.5140
+  IS 1984-01-01 to 1992-12-31 (9 years), OOS 1993, risk before OOS 0.101766, daily Sharpe 0.7045, monthly Sharpe 0.9144
+  IS 1984-01-01 to 1993-12-31 (10 years), OOS 1994, risk before OOS 0.092727, daily Sharpe -0.2449, monthly Sharpe -0.2332
+  IS 1984-01-01 to 1994-12-31 (11 years), OOS 1995, risk before OOS 0.119714, daily Sharpe 3.1706, monthly Sharpe 4.9476
+  IS 1984-01-01 to 1995-12-31 (12 years), OOS 1996, risk before OOS 0.111852, daily Sharpe 1.0966, monthly Sharpe 1.2141
+  IS 1984-01-01 to 1996-12-31 (13 years), OOS 1997, risk before OOS 0.152618, daily Sharpe 1.0707, monthly Sharpe 1.3500
+  IS 1984-01-01 to 1997-12-31 (14 years), OOS 1998, risk before OOS 0.181504, daily Sharpe 0.9496, monthly Sharpe 0.9236
+  IS 1984-01-01 to 1998-12-31 (15 years), OOS 1999, risk before OOS 0.184049, daily Sharpe 0.7303, monthly Sharpe 0.9844
+  IS 1984-01-01 to 1999-12-31 (16 years), OOS 2000, risk before OOS 0.134000, daily Sharpe -0.8909, monthly Sharpe -1.0980
+  IS 1984-01-01 to 2000-12-31 (17 years), OOS 2001, risk before OOS 0.232974, daily Sharpe -1.0987, monthly Sharpe -1.1357
+  IS 1984-01-01 to 2001-12-31 (18 years), OOS 2002, risk before OOS 0.158546, daily Sharpe -1.2778, monthly Sharpe -1.5979
+  IS 1984-01-01 to 2002-12-31 (19 years), OOS 2003, risk before OOS 0.202378, daily Sharpe 1.6893, monthly Sharpe 2.4276
+  IS 1984-01-01 to 2003-12-31 (20 years), OOS 2004, risk before OOS 0.118968, daily Sharpe 0.7717, monthly Sharpe 1.0967
+  IS 1984-01-01 to 2004-12-31 (21 years), OOS 2005, risk before OOS 0.107339, daily Sharpe -0.0548, monthly Sharpe -0.0709
+  IS 1984-01-01 to 2005-12-31 (22 years), OOS 2006, risk before OOS 0.109017, daily Sharpe 1.1095, monthly Sharpe 1.7969
+  IS 1984-01-01 to 2006-12-31 (23 years), OOS 2007, risk before OOS 0.103008, daily Sharpe -0.0115, monthly Sharpe -0.0175
+  IS 1984-01-01 to 2007-12-31 (24 years), OOS 2008, risk before OOS 0.183811, daily Sharpe -1.3402, monthly Sharpe -2.1254
+  IS 1984-01-01 to 2008-12-31 (25 years), OOS 2009, risk before OOS 0.403312, daily Sharpe 1.1519, monthly Sharpe 1.4602
+  IS 1984-01-01 to 2009-12-31 (26 years), OOS 2010, risk before OOS 0.145152, daily Sharpe 1.0269, monthly Sharpe 0.9792
+  IS 1984-01-01 to 2010-12-31 (27 years), OOS 2011, risk before OOS 0.125438, daily Sharpe 0.0579, monthly Sharpe 0.0847
+  IS 1984-01-01 to 2011-12-31 (28 years), OOS 2012, risk before OOS 0.219431, daily Sharpe 0.9562, monthly Sharpe 1.1907
+  IS 1984-01-01 to 2012-12-31 (29 years), OOS 2013, risk before OOS 0.170248, daily Sharpe 2.2683, monthly Sharpe 3.1114
+  IS 1984-01-01 to 2013-12-31 (30 years), OOS 2014, risk before OOS 0.116699, daily Sharpe 0.8523, monthly Sharpe 1.2729
+  IS 1984-01-01 to 2014-12-31 (31 years), OOS 2015, risk before OOS 0.146580, daily Sharpe -0.2257, monthly Sharpe -0.2272
+  IS 1984-01-01 to 2015-12-31 (32 years), OOS 2016, risk before OOS 0.166925, daily Sharpe 0.6577, monthly Sharpe 0.8963
+  IS 1984-01-01 to 2016-12-31 (33 years), OOS 2017, risk before OOS 0.106245, daily Sharpe 2.8579, monthly Sharpe 4.5256
+  IS 1984-01-01 to 2017-12-31 (34 years), OOS 2018, risk before OOS 0.089179, daily Sharpe -0.1672, monthly Sharpe -0.1479
+  IS 1984-01-01 to 2018-12-31 (35 years), OOS 2019, risk before OOS 0.264978, daily Sharpe 1.6330, monthly Sharpe 1.4413
+  IS 1984-01-01 to 2019-12-31 (36 years), OOS 2020, risk before OOS 0.091783, daily Sharpe 0.6002, monthly Sharpe 0.5867
+  IS 1984-01-01 to 2020-12-31 (37 years), OOS 2021, risk before OOS 0.118807, daily Sharpe 1.6260, monthly Sharpe 1.9383
+  IS 1984-01-01 to 2021-12-31 (38 years), OOS 2022, risk before OOS 0.151943, daily Sharpe -0.9836, monthly Sharpe -1.0110
+  IS 1984-01-01 to 2022-12-31 (39 years), OOS 2023, risk before OOS 0.190829, daily Sharpe 1.3045, monthly Sharpe 1.1096
+  IS 1984-01-01 to 2023-12-31 (40 years), OOS 2024, risk before OOS 0.115286, daily Sharpe 1.1799, monthly Sharpe 1.3110
+  IS 1984-01-01 to 2024-12-31 (41 years), OOS 2025, risk before OOS 0.145606, daily Sharpe 0.4011, monthly Sharpe 0.5642
