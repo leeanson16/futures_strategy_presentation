@@ -1,0 +1,58 @@
+Strategy 2, expanding calendar years, volatility class not fixed
+==========================================
+Requested window: 2000-01-01 through latest, 2026-12-16.
+Full-size S&P 500. Data 1997-12-11 -> 2026-12-16.
+One instrument. The 5.4% volatility-class weight is not used.
+First in-sample year starts only after one year of prices, on 1998-12-11.
+First in-sample year: 2000. Out-of-sample years: 2001 through 2025. Windows: 25.
+Each window estimates chapter 2 risk from the last 30 changes at the in-sample end,
+then holds that risk fixed through the next calendar year. Parameters are in-sample only.
+No forecast and no costs.
+The figures below are the average of the out-of-sample window stats.
+
+Average out-of-sample stats (natural / daily):
+  ann_mean: 0.147628
+  ann_std: 0.277207
+  sharpe_ratio: 0.761652
+  skew: -0.157168
+  avg_drawdown: 0.066013
+  max_drawdown: 0.265540
+  quant_ratio_lower: 1.323337
+  quant_ratio_upper: 1.323337
+
+Average out-of-sample stats (monthly):
+  ann_mean: 0.145328
+  ann_std: 0.208866
+  sharpe_ratio: 0.982609
+  skew: -0.340339
+  avg_drawdown: 0.045946
+  max_drawdown: 0.156014
+  quant_ratio_lower: 0.748248
+  quant_ratio_upper: 0.748248
+
+Out-of-sample windows:
+  IS 2000-01-01 to 2000-12-31 (1 year), OOS 2001, risk 0.269647, daily Sharpe -0.7131, monthly Sharpe -0.7547
+  IS 2000-01-01 to 2001-12-31 (2 years), OOS 2002, risk 0.163084, daily Sharpe -0.9032, monthly Sharpe -1.1252
+  IS 2000-01-01 to 2002-12-31 (3 years), OOS 2003, risk 0.218096, daily Sharpe 1.5505, monthly Sharpe 2.2821
+  IS 2000-01-01 to 2003-12-31 (4 years), OOS 2004, risk 0.100264, daily Sharpe 0.8594, monthly Sharpe 1.2980
+  IS 2000-01-01 to 2004-12-31 (5 years), OOS 2005, risk 0.079748, daily Sharpe 0.1855, monthly Sharpe 0.2406
+  IS 2000-01-01 to 2005-12-31 (6 years), OOS 2006, risk 0.077023, daily Sharpe 1.0423, monthly Sharpe 1.8126
+  IS 2000-01-01 to 2006-12-31 (7 years), OOS 2007, risk 0.076081, daily Sharpe 0.0759, monthly Sharpe 0.1264
+  IS 2000-01-01 to 2007-12-31 (8 years), OOS 2008, risk 0.210355, daily Sharpe -0.9811, monthly Sharpe -2.0697
+  IS 2000-01-01 to 2008-12-31 (9 years), OOS 2009, risk 0.579632, daily Sharpe 1.0055, monthly Sharpe 1.1626
+  IS 2000-01-01 to 2009-12-31 (10 years), OOS 2010, risk 0.122391, daily Sharpe 0.8541, monthly Sharpe 0.8066
+  IS 2000-01-01 to 2010-12-31 (11 years), OOS 2011, risk 0.122505, daily Sharpe 0.1921, monthly Sharpe 0.2879
+  IS 2000-01-01 to 2011-12-31 (12 years), OOS 2012, risk 0.245154, daily Sharpe 1.1472, monthly Sharpe 1.4445
+  IS 2000-01-01 to 2012-12-31 (13 years), OOS 2013, risk 0.137719, daily Sharpe 2.5433, monthly Sharpe 3.3463
+  IS 2000-01-01 to 2013-12-31 (14 years), OOS 2014, risk 0.090542, daily Sharpe 1.1450, monthly Sharpe 1.5869
+  IS 2000-01-01 to 2014-12-31 (15 years), OOS 2015, risk 0.139261, daily Sharpe 0.1318, monthly Sharpe 0.1505
+  IS 2000-01-01 to 2015-12-31 (16 years), OOS 2016, risk 0.167638, daily Sharpe 0.8979, monthly Sharpe 1.1383
+  IS 2000-01-01 to 2016-12-31 (17 years), OOS 2017, risk 0.069415, daily Sharpe 2.9430, monthly Sharpe 4.6864
+  IS 2000-01-01 to 2017-12-31 (18 years), OOS 2018, risk 0.064468, daily Sharpe -0.3279, monthly Sharpe -0.3684
+  IS 2000-01-01 to 2018-12-31 (19 years), OOS 2019, risk 0.282781, daily Sharpe 2.0072, monthly Sharpe 1.9991
+  IS 2000-01-01 to 2019-12-31 (20 years), OOS 2020, risk 0.070887, daily Sharpe 0.6584, monthly Sharpe 0.8776
+  IS 2000-01-01 to 2020-12-31 (21 years), OOS 2021, risk 0.099556, daily Sharpe 1.9787, monthly Sharpe 2.3330
+  IS 2000-01-01 to 2021-12-31 (22 years), OOS 2022, risk 0.175936, daily Sharpe -0.8032, monthly Sharpe -0.8244
+  IS 2000-01-01 to 2022-12-31 (23 years), OOS 2023, risk 0.190444, daily Sharpe 1.4681, monthly Sharpe 1.3013
+  IS 2000-01-01 to 2023-12-31 (24 years), OOS 2024, risk 0.082395, daily Sharpe 1.3671, monthly Sharpe 1.6102
+  IS 2000-01-01 to 2024-12-31 (25 years), OOS 2025, risk 0.127173, daily Sharpe 0.7169, monthly Sharpe 1.2169
