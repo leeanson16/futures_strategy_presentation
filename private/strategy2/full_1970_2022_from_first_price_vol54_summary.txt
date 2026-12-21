@@ -1,0 +1,30 @@
+Strategy 2, S&P 500 only, volatility class fixed at 5.4%
+================================
+Requested window: 1970-01-01 through 2022-09-30.
+One instrument. The 5.4% volatility-class weight is not used.
+The instrument is added once the risk estimate exists.
+In-sample risk date: 1982-09-16. Percentage changes used: 2 of the last 30.
+Fixed annual risk: 0.104941.
+Position starts: 1982-09-16. Reported returns: 10185, 1982-09-17 -> 2022-09-30.
+Capital 100,000, risk target 20%, multiplier 5. No forecast and no costs.
+Final position contracts: 10.4673. Minimum capital: 38,214.14.
+
+Stats (natural / daily):
+  ann_mean: 0.166362
+  ann_std: 0.363198
+  sharpe_ratio: 0.458048
+  skew: -1.055838
+  avg_drawdown: 0.200656
+  max_drawdown: 1.474722
+  quant_ratio_lower: 1.692930
+  quant_ratio_upper: 1.692930
+
+Stats (monthly):
+  ann_mean: 0.165125
+  ann_std: 0.284518
+  sharpe_ratio: 0.580366
+  skew: -0.514343
+  avg_drawdown: 0.171387
+  max_drawdown: 1.270732
+  quant_ratio_lower: 0.993317
+  quant_ratio_upper: 0.993317

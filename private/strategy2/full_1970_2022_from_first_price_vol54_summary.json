@@ -1,0 +1,53 @@
+{
+  "strategy": "Strategy two, S&P 500 only",
+  "method": "Chapter 2 fixed risk, measured only from in-sample prices on the date the first held position is set. The risk is the standard deviation of the last 30 percentage changes, or of every available change if fewer than 30 exist. That risk is held for the rest of the window. The instrument is added once the risk estimate exists. One instrument, so the 5.4% volatility-class weight is not used. No forecast and no costs.",
+  "instrument": "sp500",
+  "snp_only": true,
+  "fix_volatility_class": true,
+  "volatility_weight_applied": false,
+  "volatility_weight_reason": "one instrument and no volatility market",
+  "volatility_class": "volatility class fixed at 5.4%",
+  "wait_one_month": false,
+  "data_file": "private/strategy2/sp500_book.csv",
+  "requested_start": "1970-01-01",
+  "requested_end": "2022-09-30",
+  "data_start": "1982-09-14",
+  "data_end": "2022-09-30",
+  "risk_estimate_date": "1982-09-16",
+  "risk_change_count": 2,
+  "position_start": "1982-09-16",
+  "return_start": "1982-09-17",
+  "return_end": "2022-09-30",
+  "return_rows": 10185,
+  "parameters": {
+    "multiplier": 5.0,
+    "capital": 100000.0,
+    "risk_target_tau": 0.2,
+    "fx": 1.0,
+    "fixed_instrument_risk_ann_perc": 0.10494066013743908,
+    "risk_window_days": 30,
+    "final_price": 3641.5,
+    "final_position_contracts": 10.467329251956805,
+    "minimum_capital": 38214.14138904844
+  },
+  "stats_natural": {
+    "ann_mean": 0.16636212117578278,
+    "ann_std": 0.3631978849750401,
+    "sharpe_ratio": 0.45804815517363384,
+    "skew": -1.0558380968028638,
+    "avg_drawdown": 0.2006561311640693,
+    "max_drawdown": 1.4747221070106162,
+    "quant_ratio_lower": 1.6929300165952492,
+    "quant_ratio_upper": 1.6929300165952492
+  },
+  "stats_monthly": {
+    "ann_mean": 0.16512456511584084,
+    "ann_std": 0.2845180075862373,
+    "sharpe_ratio": 0.5803659547481952,
+    "skew": -0.5143431569509168,
+    "avg_drawdown": 0.17138745600814345,
+    "max_drawdown": 1.2707319733585694,
+    "quant_ratio_lower": 0.9933165912918099,
+    "quant_ratio_upper": 0.9933165912918099
+  }
+}
