@@ -1,0 +1,886 @@
+{
+  "strategy": "Strategy four, S&P 500 and US 10-year, expanding calendar years, stitched out of sample",
+  "method": "Chapter 3 risk on each date uses prices through the previous date. The book holds the S&P 500 and the US 10-year at equal instrument weights, with IDM 1.5. The in-sample window expands by one year after each out-of-sample year. The out-of-sample years are stitched into one return series, and the reported figures are the stats of that series.",
+  "data_files": [
+    "private/merged_prices/merged/sp500.csv",
+    "private/merged_prices/merged/us10.csv"
+  ],
+  "instruments": [
+    "sp500",
+    "us10"
+  ],
+  "weights": {
+    "sp500": 0.5,
+    "us10": 0.5
+  },
+  "fix_volatility_class": false,
+  "volatility_weight_applied": false,
+  "volatility_weight_reason": "no volatility instrument",
+  "volatility_class": "volatility class not fixed",
+  "requested_start": "2000-01-01",
+  "requested_end": "latest",
+  "latest_price": "2026-12-16",
+  "data_start": "1982-09-14",
+  "data_end": "2026-12-16",
+  "warmup_end": "1983-09-14",
+  "first_in_sample_year": 2000,
+  "last_out_sample_year": 2025,
+  "window_count": 25,
+  "stitched_start": "2001-01-02",
+  "stitched_end": "2025-12-31",
+  "stitched_rows": 6287,
+  "multipliers": {
+    "sp500": 5.0,
+    "us10": 1000.0
+  },
+  "capital": 1000000.0,
+  "idm": 1.5,
+  "risk_target_tau": 0.2,
+  "stitched_out_sample_stats_natural": {
+    "ann_mean": 0.12722427270579523,
+    "ann_std": 0.18576998310262358,
+    "sharpe_ratio": 0.6848483839044849,
+    "skew": -0.26401504165759326,
+    "avg_drawdown": 0.11293867346620706,
+    "max_drawdown": 0.6917720711460964,
+    "quant_ratio_lower": 1.171004273706862,
+    "quant_ratio_upper": 1.171004273706862
+  },
+  "stitched_out_sample_stats_monthly": {
+    "ann_mean": 0.12497796914083353,
+    "ann_std": 0.18280687377743654,
+    "sharpe_ratio": 0.6836612133797088,
+    "skew": -0.5647190465137358,
+    "avg_drawdown": 0.09632574246965564,
+    "max_drawdown": 0.6688767471337762,
+    "quant_ratio_lower": 0.7910717063617961,
+    "quant_ratio_upper": 0.7910717063617961
+  },
+  "windows": [
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2000-12-31",
+      "in_sample_years": 1,
+      "out_sample_year": 2001,
+      "out_sample_start": "2001-01-02",
+      "out_sample_end": "2001-12-31",
+      "out_sample_rows": 247,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.23297391416174706,
+        "us10": 0.04965738291151056
+      },
+      "stats_natural": {
+        "ann_mean": -0.09311474010615585,
+        "ann_std": 0.21261611380080672,
+        "sharpe_ratio": -0.43794770980242864,
+        "skew": -0.3182641508097304,
+        "avg_drawdown": 0.11062994813643194,
+        "max_drawdown": 0.24132809753663206,
+        "quant_ratio_lower": 0.9766459294363791,
+        "quant_ratio_upper": 0.9766459294363791
+      },
+      "stats_monthly": {
+        "ann_mean": -0.08984117502429885,
+        "ann_std": 0.154387726458853,
+        "sharpe_ratio": -0.5819191530632656,
+        "skew": 0.9619730225312179,
+        "avg_drawdown": 0.09601406023282333,
+        "max_drawdown": 0.16259780798552959,
+        "quant_ratio_lower": 5.559427105491123,
+        "quant_ratio_upper": 5.559427105491123
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2001-12-31",
+      "in_sample_years": 2,
+      "out_sample_year": 2002,
+      "out_sample_start": "2002-01-02",
+      "out_sample_end": "2002-12-31",
+      "out_sample_rows": 250,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.15854619197994474,
+        "us10": 0.08599039357693491
+      },
+      "stats_natural": {
+        "ann_mean": 0.09636456561532987,
+        "ann_std": 0.1622836824953654,
+        "sharpe_ratio": 0.5938031731445452,
+        "skew": -0.13432046592898678,
+        "avg_drawdown": 0.037906457310803714,
+        "max_drawdown": 0.12139474925980401,
+        "quant_ratio_lower": 1.0319692336651927,
+        "quant_ratio_upper": 1.0319692336651927
+      },
+      "stats_monthly": {
+        "ann_mean": 0.0941060211087206,
+        "ann_std": 0.08419574285497325,
+        "sharpe_ratio": 1.1177052178376496,
+        "skew": -0.7697140064570561,
+        "avg_drawdown": 0.01366679930812535,
+        "max_drawdown": 0.050011060439844476,
+        "quant_ratio_lower": 1.362608090892493,
+        "quant_ratio_upper": 1.362608090892493
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2002-12-31",
+      "in_sample_years": 3,
+      "out_sample_year": 2003,
+      "out_sample_start": "2003-01-02",
+      "out_sample_end": "2003-12-31",
+      "out_sample_rows": 250,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.20237841902753673,
+        "us10": 0.06235957850699758
+      },
+      "stats_natural": {
+        "ann_mean": 0.2957788267293116,
+        "ann_std": 0.17931474405365144,
+        "sharpe_ratio": 1.6494952954945734,
+        "skew": -0.3527036462451831,
+        "avg_drawdown": 0.0594289544290179,
+        "max_drawdown": 0.2179262769064352,
+        "quant_ratio_lower": 0.8959090212798229,
+        "quant_ratio_upper": 0.8959090212798229
+      },
+      "stats_monthly": {
+        "ann_mean": 0.2888465104778434,
+        "ann_std": 0.22263955412807862,
+        "sharpe_ratio": 1.297372839291969,
+        "skew": -0.4754636636029638,
+        "avg_drawdown": 0.02039514061666644,
+        "max_drawdown": 0.11957410877219639,
+        "quant_ratio_lower": 0.6582549623911514,
+        "quant_ratio_upper": 0.6582549623911514
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2003-12-31",
+      "in_sample_years": 4,
+      "out_sample_year": 2004,
+      "out_sample_start": "2004-01-02",
+      "out_sample_end": "2004-12-31",
+      "out_sample_rows": 250,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.11896826101566899,
+        "us10": 0.07025644632989879
+      },
+      "stats_natural": {
+        "ann_mean": 0.17912165281562512,
+        "ann_std": 0.19698082225363295,
+        "sharpe_ratio": 0.9093354914773768,
+        "skew": -0.2831841438924187,
+        "avg_drawdown": 0.06951278315827612,
+        "max_drawdown": 0.21651100927378922,
+        "quant_ratio_lower": 0.940143153608824,
+        "quant_ratio_upper": 0.940143153608824
+      },
+      "stats_monthly": {
+        "ann_mean": 0.1749234890777589,
+        "ann_std": 0.17614320107467993,
+        "sharpe_ratio": 0.9930754523054006,
+        "skew": -1.6398417103361953,
+        "avg_drawdown": 0.038396725486756024,
+        "max_drawdown": 0.11706265182278966,
+        "quant_ratio_lower": 0.44257288928215666,
+        "quant_ratio_upper": 0.44257288928215666
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2004-12-31",
+      "in_sample_years": 5,
+      "out_sample_year": 2005,
+      "out_sample_start": "2005-01-03",
+      "out_sample_end": "2005-12-30",
+      "out_sample_rows": 250,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.1073390759499191,
+        "us10": 0.05189043776108647
+      },
+      "stats_natural": {
+        "ann_mean": -0.02147976948134866,
+        "ann_std": 0.1876628004982716,
+        "sharpe_ratio": -0.11445938899087511,
+        "skew": -0.16310159396934845,
+        "avg_drawdown": 0.061467802033126615,
+        "max_drawdown": 0.15588727301883032,
+        "quant_ratio_lower": 1.0149077544043432,
+        "quant_ratio_upper": 1.0149077544043432
+      },
+      "stats_monthly": {
+        "ann_mean": -0.020976337384129535,
+        "ann_std": 0.14317336954735274,
+        "sharpe_ratio": -0.1465100489738204,
+        "skew": 0.1199420145960391,
+        "avg_drawdown": 0.034611993619583226,
+        "max_drawdown": 0.11668046116350422,
+        "quant_ratio_lower": 0.5199219929644654,
+        "quant_ratio_upper": 0.5199219929644654
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2005-12-31",
+      "in_sample_years": 6,
+      "out_sample_year": 2006,
+      "out_sample_start": "2006-01-03",
+      "out_sample_end": "2006-12-29",
+      "out_sample_rows": 249,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.10901696522912976,
+        "us10": 0.04785550049255605
+      },
+      "stats_natural": {
+        "ann_mean": 0.08827499197583574,
+        "ann_std": 0.1909025993698598,
+        "sharpe_ratio": 0.4624085385281183,
+        "skew": 0.07233354852544911,
+        "avg_drawdown": 0.08288090952688104,
+        "max_drawdown": 0.21087865143825554,
+        "quant_ratio_lower": 1.257411559122837,
+        "quant_ratio_upper": 1.257411559122837
+      },
+      "stats_monthly": {
+        "ann_mean": 0.08586122266399646,
+        "ann_std": 0.13948873103626824,
+        "sharpe_ratio": 0.6155423597743664,
+        "skew": -0.02142164650241845,
+        "avg_drawdown": 0.03945754811474606,
+        "max_drawdown": 0.11398136845112034,
+        "quant_ratio_lower": 0.3830127017493286,
+        "quant_ratio_upper": 0.3830127017493286
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2006-12-31",
+      "in_sample_years": 7,
+      "out_sample_year": 2007,
+      "out_sample_start": "2007-01-02",
+      "out_sample_end": "2007-12-31",
+      "out_sample_rows": 250,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.10300784816908234,
+        "us10": 0.045832569700850395
+      },
+      "stats_natural": {
+        "ann_mean": 0.16869105746074042,
+        "ann_std": 0.17387209744508902,
+        "sharpe_ratio": 0.9702020044591408,
+        "skew": -0.7546851892752998,
+        "avg_drawdown": 0.03928456793629302,
+        "max_drawdown": 0.16526408634678041,
+        "quant_ratio_lower": 1.1143922671074666,
+        "quant_ratio_upper": 1.1143922671074666
+      },
+      "stats_monthly": {
+        "ann_mean": 0.16473736080150425,
+        "ann_std": 0.13771968991622174,
+        "sharpe_ratio": 1.1961787083729132,
+        "skew": -0.23684090967482457,
+        "avg_drawdown": 0.02147287489950769,
+        "max_drawdown": 0.09209228171516978,
+        "quant_ratio_lower": 0.6161757811315459,
+        "quant_ratio_upper": 0.6161757811315459
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2007-12-31",
+      "in_sample_years": 8,
+      "out_sample_year": 2008,
+      "out_sample_start": "2008-01-02",
+      "out_sample_end": "2008-12-31",
+      "out_sample_rows": 250,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.18381088282221864,
+        "us10": 0.07442889877190063
+      },
+      "stats_natural": {
+        "ann_mean": 0.010260466942978027,
+        "ann_std": 0.1880465931501651,
+        "sharpe_ratio": 0.05456342904752603,
+        "skew": 0.008816821174831258,
+        "avg_drawdown": 0.0780147281918506,
+        "max_drawdown": 0.2726491357461185,
+        "quant_ratio_lower": 1.0087215318945706,
+        "quant_ratio_upper": 1.0087215318945706
+      },
+      "stats_monthly": {
+        "ann_mean": 0.010019987249001966,
+        "ann_std": 0.21906083433726437,
+        "sharpe_ratio": 0.04574066048509279,
+        "skew": -0.2662866583057979,
+        "avg_drawdown": 0.06459498601075238,
+        "max_drawdown": 0.22757384411373455,
+        "quant_ratio_lower": 0.7845628988463842,
+        "quant_ratio_upper": 0.7845628988463842
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2008-12-31",
+      "in_sample_years": 9,
+      "out_sample_year": 2009,
+      "out_sample_start": "2009-01-02",
+      "out_sample_end": "2009-12-31",
+      "out_sample_rows": 251,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.4033124436713236,
+        "us10": 0.09877777293624625
+      },
+      "stats_natural": {
+        "ann_mean": 0.1315327240974611,
+        "ann_std": 0.18328621341001053,
+        "sharpe_ratio": 0.717635667464104,
+        "skew": 0.7405431558527348,
+        "avg_drawdown": 0.03497529203503768,
+        "max_drawdown": 0.1440969578497369,
+        "quant_ratio_lower": 1.099084815887235,
+        "quant_ratio_upper": 1.099084815887235
+      },
+      "stats_monthly": {
+        "ann_mean": 0.1289637255799326,
+        "ann_std": 0.22285669722635743,
+        "sharpe_ratio": 0.5786845411647784,
+        "skew": 0.16055462928646388,
+        "avg_drawdown": 0.01562737320579174,
+        "max_drawdown": 0.07797882839744263,
+        "quant_ratio_lower": 0.6302970697986429,
+        "quant_ratio_upper": 0.6302970697986429
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2009-12-31",
+      "in_sample_years": 10,
+      "out_sample_year": 2010,
+      "out_sample_start": "2010-01-04",
+      "out_sample_end": "2010-12-31",
+      "out_sample_rows": 253,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.14515154030279726,
+        "us10": 0.06003500997179951
+      },
+      "stats_natural": {
+        "ann_mean": 0.3340450540091511,
+        "ann_std": 0.1595012021368949,
+        "sharpe_ratio": 2.0943105727971294,
+        "skew": -0.14833790834477342,
+        "avg_drawdown": 0.023365025653769515,
+        "max_drawdown": 0.1300912227774073,
+        "quant_ratio_lower": 0.8049479762039521,
+        "quant_ratio_upper": 0.8049479762039521
+      },
+      "stats_monthly": {
+        "ann_mean": 0.3301304635324814,
+        "ann_std": 0.10725309023817169,
+        "sharpe_ratio": 3.078050830977241,
+        "skew": 0.22740433022114678,
+        "avg_drawdown": 0.00415097096458895,
+        "max_drawdown": 0.022736056535809457,
+        "quant_ratio_lower": 0.6952212831656457,
+        "quant_ratio_upper": 0.6952212831656457
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2010-12-31",
+      "in_sample_years": 11,
+      "out_sample_year": 2011,
+      "out_sample_start": "2011-01-03",
+      "out_sample_end": "2011-12-30",
+      "out_sample_rows": 252,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.12543822981458355,
+        "us10": 0.08289712452478201
+      },
+      "stats_natural": {
+        "ann_mean": 0.34703204010035515,
+        "ann_std": 0.14391343406253213,
+        "sharpe_ratio": 2.4113943382767555,
+        "skew": 0.8148109170060052,
+        "avg_drawdown": 0.011988896491474301,
+        "max_drawdown": 0.07089594893798296,
+        "quant_ratio_lower": 1.1240395241388328,
+        "quant_ratio_upper": 1.1240395241388328
+      },
+      "stats_monthly": {
+        "ann_mean": 0.3416096644737871,
+        "ann_std": 0.10075151625128272,
+        "sharpe_ratio": 3.390615617354919,
+        "skew": -0.17065815579409174,
+        "avg_drawdown": 0.002703910013974846,
+        "max_drawdown": 0.019745436319240972,
+        "quant_ratio_lower": 0.8391028998911723,
+        "quant_ratio_upper": 0.8391028998911723
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2011-12-31",
+      "in_sample_years": 12,
+      "out_sample_year": 2012,
+      "out_sample_start": "2012-01-03",
+      "out_sample_end": "2012-12-31",
+      "out_sample_rows": 253,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.21943081269674217,
+        "us10": 0.05727171493173171
+      },
+      "stats_natural": {
+        "ann_mean": 0.2111542902839503,
+        "ann_std": 0.12883021770329076,
+        "sharpe_ratio": 1.6390121358815084,
+        "skew": -0.2458456328886174,
+        "avg_drawdown": 0.017151970728796928,
+        "max_drawdown": 0.07532331817707918,
+        "quant_ratio_lower": 1.2662303434282616,
+        "quant_ratio_upper": 1.2662303434282616
+      },
+      "stats_monthly": {
+        "ann_mean": 0.2086798259446852,
+        "ann_std": 0.09182765205406349,
+        "sharpe_ratio": 2.272516189587697,
+        "skew": -0.7195108095182694,
+        "avg_drawdown": 0.005164725613015972,
+        "max_drawdown": 0.038116635732206916,
+        "quant_ratio_lower": 0.527064764993507,
+        "quant_ratio_upper": 0.527064764993507
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2012-12-31",
+      "in_sample_years": 13,
+      "out_sample_year": 2013,
+      "out_sample_start": "2013-01-02",
+      "out_sample_end": "2013-12-31",
+      "out_sample_rows": 253,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.1702481721064366,
+        "us10": 0.04133424096365499
+      },
+      "stats_natural": {
+        "ann_mean": 0.15394675136284983,
+        "ann_std": 0.17997955544501507,
+        "sharpe_ratio": 0.8553568819647495,
+        "skew": -0.2754465358359573,
+        "avg_drawdown": 0.052066263977137234,
+        "max_drawdown": 0.1814554459798437,
+        "quant_ratio_lower": 1.2438960088723483,
+        "quant_ratio_upper": 1.2438960088723483
+      },
+      "stats_monthly": {
+        "ann_mean": 0.1521426878703164,
+        "ann_std": 0.18736675531306296,
+        "sharpe_ratio": 0.8120047103132453,
+        "skew": -0.5439479839939584,
+        "avg_drawdown": 0.04569441928030465,
+        "max_drawdown": 0.1507770758188068,
+        "quant_ratio_lower": 0.3779546638192195,
+        "quant_ratio_upper": 0.3779546638192195
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2013-12-31",
+      "in_sample_years": 14,
+      "out_sample_year": 2014,
+      "out_sample_start": "2014-01-02",
+      "out_sample_end": "2014-12-31",
+      "out_sample_rows": 239,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.11669897367847826,
+        "us10": 0.0456203881768842
+      },
+      "stats_natural": {
+        "ann_mean": 0.3169493214618914,
+        "ann_std": 0.13960528956570914,
+        "sharpe_ratio": 2.2703245876132105,
+        "skew": -0.29902677490504576,
+        "avg_drawdown": 0.013937123908294538,
+        "max_drawdown": 0.06219045472020859,
+        "quant_ratio_lower": 1.3629323571028829,
+        "quant_ratio_upper": 1.3629323571028829
+      },
+      "stats_monthly": {
+        "ann_mean": 0.2959019055835627,
+        "ann_std": 0.13600312749789153,
+        "sharpe_ratio": 2.1756992727108435,
+        "skew": -0.4366024776270168,
+        "avg_drawdown": 0.007593237854171855,
+        "max_drawdown": 0.0445247811473414,
+        "quant_ratio_lower": 0.3412489482228331,
+        "quant_ratio_upper": 0.3412489482228331
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2014-12-31",
+      "in_sample_years": 15,
+      "out_sample_year": 2015,
+      "out_sample_start": "2015-01-02",
+      "out_sample_end": "2015-12-31",
+      "out_sample_rows": 251,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.14658002937873638,
+        "us10": 0.051549686582069265
+      },
+      "stats_natural": {
+        "ann_mean": -0.010367585220396502,
+        "ann_std": 0.17616230728319227,
+        "sharpe_ratio": -0.05885246043996199,
+        "skew": -0.4608271901557978,
+        "avg_drawdown": 0.05758759859670194,
+        "max_drawdown": 0.14967785801464903,
+        "quant_ratio_lower": 1.030235851200247,
+        "quant_ratio_upper": 1.030235851200247
+      },
+      "stats_monthly": {
+        "ann_mean": -0.010165093321560702,
+        "ann_std": 0.15087151991034706,
+        "sharpe_ratio": -0.06737582631633288,
+        "skew": -0.16093337511807823,
+        "avg_drawdown": 0.029683328044281393,
+        "max_drawdown": 0.08380809649452983,
+        "quant_ratio_lower": 1.2269615888561993,
+        "quant_ratio_upper": 1.2269615888561993
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2015-12-31",
+      "in_sample_years": 16,
+      "out_sample_year": 2016,
+      "out_sample_start": "2016-01-04",
+      "out_sample_end": "2016-12-30",
+      "out_sample_rows": 257,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.16692469708087054,
+        "us10": 0.051792272243841836
+      },
+      "stats_natural": {
+        "ann_mean": 0.08325119388416771,
+        "ann_std": 0.1550964714959255,
+        "sharpe_ratio": 0.5367703925253695,
+        "skew": -0.4774766181882482,
+        "avg_drawdown": 0.039772825107255334,
+        "max_drawdown": 0.1806537479146587,
+        "quant_ratio_lower": 1.1593752337352572,
+        "quant_ratio_upper": 1.1593752337352572
+      },
+      "stats_monthly": {
+        "ann_mean": 0.08357639386027768,
+        "ann_std": 0.15556401401625447,
+        "sharpe_ratio": 0.5372476043948378,
+        "skew": -0.7804842576066388,
+        "avg_drawdown": 0.03864497992411032,
+        "max_drawdown": 0.16585331068450337,
+        "quant_ratio_lower": 0.431708561037236,
+        "quant_ratio_upper": 0.431708561037236
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2016-12-31",
+      "in_sample_years": 17,
+      "out_sample_year": 2017,
+      "out_sample_start": "2017-01-03",
+      "out_sample_end": "2017-12-29",
+      "out_sample_rows": 252,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.10624546938255351,
+        "us10": 0.05039147219227767
+      },
+      "stats_natural": {
+        "ann_mean": 0.3156903609797033,
+        "ann_std": 0.13334781288245467,
+        "sharpe_ratio": 2.3674206134747973,
+        "skew": 0.08269542450228393,
+        "avg_drawdown": 0.012382230547894354,
+        "max_drawdown": 0.07062033510136634,
+        "quant_ratio_lower": 1.2040646342455004,
+        "quant_ratio_upper": 1.2040646342455004
+      },
+      "stats_monthly": {
+        "ann_mean": 0.3107576990893953,
+        "ann_std": 0.08720763050537994,
+        "sharpe_ratio": 3.563423261112734,
+        "skew": -0.4202242861323339,
+        "avg_drawdown": 0.002743692453788205,
+        "max_drawdown": 0.017245795722791668,
+        "quant_ratio_lower": 0.832694488252008,
+        "quant_ratio_upper": 0.832694488252008
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2017-12-31",
+      "in_sample_years": 18,
+      "out_sample_year": 2018,
+      "out_sample_start": "2018-01-02",
+      "out_sample_end": "2018-12-31",
+      "out_sample_rows": 255,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.08917934442447767,
+        "us10": 0.040164013545857705
+      },
+      "stats_natural": {
+        "ann_mean": -0.0770426544929144,
+        "ann_std": 0.19308748264811315,
+        "sharpe_ratio": -0.39900387863732534,
+        "skew": -0.50527298341435,
+        "avg_drawdown": 0.11525588798341864,
+        "max_drawdown": 0.2002964125359992,
+        "quant_ratio_lower": 1.374303286745283,
+        "quant_ratio_upper": 1.374303286745283
+      },
+      "stats_monthly": {
+        "ann_mean": -0.07674170662380148,
+        "ann_std": 0.19701880811038772,
+        "sharpe_ratio": -0.3895146222831875,
+        "skew": -0.4448620366358333,
+        "avg_drawdown": 0.07178468871354064,
+        "max_drawdown": 0.15643542928085147,
+        "quant_ratio_lower": 0.8770325683820719,
+        "quant_ratio_upper": 0.8770325683820719
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2018-12-31",
+      "in_sample_years": 19,
+      "out_sample_year": 2019,
+      "out_sample_start": "2019-01-01",
+      "out_sample_end": "2019-12-31",
+      "out_sample_rows": 261,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.26497750021194555,
+        "us10": 0.0389643384864167
+      },
+      "stats_natural": {
+        "ann_mean": 0.4093806215588006,
+        "ann_std": 0.16847702380512702,
+        "sharpe_ratio": 2.429889918000454,
+        "skew": -0.10509589372472619,
+        "avg_drawdown": 0.014498373258411636,
+        "max_drawdown": 0.05970708396621416,
+        "quant_ratio_lower": 1.130366631832362,
+        "quant_ratio_upper": 1.130366631832362
+      },
+      "stats_monthly": {
+        "ann_mean": 0.41737633682362085,
+        "ann_std": 0.1351840565139082,
+        "sharpe_ratio": 3.0874671731771843,
+        "skew": 0.6542193768980277,
+        "avg_drawdown": 0.0021042029949761704,
+        "max_drawdown": 0.017710236847650218,
+        "quant_ratio_lower": 0.8277658574457238,
+        "quant_ratio_upper": 0.8277658574457238
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2019-12-31",
+      "in_sample_years": 20,
+      "out_sample_year": 2020,
+      "out_sample_start": "2020-01-01",
+      "out_sample_end": "2020-12-31",
+      "out_sample_rows": 258,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.09178310290496886,
+        "us10": 0.039750956676013124
+      },
+      "stats_natural": {
+        "ann_mean": 0.3254354443993677,
+        "ann_std": 0.1826107489968867,
+        "sharpe_ratio": 1.7821264421018064,
+        "skew": -0.6127871657946204,
+        "avg_drawdown": 0.027522450159477907,
+        "max_drawdown": 0.15155685478531322,
+        "quant_ratio_lower": 1.1911838083102275,
+        "quant_ratio_upper": 1.1911838083102275
+      },
+      "stats_monthly": {
+        "ann_mean": 0.3279779088087378,
+        "ann_std": 0.18033808567251944,
+        "sharpe_ratio": 1.8186835442199452,
+        "skew": -0.5533471642724527,
+        "avg_drawdown": 0.014457725412023814,
+        "max_drawdown": 0.11499017293744276,
+        "quant_ratio_lower": 0.6143887483206139,
+        "quant_ratio_upper": 0.6143887483206139
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2020-12-31",
+      "in_sample_years": 21,
+      "out_sample_year": 2021,
+      "out_sample_start": "2021-01-04",
+      "out_sample_end": "2021-12-31",
+      "out_sample_rows": 252,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.11880667212457932,
+        "us10": 0.030071097640134194
+      },
+      "stats_natural": {
+        "ann_mean": 0.10213314568212187,
+        "ann_std": 0.21418476696734906,
+        "sharpe_ratio": 0.47684598269162315,
+        "skew": -1.087705614753237,
+        "avg_drawdown": 0.05254520898091994,
+        "max_drawdown": 0.15602702375592709,
+        "quant_ratio_lower": 0.9360873154121313,
+        "quant_ratio_upper": 0.9360873154121313
+      },
+      "stats_monthly": {
+        "ann_mean": 0.10053731528083867,
+        "ann_std": 0.2177371789888178,
+        "sharpe_ratio": 0.46173701591863603,
+        "skew": -0.8063956655205562,
+        "avg_drawdown": 0.037796926237324696,
+        "max_drawdown": 0.1124150957766893,
+        "quant_ratio_lower": 0.6395313128734168,
+        "quant_ratio_upper": 0.6395313128734168
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2021-12-31",
+      "in_sample_years": 22,
+      "out_sample_year": 2022,
+      "out_sample_start": "2022-01-03",
+      "out_sample_end": "2022-12-30",
+      "out_sample_rows": 251,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.1519430328799223,
+        "us10": 0.04540087268104546
+      },
+      "stats_natural": {
+        "ann_mean": -0.5344333382901884,
+        "ann_std": 0.27498216976246154,
+        "sharpe_ratio": -1.9435199698651338,
+        "skew": 0.21806441943586222,
+        "avg_drawdown": 0.34169842129266376,
+        "max_drawdown": 0.5854870464264288,
+        "quant_ratio_lower": 0.9387194066211191,
+        "quant_ratio_upper": 0.9387194066211191
+      },
+      "stats_monthly": {
+        "ann_mean": -0.5239951871517082,
+        "ann_std": 0.30720631790169994,
+        "sharpe_ratio": -1.7056784207132631,
+        "skew": 0.6013995309874103,
+        "avg_drawdown": 0.2510909233983309,
+        "max_drawdown": 0.45803121823706905,
+        "quant_ratio_lower": 0.7706644250211716,
+        "quant_ratio_upper": 0.7706644250211716
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2022-12-31",
+      "in_sample_years": 23,
+      "out_sample_year": 2023,
+      "out_sample_start": "2023-01-03",
+      "out_sample_end": "2023-12-29",
+      "out_sample_rows": 250,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.190829349215567,
+        "us10": 0.06500230666152262
+      },
+      "stats_natural": {
+        "ann_mean": 0.14574746215994477,
+        "ann_std": 0.22946869470789172,
+        "sharpe_ratio": 0.6351518334362685,
+        "skew": 0.15645746653065418,
+        "avg_drawdown": 0.08665366686061708,
+        "max_drawdown": 0.2982029526210562,
+        "quant_ratio_lower": 1.3522954875635103,
+        "quant_ratio_upper": 1.3522954875635103
+      },
+      "stats_monthly": {
+        "ann_mean": 0.14233150601557104,
+        "ann_std": 0.31145833638463105,
+        "sharpe_ratio": 0.4569840951047808,
+        "skew": -0.06339826068128396,
+        "avg_drawdown": 0.05946722573377997,
+        "max_drawdown": 0.2575804595385942,
+        "quant_ratio_lower": 0.49591602695613063,
+        "quant_ratio_upper": 0.49591602695613063
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2023-12-31",
+      "in_sample_years": 24,
+      "out_sample_year": 2024,
+      "out_sample_start": "2024-01-02",
+      "out_sample_end": "2024-12-31",
+      "out_sample_rows": 252,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.11528594630893584,
+        "us10": 0.064820065698143
+      },
+      "stats_natural": {
+        "ann_mean": 0.0265246552741761,
+        "ann_std": 0.22394192061878312,
+        "sharpe_ratio": 0.11844435021761328,
+        "skew": -0.7310100909459265,
+        "avg_drawdown": 0.047675858883367186,
+        "max_drawdown": 0.16640344348262653,
+        "quant_ratio_lower": 0.8860297458667584,
+        "quant_ratio_upper": 0.8860297458667584
+      },
+      "stats_monthly": {
+        "ann_mean": 0.026110207535517127,
+        "ann_std": 0.274176426175995,
+        "sharpe_ratio": 0.09523140956967932,
+        "skew": -1.0387125939102384,
+        "avg_drawdown": 0.04311550455904036,
+        "max_drawdown": 0.14835508750185566,
+        "quant_ratio_lower": 0.3590914252313278,
+        "quant_ratio_upper": 0.3590914252313278
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2024-12-31",
+      "in_sample_years": 25,
+      "out_sample_year": 2025,
+      "out_sample_start": "2025-01-02",
+      "out_sample_end": "2025-12-31",
+      "out_sample_rows": 251,
+      "instrument_risk_ann_perc_before_out_sample": {
+        "sp500": 0.14560619743223469,
+        "us10": 0.05237751914750791
+      },
+      "stats_natural": {
+        "ann_mean": 0.16479719139318533,
+        "ann_std": 0.1962798489315447,
+        "sharpe_ratio": 0.8396032108760213,
+        "skew": -0.09769765261865712,
+        "avg_drawdown": 0.037011978957198634,
+        "max_drawdown": 0.14363722321635308,
+        "quant_ratio_lower": 1.1715586133660192,
+        "quant_ratio_upper": 1.1715586133660192
+      },
+      "stats_monthly": {
+        "ann_mean": 0.16157849624878723,
+        "ann_std": 0.13064011988290633,
+        "sharpe_ratio": 1.2368214021359685,
+        "skew": -0.37186029554047406,
+        "avg_drawdown": 0.020353682617089707,
+        "max_drawdown": 0.07354197150706308,
+        "quant_ratio_lower": 0.6908242619451397,
+        "quant_ratio_upper": 0.6908242619451397
+      }
+    }
+  ]
+}
