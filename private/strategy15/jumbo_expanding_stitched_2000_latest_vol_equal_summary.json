@@ -1,0 +1,1531 @@
+{
+  "strategy": "Strategy fifteen, jumbo portfolio, expanding calendar years, stitched out of sample",
+  "method": "Strategy 15 is seasonally adjusted carry on markets that trade the nearest contract, excluding FX and metals, with at least three years of carry known before the out-of-sample year. The seasonal pattern and the roll count use data through the forecast date. The adjusted carry is smoothed over 20 days, multiplied by 30, and capped at +/-20. The position is that forecast times the Strategy 4 position, divided by 10. There is no buffer. Risk, FX, carry, and the forecast used on a date come from data before that date. Grouped handcraft weights, the correlation of Strategy 4 unit returns, and IDM are estimated from in-sample data, then held through the next out-of-sample year. Costs use the price and volatility known before the in-sample end as the reference, and the volatility known before the trade. The out-of-sample years are stitched into one return series, and the reported figures are the after-cost stats of that series.",
+  "fix_volatility_class": false,
+  "volatility_class": "volatility class not fixed",
+  "volatility_weight_rule": "equal share of each active asset class, including volatility",
+  "requested_start": "2000-01-01",
+  "requested_end": "latest",
+  "latest_price": "2026-12-18",
+  "data_start": "1978-12-18",
+  "data_end": "2026-12-18",
+  "warmup_end": "1979-12-18",
+  "first_in_sample_year": 2000,
+  "first_scored_out_sample_year": 2001,
+  "last_out_sample_year": 2025,
+  "window_count": 25,
+  "stitched_start": "2001-01-02",
+  "stitched_end": "2025-12-31",
+  "stitched_rows": 6595,
+  "instruments_loaded": 76,
+  "skipped": [
+    {
+      "market_code": "AUD",
+      "name": "AUD/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "CAD",
+      "name": "CAD/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "CHF",
+      "name": "CHF/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "EUR",
+      "name": "EUR/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "GBP",
+      "name": "GBP/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "JPY",
+      "name": "JPY/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "NOK",
+      "name": "NOK/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "NZD",
+      "name": "NZD/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "SEK",
+      "name": "SEK/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "RP",
+      "name": "EUR/GBP",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "RY",
+      "name": "EUR/JPY",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "BRE",
+      "name": "BRE/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "UC",
+      "name": "USD/Offshore CNH",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "SIR",
+      "name": "INR/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "MXP",
+      "name": "MXP/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "RUR",
+      "name": "RUR/USD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "SND",
+      "name": "USD/SGD",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "ALI",
+      "name": "Aluminium",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "HG",
+      "name": "Copper",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "MGC",
+      "name": "Gold (micro)",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "SCI",
+      "name": "Iron",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "PA",
+      "name": "Palladium",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "PL",
+      "name": "Platinum",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "SI",
+      "name": "Silver",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "MBT",
+      "name": "Bitcoin (micro)",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    },
+    {
+      "market_code": "ETHUSDRR",
+      "name": "Ethereum",
+      "reason": "FX and metals are excluded from the chapter 15 seasonality set"
+    }
+  ],
+  "capital": 50000000,
+  "risk_target_tau": 0.2,
+  "idm_cap": 2.5,
+  "costs": "jumbo instrument config cash cost, scaled by prior price volatility; no roll costs",
+  "data_notes": [
+    "The loaded seasonality-set prices start on the first date in that set. The requested 1970 start begins there.",
+    "sp500_micro uses private/merged_prices/merged/sp500.csv and sp500_carry.csv because the root S&P files start in 2019.",
+    "Carry uses the previous day's carry prices, contracts, and volatility. Missing carry dates are forward filled after annualising, as in chapter 10.",
+    "us2, us5, us10, eurostx, vix1, and gas come from the root CSVs. vix uses shipped vix1.",
+    "FX files end on 2024-03-29. Later non-USD dates hold the last available FX rate.",
+    "An instrument trades in an out-of-sample year only after its one-month wait has finished by the in-sample end, and only if it still has a price in that year.",
+    "2026 is unfinished, so the last scored out-of-sample year is the last complete calendar year.",
+    "The seasonality set keeps nearest-contract markets, drops FX and metals, and waits for three years of carry known before the out-of-sample year.",
+    "The seasonal pattern and the roll count use carry and volatility known before the trading date.",
+    "An out-of-sample year with no eligible instrument is left out of the stitch."
+  ],
+  "stitched_out_sample_stats_natural": {
+    "ann_mean": 0.1286771153865083,
+    "ann_std": 0.2276007869191692,
+    "sharpe_ratio": 0.5653632271148827,
+    "skew": -0.08094489837574909,
+    "avg_drawdown": 0.188223156879939,
+    "max_drawdown": 0.7242257559690062,
+    "quant_ratio_lower": 1.6985599136220568,
+    "quant_ratio_upper": 1.6985599136220568
+  },
+  "stitched_out_sample_stats_monthly": {
+    "ann_mean": 0.13259774624594098,
+    "ann_std": 0.24122755146109534,
+    "sharpe_ratio": 0.5496791118709592,
+    "skew": 0.12335319574661008,
+    "avg_drawdown": 0.150896266058726,
+    "max_drawdown": 0.6304820635295769,
+    "quant_ratio_lower": 1.3396955531259125,
+    "quant_ratio_upper": 1.3396955531259125
+  },
+  "stitched_out_sample_stats_natural_precost": {
+    "ann_mean": 0.132668854082111,
+    "ann_std": 0.22759272555678745,
+    "sharpe_ratio": 0.5829222078937155,
+    "skew": -0.08079152384688096,
+    "avg_drawdown": 0.18068793304609126,
+    "max_drawdown": 0.6914739562289935,
+    "quant_ratio_lower": 1.6904176016863226,
+    "quant_ratio_upper": 1.6904176016863226
+  },
+  "windows": [
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2000-12-31",
+      "in_sample_years": 1,
+      "out_sample_year": 2001,
+      "out_sample_start": "2001-01-02",
+      "out_sample_end": "2001-12-31",
+      "out_sample_rows": 258,
+      "instruments": 6,
+      "active_groups": [
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Bonds and interest rates": 0.5,
+        "Equity": 0.5
+      },
+      "volatility_weight": null,
+      "idm_raw": 1.645173795986006,
+      "idm_used": 1.645173795986006,
+      "correlation_variance": 0.3694676624831901,
+      "stats_natural": {
+        "ann_mean": 0.2531586545370728,
+        "ann_std": 0.2457253786812964,
+        "sharpe_ratio": 1.0302503383886013,
+        "skew": -0.3758902720004076,
+        "avg_drawdown": 0.05055286802611275,
+        "max_drawdown": 0.2534614187027537,
+        "quant_ratio_lower": 1.6457214637893984,
+        "quant_ratio_upper": 1.6457214637893984
+      },
+      "stats_monthly": {
+        "ann_mean": 0.2551364565256437,
+        "ann_std": 0.29362300733458796,
+        "sharpe_ratio": 0.8689252890694351,
+        "skew": -0.20076335045714622,
+        "avg_drawdown": 0.03874238117951439,
+        "max_drawdown": 0.19104743084117587,
+        "quant_ratio_lower": 0.5157191326831935,
+        "quant_ratio_upper": 0.5157191326831935
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.25390794075586526,
+        "ann_std": 0.2457219599418166,
+        "sharpe_ratio": 1.0333139977232275,
+        "skew": -0.37557083103645755,
+        "avg_drawdown": 0.05049665753699867,
+        "max_drawdown": 0.25335431382218687,
+        "quant_ratio_lower": 1.6452078912074386,
+        "quant_ratio_upper": 1.6452078912074386
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2001-12-31",
+      "in_sample_years": 2,
+      "out_sample_year": 2002,
+      "out_sample_start": "2002-01-02",
+      "out_sample_end": "2002-12-31",
+      "out_sample_rows": 258,
+      "instruments": 7,
+      "active_groups": [
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Bonds and interest rates": 0.5,
+        "Equity": 0.5
+      },
+      "volatility_weight": null,
+      "idm_raw": 1.8101670913819403,
+      "idm_used": 1.8101670913819403,
+      "correlation_variance": 0.30518463850375394,
+      "stats_natural": {
+        "ann_mean": 0.6828085778675914,
+        "ann_std": 0.3366128882183307,
+        "sharpe_ratio": 2.0284683140970956,
+        "skew": -0.6205956056342297,
+        "avg_drawdown": 0.050177818564371965,
+        "max_drawdown": 0.20420769089504268,
+        "quant_ratio_lower": 0.7962607602462023,
+        "quant_ratio_upper": 0.7962607602462023
+      },
+      "stats_monthly": {
+        "ann_mean": 0.6881430198821817,
+        "ann_std": 0.3904295230212736,
+        "sharpe_ratio": 1.7625281371067998,
+        "skew": -0.8799796874362329,
+        "avg_drawdown": 0.029554461465507196,
+        "max_drawdown": 0.17513841422134707,
+        "quant_ratio_lower": 0.31147867366305687,
+        "quant_ratio_upper": 0.31147867366305687
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.6834488846363208,
+        "ann_std": 0.3366101718128691,
+        "sharpe_ratio": 2.030386904101843,
+        "skew": -0.6206014897485694,
+        "avg_drawdown": 0.050144289093632895,
+        "max_drawdown": 0.20414536362779695,
+        "quant_ratio_lower": 0.7962695478095669,
+        "quant_ratio_upper": 0.7962695478095669
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2002-12-31",
+      "in_sample_years": 3,
+      "out_sample_year": 2003,
+      "out_sample_start": "2003-01-02",
+      "out_sample_end": "2003-12-31",
+      "out_sample_rows": 258,
+      "instruments": 13,
+      "active_groups": [
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Bonds and interest rates": 0.5,
+        "Equity": 0.5
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.1668448531069013,
+      "idm_used": 2.1668448531069013,
+      "correlation_variance": 0.21298271868574953,
+      "stats_natural": {
+        "ann_mean": 0.22942558591920115,
+        "ann_std": 0.32186905319263415,
+        "sharpe_ratio": 0.7127916885563184,
+        "skew": -0.5843073558348358,
+        "avg_drawdown": 0.14506718260322876,
+        "max_drawdown": 0.36565817091268604,
+        "quant_ratio_lower": 0.8876768619313874,
+        "quant_ratio_upper": 0.8876768619313874
+      },
+      "stats_monthly": {
+        "ann_mean": 0.2312179733091949,
+        "ann_std": 0.3872891008336044,
+        "sharpe_ratio": 0.5970164737699031,
+        "skew": -0.23218678655790864,
+        "avg_drawdown": 0.07448355273372011,
+        "max_drawdown": 0.21280171588071586,
+        "quant_ratio_lower": 0.4901343936815706,
+        "quant_ratio_upper": 0.4901343936815706
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.23092614492392285,
+        "ann_std": 0.3218656705863359,
+        "sharpe_ratio": 0.7174612455663556,
+        "skew": -0.5842318909765717,
+        "avg_drawdown": 0.1447985508636968,
+        "max_drawdown": 0.36530179410159597,
+        "quant_ratio_lower": 0.887838244805355,
+        "quant_ratio_upper": 0.887838244805355
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2003-12-31",
+      "in_sample_years": 4,
+      "out_sample_year": 2004,
+      "out_sample_start": "2004-01-02",
+      "out_sample_end": "2004-12-31",
+      "out_sample_rows": 260,
+      "instruments": 13,
+      "active_groups": [
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Bonds and interest rates": 0.5,
+        "Equity": 0.5
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.1856857677692108,
+      "idm_used": 2.1856857677692108,
+      "correlation_variance": 0.2093266635599917,
+      "stats_natural": {
+        "ann_mean": 0.3232868380523652,
+        "ann_std": 0.358295807536734,
+        "sharpe_ratio": 0.9022903178101531,
+        "skew": -0.09271876490113597,
+        "avg_drawdown": 0.11880771843592602,
+        "max_drawdown": 0.3938873918556809,
+        "quant_ratio_lower": 1.6265729082665663,
+        "quant_ratio_upper": 1.6265729082665663
+      },
+      "stats_monthly": {
+        "ann_mean": 0.3283381948969335,
+        "ann_std": 0.3437133157724444,
+        "sharpe_ratio": 0.9552676018938702,
+        "skew": -1.2669688254298153,
+        "avg_drawdown": 0.08054377727813532,
+        "max_drawdown": 0.2785929589538945,
+        "quant_ratio_lower": 0.5632685345190056,
+        "quant_ratio_upper": 0.5632685345190056
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.32499703300149757,
+        "ann_std": 0.3582917335400361,
+        "sharpe_ratio": 0.9070737686030981,
+        "skew": -0.09273333955090916,
+        "avg_drawdown": 0.11848441603838904,
+        "max_drawdown": 0.3934348796146695,
+        "quant_ratio_lower": 1.627122093563113,
+        "quant_ratio_upper": 1.627122093563113
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2004-12-31",
+      "in_sample_years": 5,
+      "out_sample_year": 2005,
+      "out_sample_start": "2005-01-03",
+      "out_sample_end": "2005-12-30",
+      "out_sample_rows": 260,
+      "instruments": 15,
+      "active_groups": [
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Bonds and interest rates": 0.5,
+        "Equity": 0.5
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.1887988336659605,
+      "idm_used": 2.1887988336659605,
+      "correlation_variance": 0.2087316483601806,
+      "stats_natural": {
+        "ann_mean": 0.12104916163795973,
+        "ann_std": 0.22040702416772534,
+        "sharpe_ratio": 0.5492073680276348,
+        "skew": 0.010814273858357922,
+        "avg_drawdown": 0.08160260190258826,
+        "max_drawdown": 0.20094378001456614,
+        "quant_ratio_lower": 1.2556553673545854,
+        "quant_ratio_upper": 1.2556553673545854
+      },
+      "stats_monthly": {
+        "ann_mean": 0.12294055478855287,
+        "ann_std": 0.265118225617632,
+        "sharpe_ratio": 0.4637197405125382,
+        "skew": 0.12034206954050874,
+        "avg_drawdown": 0.06249107970927501,
+        "max_drawdown": 0.15168502056959315,
+        "quant_ratio_lower": 0.621919389660428,
+        "quant_ratio_upper": 0.621919389660428
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.12291438767272178,
+        "ann_std": 0.22041211697389096,
+        "sharpe_ratio": 0.5576571259341503,
+        "skew": 0.010829572071539437,
+        "avg_drawdown": 0.08142733939320465,
+        "max_drawdown": 0.20059798284141384,
+        "quant_ratio_lower": 1.255511543402203,
+        "quant_ratio_upper": 1.255511543402203
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2005-12-31",
+      "in_sample_years": 6,
+      "out_sample_year": 2006,
+      "out_sample_start": "2006-01-02",
+      "out_sample_end": "2006-12-29",
+      "out_sample_rows": 260,
+      "instruments": 19,
+      "active_groups": [
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Bonds and interest rates": 0.5,
+        "Equity": 0.5
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.5029063936441136,
+      "idm_used": 2.5,
+      "correlation_variance": 0.15962862934854172,
+      "stats_natural": {
+        "ann_mean": -0.07700937943917224,
+        "ann_std": 0.16943356313612143,
+        "sharpe_ratio": -0.45451077114693966,
+        "skew": 0.7367556373161567,
+        "avg_drawdown": 0.060212991767121846,
+        "max_drawdown": 0.1598502563497925,
+        "quant_ratio_lower": 1.6599627088827373,
+        "quant_ratio_upper": 1.6599627088827373
+      },
+      "stats_monthly": {
+        "ann_mean": -0.0782126509929093,
+        "ann_std": 0.14864417574618227,
+        "sharpe_ratio": -0.5261736667466979,
+        "skew": 1.601729423598069,
+        "avg_drawdown": 0.042693617336165196,
+        "max_drawdown": 0.12699779606502462,
+        "quant_ratio_lower": 2.0554637328045993,
+        "quant_ratio_upper": 2.0554637328045993
+      },
+      "stats_natural_precost": {
+        "ann_mean": -0.07450447134187155,
+        "ann_std": 0.16943255014875538,
+        "sharpe_ratio": -0.4397293865698146,
+        "skew": 0.7366998143508845,
+        "avg_drawdown": 0.059685065704313006,
+        "max_drawdown": 0.15926464825447642,
+        "quant_ratio_lower": 1.6599365535806814,
+        "quant_ratio_upper": 1.6599365535806814
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2006-12-31",
+      "in_sample_years": 7,
+      "out_sample_year": 2007,
+      "out_sample_start": "2007-01-02",
+      "out_sample_end": "2007-12-31",
+      "out_sample_rows": 260,
+      "instruments": 19,
+      "active_groups": [
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Bonds and interest rates": 0.5,
+        "Equity": 0.5
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.454493838127097,
+      "idm_used": 2.454493838127097,
+      "correlation_variance": 0.16598777662144693,
+      "stats_natural": {
+        "ann_mean": -0.012451523094983818,
+        "ann_std": 0.14901298224784965,
+        "sharpe_ratio": -0.08355998858054867,
+        "skew": 0.36315389740322057,
+        "avg_drawdown": 0.08026230487082797,
+        "max_drawdown": 0.16274157733458033,
+        "quant_ratio_lower": 1.5933480697827256,
+        "quant_ratio_upper": 1.5933480697827256
+      },
+      "stats_monthly": {
+        "ann_mean": -0.012646078143342922,
+        "ann_std": 0.1335703412346431,
+        "sharpe_ratio": -0.09467729157873117,
+        "skew": 1.1013110815816503,
+        "avg_drawdown": 0.0423265260845977,
+        "max_drawdown": 0.10965747835105812,
+        "quant_ratio_lower": 1.7241320014503005,
+        "quant_ratio_upper": 1.7241320014503005
+      },
+      "stats_natural_precost": {
+        "ann_mean": -0.009695524183483866,
+        "ann_std": 0.14902363000947777,
+        "sharpe_ratio": -0.06506031414526166,
+        "skew": 0.363483727207927,
+        "avg_drawdown": 0.07922949485153685,
+        "max_drawdown": 0.16122648781853194,
+        "quant_ratio_lower": 1.5948205202053385,
+        "quant_ratio_upper": 1.5948205202053385
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2007-12-31",
+      "in_sample_years": 8,
+      "out_sample_year": 2008,
+      "out_sample_start": "2008-01-01",
+      "out_sample_end": "2008-12-31",
+      "out_sample_rows": 262,
+      "instruments": 19,
+      "active_groups": [
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Bonds and interest rates": 0.5,
+        "Equity": 0.5
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.4936645781659736,
+      "idm_used": 2.4936645781659736,
+      "correlation_variance": 0.16081402700886593,
+      "stats_natural": {
+        "ann_mean": 0.3046489787494186,
+        "ann_std": 0.20053793445446416,
+        "sharpe_ratio": 1.5191588542994332,
+        "skew": -0.44173806940508215,
+        "avg_drawdown": 0.06074901061479645,
+        "max_drawdown": 0.1879731886453388,
+        "quant_ratio_lower": 1.329433726227204,
+        "quant_ratio_upper": 1.329433726227204
+      },
+      "stats_monthly": {
+        "ann_mean": 0.31178918918885806,
+        "ann_std": 0.23630320694738793,
+        "sharpe_ratio": 1.3194454413742969,
+        "skew": -0.8222886471830043,
+        "avg_drawdown": 0.034283008033149424,
+        "max_drawdown": 0.1396916796490828,
+        "quant_ratio_lower": 0.7813823856253108,
+        "quant_ratio_upper": 0.7813823856253108
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.30651452362835574,
+        "ann_std": 0.20054345827854955,
+        "sharpe_ratio": 1.528419457106475,
+        "skew": -0.4412955813358286,
+        "avg_drawdown": 0.060492275688895404,
+        "max_drawdown": 0.18778600240960508,
+        "quant_ratio_lower": 1.329596467689915,
+        "quant_ratio_upper": 1.329596467689915
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2008-12-31",
+      "in_sample_years": 9,
+      "out_sample_year": 2009,
+      "out_sample_start": "2009-01-01",
+      "out_sample_end": "2009-12-31",
+      "out_sample_rows": 261,
+      "instruments": 20,
+      "active_groups": [
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Bonds and interest rates": 0.5,
+        "Equity": 0.5
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.569148830732884,
+      "idm_used": 2.5,
+      "correlation_variance": 0.15150308373314103,
+      "stats_natural": {
+        "ann_mean": 0.11501073775591956,
+        "ann_std": 0.2151922047125584,
+        "sharpe_ratio": 0.5344558735737869,
+        "skew": -0.4354978796500975,
+        "avg_drawdown": 0.041949905196053315,
+        "max_drawdown": 0.12756007218603269,
+        "quant_ratio_lower": 0.9356616331442424,
+        "quant_ratio_upper": 0.9356616331442424
+      },
+      "stats_monthly": {
+        "ann_mean": 0.11725704122771485,
+        "ann_std": 0.20245588152241037,
+        "sharpe_ratio": 0.579173301096394,
+        "skew": 0.02876549032745091,
+        "avg_drawdown": 0.015508646781168894,
+        "max_drawdown": 0.0937442871449967,
+        "quant_ratio_lower": 0.703423716946805,
+        "quant_ratio_upper": 0.703423716946805
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.11613990570061035,
+        "ann_std": 0.21519246606928177,
+        "sharpe_ratio": 0.539702471104257,
+        "skew": -0.4354582616989472,
+        "avg_drawdown": 0.04185694894208668,
+        "max_drawdown": 0.1275094694391714,
+        "quant_ratio_lower": 0.9354923932847928,
+        "quant_ratio_upper": 0.9354923932847928
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2009-12-31",
+      "in_sample_years": 10,
+      "out_sample_year": 2010,
+      "out_sample_start": "2010-01-04",
+      "out_sample_end": "2010-12-31",
+      "out_sample_rows": 260,
+      "instruments": 21,
+      "active_groups": [
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Bonds and interest rates": 0.5,
+        "Equity": 0.5
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.5717668573024586,
+      "idm_used": 2.5,
+      "correlation_variance": 0.15119478423808094,
+      "stats_natural": {
+        "ann_mean": 0.4211979216662312,
+        "ann_std": 0.2528238852181213,
+        "sharpe_ratio": 1.6659736136198005,
+        "skew": -0.21060335053641807,
+        "avg_drawdown": 0.053447517823407814,
+        "max_drawdown": 0.30757523116270546,
+        "quant_ratio_lower": 1.042042584600803,
+        "quant_ratio_upper": 1.042042584600803
+      },
+      "stats_monthly": {
+        "ann_mean": 0.42777913919226607,
+        "ann_std": 0.31105365122353706,
+        "sharpe_ratio": 1.3752583758769155,
+        "skew": 0.07570256988988669,
+        "avg_drawdown": 0.04516769982353644,
+        "max_drawdown": 0.25206773606176625,
+        "quant_ratio_lower": 0.7799179989673303,
+        "quant_ratio_upper": 0.7799179989673303
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.4228517820950366,
+        "ann_std": 0.2528203500129845,
+        "sharpe_ratio": 1.6725385518741651,
+        "skew": -0.21050137877869016,
+        "avg_drawdown": 0.05338077526675156,
+        "max_drawdown": 0.30726939076559373,
+        "quant_ratio_lower": 1.0421998020156464,
+        "quant_ratio_upper": 1.0421998020156464
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2010-12-31",
+      "in_sample_years": 11,
+      "out_sample_year": 2011,
+      "out_sample_start": "2011-01-03",
+      "out_sample_end": "2011-12-30",
+      "out_sample_rows": 260,
+      "instruments": 22,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.220121543133352,
+      "idm_used": 2.220121543133352,
+      "correlation_variance": 0.2028833923126004,
+      "stats_natural": {
+        "ann_mean": 0.18718667743707618,
+        "ann_std": 0.25486651720765113,
+        "sharpe_ratio": 0.7344498582548873,
+        "skew": -0.20194043959393942,
+        "avg_drawdown": 0.050301453766949854,
+        "max_drawdown": 0.13842857406905146,
+        "quant_ratio_lower": 1.2711701186268374,
+        "quant_ratio_upper": 1.2711701186268374
+      },
+      "stats_monthly": {
+        "ann_mean": 0.19011146927203054,
+        "ann_std": 0.2303081805643929,
+        "sharpe_ratio": 0.8254655514456484,
+        "skew": 0.5490542224583959,
+        "avg_drawdown": 0.036399929884085115,
+        "max_drawdown": 0.09518036466306565,
+        "quant_ratio_lower": 1.0954302541409942,
+        "quant_ratio_upper": 1.0954302541409942
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.18995408008724496,
+        "ann_std": 0.2548688810918774,
+        "sharpe_ratio": 0.7453011888837408,
+        "skew": -0.20202559077027554,
+        "avg_drawdown": 0.04990380342347668,
+        "max_drawdown": 0.13840940395337978,
+        "quant_ratio_lower": 1.2708512402657168,
+        "quant_ratio_upper": 1.2708512402657168
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2011-12-31",
+      "in_sample_years": 12,
+      "out_sample_year": 2012,
+      "out_sample_start": "2012-01-02",
+      "out_sample_end": "2012-12-31",
+      "out_sample_rows": 261,
+      "instruments": 22,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.221577846875362,
+      "idm_used": 2.221577846875362,
+      "correlation_variance": 0.20261748850651584,
+      "stats_natural": {
+        "ann_mean": 0.0814196648718044,
+        "ann_std": 0.20045980520681927,
+        "sharpe_ratio": 0.4061645415039775,
+        "skew": -0.3796791056986955,
+        "avg_drawdown": 0.06340349577856036,
+        "max_drawdown": 0.1396389762133042,
+        "quant_ratio_lower": 1.3219399405740613,
+        "quant_ratio_upper": 1.3219399405740613
+      },
+      "stats_monthly": {
+        "ann_mean": 0.08300989270133183,
+        "ann_std": 0.2199282322105985,
+        "sharpe_ratio": 0.3774408217942813,
+        "skew": 0.8362490178940258,
+        "avg_drawdown": 0.02564033998686806,
+        "max_drawdown": 0.08327171853482386,
+        "quant_ratio_lower": 2.322648722231067,
+        "quant_ratio_upper": 2.322648722231067
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.08488445695925168,
+        "ann_std": 0.20045877355272512,
+        "sharpe_ratio": 0.42345094432559305,
+        "skew": -0.3797904221252347,
+        "avg_drawdown": 0.06295637584500591,
+        "max_drawdown": 0.13890837606382625,
+        "quant_ratio_lower": 1.323501192976429,
+        "quant_ratio_upper": 1.323501192976429
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2012-12-31",
+      "in_sample_years": 13,
+      "out_sample_year": 2013,
+      "out_sample_start": "2013-01-02",
+      "out_sample_end": "2013-12-31",
+      "out_sample_rows": 260,
+      "instruments": 24,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.1983233939299422,
+      "idm_used": 2.1983233939299422,
+      "correlation_variance": 0.20692684534480113,
+      "stats_natural": {
+        "ann_mean": -0.10732987626189996,
+        "ann_std": 0.1975921537614046,
+        "sharpe_ratio": -0.5431889587655507,
+        "skew": -0.5307426899427642,
+        "avg_drawdown": 0.11645173232856193,
+        "max_drawdown": 0.2986100744405952,
+        "quant_ratio_lower": 0.883423758059537,
+        "quant_ratio_upper": 0.883423758059537
+      },
+      "stats_monthly": {
+        "ann_mean": -0.10900690557849224,
+        "ann_std": 0.26403910300806993,
+        "sharpe_ratio": -0.4128437960007788,
+        "skew": -0.06915969170642611,
+        "avg_drawdown": 0.07833548784227895,
+        "max_drawdown": 0.2162976012900615,
+        "quant_ratio_lower": 0.593709993952689,
+        "quant_ratio_upper": 0.593709993952689
+      },
+      "stats_natural_precost": {
+        "ann_mean": -0.10321217181143288,
+        "ann_std": 0.19759078721950857,
+        "sharpe_ratio": -0.5223531585851312,
+        "skew": -0.5310068692478885,
+        "avg_drawdown": 0.1154899010521231,
+        "max_drawdown": 0.29725469714055947,
+        "quant_ratio_lower": 0.8848015794297159,
+        "quant_ratio_upper": 0.8848015794297159
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2013-12-31",
+      "in_sample_years": 14,
+      "out_sample_year": 2014,
+      "out_sample_start": "2014-01-01",
+      "out_sample_end": "2014-12-31",
+      "out_sample_rows": 261,
+      "instruments": 28,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.215596269314756,
+      "idm_used": 2.215596269314756,
+      "correlation_variance": 0.2037130023926316,
+      "stats_natural": {
+        "ann_mean": 0.5772553704664501,
+        "ann_std": 0.2471886208572088,
+        "sharpe_ratio": 2.3352829449212713,
+        "skew": 1.0366584424841514,
+        "avg_drawdown": 0.06322002668444268,
+        "max_drawdown": 0.16635833976447567,
+        "quant_ratio_lower": 1.646476745025544,
+        "quant_ratio_upper": 1.646476745025544
+      },
+      "stats_monthly": {
+        "ann_mean": 0.588529889420873,
+        "ann_std": 0.26523546236138307,
+        "sharpe_ratio": 2.218895935638507,
+        "skew": -0.2698449881466261,
+        "avg_drawdown": 0.046152374778489054,
+        "max_drawdown": 0.11416806634185585,
+        "quant_ratio_lower": 0.5958744795243487,
+        "quant_ratio_upper": 0.5958744795243487
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.5827989015303567,
+        "ann_std": 0.24717261914017535,
+        "sharpe_ratio": 2.357861900552353,
+        "skew": 1.0369221123589312,
+        "avg_drawdown": 0.0622235135346725,
+        "max_drawdown": 0.1655935237682939,
+        "quant_ratio_lower": 1.6324942718391822,
+        "quant_ratio_upper": 1.6324942718391822
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2014-12-31",
+      "in_sample_years": 15,
+      "out_sample_year": 2015,
+      "out_sample_start": "2015-01-01",
+      "out_sample_end": "2015-12-31",
+      "out_sample_rows": 261,
+      "instruments": 30,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.2387344350721152,
+      "idm_used": 2.2387344350721152,
+      "correlation_variance": 0.19952386141371023,
+      "stats_natural": {
+        "ann_mean": 0.2375809679233692,
+        "ann_std": 0.2710472938697702,
+        "sharpe_ratio": 0.8765295699189657,
+        "skew": -0.17937716759167882,
+        "avg_drawdown": 0.08313838060157777,
+        "max_drawdown": 0.203566995946649,
+        "quant_ratio_lower": 1.0452284850526865,
+        "quant_ratio_upper": 1.0452284850526865
+      },
+      "stats_monthly": {
+        "ann_mean": 0.24222122120312256,
+        "ann_std": 0.23320448270610258,
+        "sharpe_ratio": 1.0386645161893537,
+        "skew": 0.2981783979167602,
+        "avg_drawdown": 0.06600793036172899,
+        "max_drawdown": 0.15416514078249313,
+        "quant_ratio_lower": 0.6605855628364005,
+        "quant_ratio_upper": 0.6605855628364005
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.2423831992512772,
+        "ann_std": 0.2710454186374491,
+        "sharpe_ratio": 0.8942530756274817,
+        "skew": -0.17941021282254216,
+        "avg_drawdown": 0.08182164793000753,
+        "max_drawdown": 0.20175877906858142,
+        "quant_ratio_lower": 1.0474825223235238,
+        "quant_ratio_upper": 1.0474825223235238
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2015-12-31",
+      "in_sample_years": 16,
+      "out_sample_year": 2016,
+      "out_sample_start": "2016-01-01",
+      "out_sample_end": "2016-12-30",
+      "out_sample_rows": 261,
+      "instruments": 31,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.2271935210449474,
+      "idm_used": 2.2271935210449474,
+      "correlation_variance": 0.20159701200867577,
+      "stats_natural": {
+        "ann_mean": -0.06793009095920541,
+        "ann_std": 0.2615871519849384,
+        "sharpe_ratio": -0.25968435545762836,
+        "skew": -0.4286901456084542,
+        "avg_drawdown": 0.15683744375395142,
+        "max_drawdown": 0.3338217686963218,
+        "quant_ratio_lower": 1.338692527017278,
+        "quant_ratio_upper": 1.338692527017278
+      },
+      "stats_monthly": {
+        "ann_mean": -0.06925685054825238,
+        "ann_std": 0.2656868728638414,
+        "sharpe_ratio": -0.26067095374992416,
+        "skew": 0.2072012111287361,
+        "avg_drawdown": 0.1245932453478593,
+        "max_drawdown": 0.29010965506271136,
+        "quant_ratio_lower": 0.727346765032911,
+        "quant_ratio_upper": 0.727346765032911
+      },
+      "stats_natural_precost": {
+        "ann_mean": -0.06187292445989994,
+        "ann_std": 0.2615747837982668,
+        "sharpe_ratio": -0.23654009595824774,
+        "skew": -0.42942827217866436,
+        "avg_drawdown": 0.15433974102078948,
+        "max_drawdown": 0.32845416277914186,
+        "quant_ratio_lower": 1.3242794154570345,
+        "quant_ratio_upper": 1.3242794154570345
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2016-12-31",
+      "in_sample_years": 17,
+      "out_sample_year": 2017,
+      "out_sample_start": "2017-01-02",
+      "out_sample_end": "2017-12-29",
+      "out_sample_rows": 260,
+      "instruments": 32,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.2175263958474516,
+      "idm_used": 2.2175263958474516,
+      "correlation_variance": 0.20335853467999895,
+      "stats_natural": {
+        "ann_mean": 0.0716173422042011,
+        "ann_std": 0.17769627038507552,
+        "sharpe_ratio": 0.4030323317929139,
+        "skew": 0.5494189620164373,
+        "avg_drawdown": 0.040514610915651394,
+        "max_drawdown": 0.12562407105710321,
+        "quant_ratio_lower": 1.5980354863603976,
+        "quant_ratio_upper": 1.5980354863603976
+      },
+      "stats_monthly": {
+        "ann_mean": 0.07273636317614177,
+        "ann_std": 0.13175373701215004,
+        "sharpe_ratio": 0.5520629989374357,
+        "skew": -0.23930431303881594,
+        "avg_drawdown": 0.015210537163441437,
+        "max_drawdown": 0.0660456917149687,
+        "quant_ratio_lower": 0.61724126828807,
+        "quant_ratio_upper": 0.61724126828807
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.07795798815281314,
+        "ann_std": 0.17768352282387068,
+        "sharpe_ratio": 0.43874629967849765,
+        "skew": 0.5489057016452065,
+        "avg_drawdown": 0.03950228165942278,
+        "max_drawdown": 0.12261249921816406,
+        "quant_ratio_lower": 1.588478206795281,
+        "quant_ratio_upper": 1.588478206795281
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2017-12-31",
+      "in_sample_years": 18,
+      "out_sample_year": 2018,
+      "out_sample_start": "2018-01-01",
+      "out_sample_end": "2018-12-31",
+      "out_sample_rows": 261,
+      "instruments": 36,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.228769118191048,
+      "idm_used": 2.228769118191048,
+      "correlation_variance": 0.2013120803841816,
+      "stats_natural": {
+        "ann_mean": -0.06924585787282551,
+        "ann_std": 0.20995866664575943,
+        "sharpe_ratio": -0.32980709479193143,
+        "skew": 0.1421685478087504,
+        "avg_drawdown": 0.18575496408547465,
+        "max_drawdown": 0.32038677468383114,
+        "quant_ratio_lower": 1.6770648945127864,
+        "quant_ratio_upper": 1.6770648945127864
+      },
+      "stats_monthly": {
+        "ann_mean": -0.07059831603440408,
+        "ann_std": 0.22099157099663755,
+        "sharpe_ratio": -0.3194615781770168,
+        "skew": -0.14729886415334068,
+        "avg_drawdown": 0.15636577323985676,
+        "max_drawdown": 0.264529892141624,
+        "quant_ratio_lower": 0.514565683245617,
+        "quant_ratio_upper": 0.514565683245617
+      },
+      "stats_natural_precost": {
+        "ann_mean": -0.05954309800635293,
+        "ann_std": 0.20992184917815807,
+        "sharpe_ratio": -0.2836441191779872,
+        "skew": 0.14282268400434023,
+        "avg_drawdown": 0.18177199670922484,
+        "max_drawdown": 0.3127442228420907,
+        "quant_ratio_lower": 1.65612101813538,
+        "quant_ratio_upper": 1.65612101813538
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2018-12-31",
+      "in_sample_years": 19,
+      "out_sample_year": 2019,
+      "out_sample_start": "2019-01-01",
+      "out_sample_end": "2019-12-31",
+      "out_sample_rows": 261,
+      "instruments": 38,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.2383578472935803,
+      "idm_used": 2.2383578472935803,
+      "correlation_variance": 0.19959100400090926,
+      "stats_natural": {
+        "ann_mean": -0.15931430433043517,
+        "ann_std": 0.24229569925703318,
+        "sharpe_ratio": -0.6575201492182933,
+        "skew": -0.10434310140537159,
+        "avg_drawdown": 0.14200711977103272,
+        "max_drawdown": 0.26358695529186177,
+        "quant_ratio_lower": 1.7246256759863436,
+        "quant_ratio_upper": 1.7246256759863436
+      },
+      "stats_monthly": {
+        "ann_mean": -0.16242591183688898,
+        "ann_std": 0.18520158168273623,
+        "sharpe_ratio": -0.877022271414163,
+        "skew": 0.05726528451036589,
+        "avg_drawdown": 0.04075583744907633,
+        "max_drawdown": 0.0965185336145275,
+        "quant_ratio_lower": 0.8580522341588757,
+        "quant_ratio_upper": 0.8580522341588757
+      },
+      "stats_natural_precost": {
+        "ann_mean": -0.15067019766081594,
+        "ann_std": 0.24231954711578527,
+        "sharpe_ratio": -0.6217830936636021,
+        "skew": -0.10317186179278429,
+        "avg_drawdown": 0.13790978796199882,
+        "max_drawdown": 0.2583481398854241,
+        "quant_ratio_lower": 1.7268969306415491,
+        "quant_ratio_upper": 1.7268969306415491
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2019-12-31",
+      "in_sample_years": 20,
+      "out_sample_year": 2020,
+      "out_sample_start": "2020-01-01",
+      "out_sample_end": "2020-12-31",
+      "out_sample_rows": 264,
+      "instruments": 41,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.2531636471704735,
+      "idm_used": 2.2531636471704735,
+      "correlation_variance": 0.1969765509415977,
+      "stats_natural": {
+        "ann_mean": 0.21217909020653478,
+        "ann_std": 0.31192524553366874,
+        "sharpe_ratio": 0.6802241666701918,
+        "skew": 0.49284247366712325,
+        "avg_drawdown": 0.09097665723970583,
+        "max_drawdown": 0.2565922292024025,
+        "quant_ratio_lower": 2.4834665921528405,
+        "quant_ratio_upper": 2.4834665921528405
+      },
+      "stats_monthly": {
+        "ann_mean": 0.218809686775489,
+        "ann_std": 0.35223681350145786,
+        "sharpe_ratio": 0.6212005059902218,
+        "skew": -0.24158739567175688,
+        "avg_drawdown": 0.03623674698085055,
+        "max_drawdown": 0.12138239047846675,
+        "quant_ratio_lower": 1.3286876126780633,
+        "quant_ratio_upper": 1.3286876126780633
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.22190486263020154,
+        "ann_std": 0.31187683803064675,
+        "sharpe_ratio": 0.7115144043123713,
+        "skew": 0.4948712308395248,
+        "avg_drawdown": 0.08960197029113072,
+        "max_drawdown": 0.25491155888942013,
+        "quant_ratio_lower": 2.4861491608385036,
+        "quant_ratio_upper": 2.4861491608385036
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2020-12-31",
+      "in_sample_years": 21,
+      "out_sample_year": 2021,
+      "out_sample_start": "2021-01-04",
+      "out_sample_end": "2021-12-31",
+      "out_sample_rows": 264,
+      "instruments": 42,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.2172540032899914,
+      "idm_used": 2.2172540032899914,
+      "correlation_variance": 0.2034085034736811,
+      "stats_natural": {
+        "ann_mean": 0.24529283530674315,
+        "ann_std": 0.2014360683469894,
+        "sharpe_ratio": 1.217720527012109,
+        "skew": 0.2440090608797712,
+        "avg_drawdown": 0.07207555101349242,
+        "max_drawdown": 0.1946625348670524,
+        "quant_ratio_lower": 2.9284628513669917,
+        "quant_ratio_upper": 2.9284628513669917
+      },
+      "stats_monthly": {
+        "ann_mean": 0.2529582364100788,
+        "ann_std": 0.19819503322391333,
+        "sharpe_ratio": 1.2763096647547978,
+        "skew": -0.08141368894125046,
+        "avg_drawdown": 0.02845852580802262,
+        "max_drawdown": 0.13584536714175158,
+        "quant_ratio_lower": 0.8178173742816147,
+        "quant_ratio_upper": 0.8178173742816147
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.2553008814324848,
+        "ann_std": 0.20142579017618545,
+        "sharpe_ratio": 1.267468685162785,
+        "skew": 0.24279220637538707,
+        "avg_drawdown": 0.06998304701968888,
+        "max_drawdown": 0.18999736186532587,
+        "quant_ratio_lower": 2.7844985134256652,
+        "quant_ratio_upper": 2.7844985134256652
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2021-12-31",
+      "in_sample_years": 22,
+      "out_sample_year": 2022,
+      "out_sample_start": "2022-01-03",
+      "out_sample_end": "2022-12-31",
+      "out_sample_rows": 298,
+      "instruments": 46,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.191014787845528,
+      "idm_used": 2.191014787845528,
+      "correlation_variance": 0.20830964676637567,
+      "stats_natural": {
+        "ann_mean": -0.13751922235925557,
+        "ann_std": 0.10057211995291497,
+        "sharpe_ratio": -1.3673692313897547,
+        "skew": -0.6522674872873022,
+        "avg_drawdown": 0.10278490770838009,
+        "max_drawdown": 0.16860663278678295,
+        "quant_ratio_lower": 1.3787286947076536,
+        "quant_ratio_upper": 1.3787286947076536
+      },
+      "stats_monthly": {
+        "ann_mean": -0.16008096977757094,
+        "ann_std": 0.06550614386790307,
+        "sharpe_ratio": -2.44375504838727,
+        "skew": -0.9291347016821169,
+        "avg_drawdown": 0.06071851142546394,
+        "max_drawdown": 0.10835045100074475,
+        "quant_ratio_lower": 0.39627732210789557,
+        "quant_ratio_upper": 0.39627732210789557
+      },
+      "stats_natural_precost": {
+        "ann_mean": -0.13274615005385187,
+        "ann_std": 0.10056505187031235,
+        "sharpe_ratio": -1.3200028000287807,
+        "skew": -0.6505636035578211,
+        "avg_drawdown": 0.09979050359745005,
+        "max_drawdown": 0.16375508304367611,
+        "quant_ratio_lower": 1.352259985413627,
+        "quant_ratio_upper": 1.352259985413627
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2022-12-31",
+      "in_sample_years": 23,
+      "out_sample_year": 2023,
+      "out_sample_start": "2023-01-02",
+      "out_sample_end": "2023-12-29",
+      "out_sample_rows": 290,
+      "instruments": 48,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.1256001306402363,
+      "idm_used": 2.1256001306402363,
+      "correlation_variance": 0.22132825696238617,
+      "stats_natural": {
+        "ann_mean": 0.09891450830385044,
+        "ann_std": 0.09525404066621285,
+        "sharpe_ratio": 1.038428476230888,
+        "skew": 0.1302758301649229,
+        "avg_drawdown": 0.018750559852786477,
+        "max_drawdown": 0.06193826726643399,
+        "quant_ratio_lower": 1.640545349794626,
+        "quant_ratio_upper": 1.640545349794626
+      },
+      "stats_monthly": {
+        "ann_mean": 0.11205159143795557,
+        "ann_std": 0.09508309367503946,
+        "sharpe_ratio": 1.1784596725566003,
+        "skew": 0.9329676133644907,
+        "avg_drawdown": 0.0059501554880051375,
+        "max_drawdown": 0.048166035016871556,
+        "quant_ratio_lower": 7.527784133561694,
+        "quant_ratio_upper": 7.527784133561694
+      },
+      "stats_natural_precost": {
+        "ann_mean": 0.10137040500086279,
+        "ann_std": 0.09525357202602204,
+        "sharpe_ratio": 1.0642163106824982,
+        "skew": 0.13114252642495036,
+        "avg_drawdown": 0.018484241551586882,
+        "max_drawdown": 0.06158292550799281,
+        "quant_ratio_lower": 1.6245766956659116,
+        "quant_ratio_upper": 1.6245766956659116
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2023-12-31",
+      "in_sample_years": 24,
+      "out_sample_year": 2024,
+      "out_sample_start": "2024-01-01",
+      "out_sample_end": "2024-12-31",
+      "out_sample_rows": 274,
+      "instruments": 53,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.0595446134062882,
+      "idm_used": 2.0595446134062882,
+      "correlation_variance": 0.2357531976515784,
+      "stats_natural": {
+        "ann_mean": -0.052397998629055406,
+        "ann_std": 0.08622069918552823,
+        "sharpe_ratio": -0.6077194817952739,
+        "skew": -0.26092690619492587,
+        "avg_drawdown": 0.05379451204071673,
+        "max_drawdown": 0.13937136023335206,
+        "quant_ratio_lower": 1.3164879772233153,
+        "quant_ratio_upper": 1.3164879772233153
+      },
+      "stats_monthly": {
+        "ann_mean": -0.05608223290766087,
+        "ann_std": 0.08232094813744455,
+        "sharpe_ratio": -0.6812632042821587,
+        "skew": -0.33864438972811345,
+        "avg_drawdown": 0.045236548865493685,
+        "max_drawdown": 0.11769895824764946,
+        "quant_ratio_lower": 0.8750656641839418,
+        "quant_ratio_upper": 0.8750656641839418
+      },
+      "stats_natural_precost": {
+        "ann_mean": -0.04996227246493507,
+        "ann_std": 0.08622536078119164,
+        "sharpe_ratio": -0.5794382535750823,
+        "skew": -0.25997835219898696,
+        "avg_drawdown": 0.05311890108377175,
+        "max_drawdown": 0.13814902082969135,
+        "quant_ratio_lower": 1.3124675766982143,
+        "quant_ratio_upper": 1.3124675766982143
+      }
+    },
+    {
+      "in_sample_start": "2000-01-01",
+      "in_sample_end": "2024-12-31",
+      "in_sample_years": 25,
+      "out_sample_year": 2025,
+      "out_sample_start": "2025-01-01",
+      "out_sample_end": "2025-12-31",
+      "out_sample_rows": 262,
+      "instruments": 51,
+      "active_groups": [
+        "Agricultural",
+        "Bonds and interest rates",
+        "Equity"
+      ],
+      "group_shares": {
+        "Agricultural": 0.3333333333333333,
+        "Bonds and interest rates": 0.3333333333333333,
+        "Equity": 0.3333333333333333
+      },
+      "volatility_weight": null,
+      "idm_raw": 2.050853323877225,
+      "idm_used": 2.050853323877225,
+      "correlation_variance": 0.23775562365686392,
+      "stats_natural": {
+        "ann_mean": -0.20497230894932286,
+        "ann_std": 0.08690803826998601,
+        "sharpe_ratio": -2.358496556009719,
+        "skew": -0.29216326247223273,
+        "avg_drawdown": 0.09650164136377062,
+        "max_drawdown": 0.2204859733002644,
+        "quant_ratio_lower": 1.1619563560060384,
+        "quant_ratio_upper": 1.1619563560060384
+      },
+      "stats_monthly": {
+        "ann_mean": -0.2097763474403226,
+        "ann_std": 0.06992710396070809,
+        "sharpe_ratio": -2.99992900547112,
+        "skew": -0.1620665152966543,
+        "avg_drawdown": 0.05986189259136717,
+        "max_drawdown": 0.16882207444401454,
+        "quant_ratio_lower": 0.3172833092244778,
+        "quant_ratio_upper": 0.3172833092244778
+      },
+      "stats_natural_precost": {
+        "ann_mean": -0.20251231996925514,
+        "ann_std": 0.08690272152450967,
+        "sharpe_ratio": -2.3303334627114,
+        "skew": -0.2921935488016588,
+        "avg_drawdown": 0.09525341260124941,
+        "max_drawdown": 0.2180639258059154,
+        "quant_ratio_lower": 1.163438330829628,
+        "quant_ratio_upper": 1.163438330829628
+      }
+    }
+  ]
+}
