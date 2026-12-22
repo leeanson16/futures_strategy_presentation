@@ -22,3 +22,9 @@ A bar after 23:00 belongs to the next date. Adjusted prices, traded prices, and 
 EUR FX now runs through 2024-03-29.
 RY was left unchanged because the source YENEUR series ends earlier, on 2024-03-28.
 LIW, N1U, and NIFTY have no adjusted-price file in that repo, so those jumbo files were left as they were.
+
+Each old daily file is kept through its last date. Current prices are joined after that date.
+Old adjusted prices are shifted so they match the current adjusted price on the last shared date.
+Where the current file starts earlier, those earlier rows are kept, with adjusted prices shifted so the first old date follows the current file's change.
+Carry files use the same dates. Carry prices are not shifted.
+LIW repeated some dates with a blank traded price on the later copy. The spliced file keeps the row that has the traded price.

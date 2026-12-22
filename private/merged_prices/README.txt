@@ -3,7 +3,10 @@ Merged shipped and updated prices
 shipped_original/ holds the original shipped CSV files unchanged.
 merged/ holds the same shipped rows, marked source=shipped, followed by
 updated rows after the shipped end date, marked source=updated.
-Updated adjusted prices are shifted to continue from the last shipped adjusted price.
+For sp500, us10, us5, us2, eurostx, and vix1, shipped adjusted prices are shifted
+onto the current adjusted anchor, and the updated adjusted prices stay on that anchor.
+Where the current file starts earlier than the shipped file, those earlier updated rows are kept.
+gas.csv still shifts the updated adjusted prices onto the last shipped adjusted price.
 sp500_micro.csv is the updated micro series only. It is not joined to shipped sp500.csv.
 vix2, vix3, and the hourly files have no later update, so every row is source=shipped.
 
