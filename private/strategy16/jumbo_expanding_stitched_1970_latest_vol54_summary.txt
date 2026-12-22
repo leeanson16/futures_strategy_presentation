@@ -1,0 +1,87 @@
+Strategy 16 jumbo, stitched expanding calendar years, volatility class fixed at 5.4%
+======================================================
+Requested window: 1970-01-01 through latest, 2026-12-18.
+Jumbo portfolio dates 1975-04-01 -> 2026-12-18. The sample starts on the requested date, or on the first price if prices begin later.
+Loaded 102 instruments. Skipped 0.
+Capital 50,000,000, risk target 20%, IDM capped at 2.5.
+Volatility class fixed at 5.4% when that class is active. The other active classes share the rest equally.
+Inside a class, similar groups share equally, and instruments share their group equally.
+Equities are 10% EWMAC 16, 32, and 64 and 90% carry spans 5, 20, 60, and 120. Other classes use the Strategy 11 mix of those seven rules, FDM 1.29. Cap +/-20, times the position divided by 10, then a 10% no-trade buffer. Costs included, rolls excluded.
+First in-sample year starts only after one year of prices, on 1976-04-01.
+First in-sample year: 1977. Out-of-sample years: 1978 through 2025. Windows: 48.
+Risk, FX, carry, and each rule used on a date are measured before that date.
+Weights, correlation, and IDM use in-sample Strategy 4 returns only.
+Stitched out-of-sample returns: 13055, 1978-01-03 -> 2025-12-31.
+The figures below are the after-cost stats of the stitched out-of-sample returns.
+
+Stitched out-of-sample stats (natural / daily):
+  ann_mean: 0.153074
+  ann_std: 0.155649
+  sharpe_ratio: 0.983456
+  skew: -0.537103
+  avg_drawdown: 0.089323
+  max_drawdown: 0.638884
+  quant_ratio_lower: 1.508015
+  quant_ratio_upper: 1.508015
+
+Stitched out-of-sample stats (monthly):
+  ann_mean: 0.162628
+  ann_std: 0.166026
+  sharpe_ratio: 0.979537
+  skew: -0.372264
+  avg_drawdown: 0.070401
+  max_drawdown: 0.600476
+  quant_ratio_lower: 1.149790
+  quant_ratio_upper: 1.149790
+
+Before costs daily: Sharpe=0.993181, ann_mean=0.154582, ann_std=0.155644
+
+Out-of-sample windows:
+  IS 1977-01-01 to 1977-12-31 (1 year), OOS 1978, instruments 1, vol weight none, IDM 1.000, daily Sharpe -2.2215, monthly Sharpe -1.3999
+  IS 1977-01-01 to 1978-12-31 (2 years), OOS 1979, instruments 1, vol weight none, IDM 1.000, daily Sharpe -2.8056, monthly Sharpe -2.8351
+  IS 1977-01-01 to 1979-12-31 (3 years), OOS 1980, instruments 8, vol weight none, IDM 1.661, daily Sharpe -0.0370, monthly Sharpe -0.0360
+  IS 1977-01-01 to 1980-12-31 (4 years), OOS 1981, instruments 20, vol weight none, IDM 2.004, daily Sharpe 2.2606, monthly Sharpe 2.7862
+  IS 1977-01-01 to 1981-12-31 (5 years), OOS 1982, instruments 20, vol weight none, IDM 1.867, daily Sharpe 1.3872, monthly Sharpe 1.2448
+  IS 1977-01-01 to 1982-12-31 (6 years), OOS 1983, instruments 23, vol weight none, IDM 1.888, daily Sharpe 0.5302, monthly Sharpe 0.5137
+  IS 1977-01-01 to 1983-12-31 (7 years), OOS 1984, instruments 23, vol weight none, IDM 1.889, daily Sharpe 2.1009, monthly Sharpe 1.5661
+  IS 1977-01-01 to 1984-12-31 (8 years), OOS 1985, instruments 23, vol weight none, IDM 1.938, daily Sharpe 0.8766, monthly Sharpe 2.2567
+  IS 1977-01-01 to 1985-12-31 (9 years), OOS 1986, instruments 23, vol weight none, IDM 1.989, daily Sharpe -0.3795, monthly Sharpe -0.2790
+  IS 1977-01-01 to 1986-12-31 (10 years), OOS 1987, instruments 24, vol weight none, IDM 2.072, daily Sharpe 1.0706, monthly Sharpe 1.3328
+  IS 1977-01-01 to 1987-12-31 (11 years), OOS 1988, instruments 25, vol weight none, IDM 2.259, daily Sharpe 1.5420, monthly Sharpe 2.0094
+  IS 1977-01-01 to 1988-12-31 (12 years), OOS 1989, instruments 27, vol weight none, IDM 2.260, daily Sharpe 0.8573, monthly Sharpe 0.9530
+  IS 1977-01-01 to 1989-12-31 (13 years), OOS 1990, instruments 27, vol weight none, IDM 2.386, daily Sharpe 1.6296, monthly Sharpe 1.8076
+  IS 1977-01-01 to 1990-12-31 (14 years), OOS 1991, instruments 29, vol weight none, IDM 2.500, daily Sharpe 1.8124, monthly Sharpe 1.6633
+  IS 1977-01-01 to 1991-12-31 (15 years), OOS 1992, instruments 29, vol weight none, IDM 2.500, daily Sharpe 0.9857, monthly Sharpe 0.7207
+  IS 1977-01-01 to 1992-12-31 (16 years), OOS 1993, instruments 29, vol weight none, IDM 2.500, daily Sharpe 2.4793, monthly Sharpe 2.6976
+  IS 1977-01-01 to 1993-12-31 (17 years), OOS 1994, instruments 29, vol weight none, IDM 2.500, daily Sharpe 0.1228, monthly Sharpe 0.1038
+  IS 1977-01-01 to 1994-12-31 (18 years), OOS 1995, instruments 29, vol weight none, IDM 2.500, daily Sharpe 0.1621, monthly Sharpe 0.1660
+  IS 1977-01-01 to 1995-12-31 (19 years), OOS 1996, instruments 30, vol weight none, IDM 2.500, daily Sharpe 1.7719, monthly Sharpe 1.8299
+  IS 1977-01-01 to 1996-12-31 (20 years), OOS 1997, instruments 31, vol weight none, IDM 2.500, daily Sharpe 1.3843, monthly Sharpe 1.7508
+  IS 1977-01-01 to 1997-12-31 (21 years), OOS 1998, instruments 31, vol weight none, IDM 2.500, daily Sharpe 2.3534, monthly Sharpe 2.1303
+  IS 1977-01-01 to 1998-12-31 (22 years), OOS 1999, instruments 32, vol weight none, IDM 2.500, daily Sharpe -1.1827, monthly Sharpe -0.8024
+  IS 1977-01-01 to 1999-12-31 (23 years), OOS 2000, instruments 41, vol weight none, IDM 2.500, daily Sharpe 2.2482, monthly Sharpe 3.2491
+  IS 1977-01-01 to 2000-12-31 (24 years), OOS 2001, instruments 42, vol weight none, IDM 2.500, daily Sharpe 1.8005, monthly Sharpe 2.0018
+  IS 1977-01-01 to 2001-12-31 (25 years), OOS 2002, instruments 43, vol weight none, IDM 2.500, daily Sharpe 1.2702, monthly Sharpe 1.1646
+  IS 1977-01-01 to 2002-12-31 (26 years), OOS 2003, instruments 50, vol weight none, IDM 2.500, daily Sharpe 1.5910, monthly Sharpe 1.4439
+  IS 1977-01-01 to 2003-12-31 (27 years), OOS 2004, instruments 51, vol weight none, IDM 2.500, daily Sharpe 1.8857, monthly Sharpe 1.9863
+  IS 1977-01-01 to 2004-12-31 (28 years), OOS 2005, instruments 52, vol weight 0.0540, IDM 2.500, daily Sharpe 2.8314, monthly Sharpe 3.3868
+  IS 1977-01-01 to 2005-12-31 (29 years), OOS 2006, instruments 52, vol weight 0.0540, IDM 2.500, daily Sharpe 2.2482, monthly Sharpe 2.0497
+  IS 1977-01-01 to 2006-12-31 (30 years), OOS 2007, instruments 55, vol weight 0.0540, IDM 2.500, daily Sharpe 0.0924, monthly Sharpe 0.1219
+  IS 1977-01-01 to 2007-12-31 (31 years), OOS 2008, instruments 58, vol weight 0.0540, IDM 2.500, daily Sharpe 2.1271, monthly Sharpe 2.4067
+  IS 1977-01-01 to 2008-12-31 (32 years), OOS 2009, instruments 58, vol weight 0.0540, IDM 2.500, daily Sharpe 0.0534, monthly Sharpe 0.0843
+  IS 1977-01-01 to 2009-12-31 (33 years), OOS 2010, instruments 59, vol weight 0.0540, IDM 2.500, daily Sharpe 1.5097, monthly Sharpe 1.7347
+  IS 1977-01-01 to 2010-12-31 (34 years), OOS 2011, instruments 65, vol weight 0.0540, IDM 2.500, daily Sharpe 1.1637, monthly Sharpe 1.1064
+  IS 1977-01-01 to 2011-12-31 (35 years), OOS 2012, instruments 67, vol weight 0.0540, IDM 2.500, daily Sharpe 0.6880, monthly Sharpe 1.1363
+  IS 1977-01-01 to 2012-12-31 (36 years), OOS 2013, instruments 68, vol weight 0.0540, IDM 2.500, daily Sharpe 1.0165, monthly Sharpe 1.1641
+  IS 1977-01-01 to 2013-12-31 (37 years), OOS 2014, instruments 71, vol weight 0.0540, IDM 2.500, daily Sharpe 3.1470, monthly Sharpe 3.8980
+  IS 1977-01-01 to 2014-12-31 (38 years), OOS 2015, instruments 76, vol weight 0.0540, IDM 2.500, daily Sharpe 0.7214, monthly Sharpe 0.6046
+  IS 1977-01-01 to 2015-12-31 (39 years), OOS 2016, instruments 79, vol weight 0.0540, IDM 2.500, daily Sharpe 0.0639, monthly Sharpe 0.0702
+  IS 1977-01-01 to 2016-12-31 (40 years), OOS 2017, instruments 82, vol weight 0.0540, IDM 2.500, daily Sharpe 2.2393, monthly Sharpe 2.9544
+  IS 1977-01-01 to 2017-12-31 (41 years), OOS 2018, instruments 83, vol weight 0.0540, IDM 2.500, daily Sharpe -1.3310, monthly Sharpe -1.1941
+  IS 1977-01-01 to 2018-12-31 (42 years), OOS 2019, instruments 88, vol weight 0.0540, IDM 2.500, daily Sharpe 1.0783, monthly Sharpe 1.1505
+  IS 1977-01-01 to 2019-12-31 (43 years), OOS 2020, instruments 90, vol weight 0.0540, IDM 2.500, daily Sharpe 1.1437, monthly Sharpe 1.5861
+  IS 1977-01-01 to 2020-12-31 (44 years), OOS 2021, instruments 98, vol weight 0.0540, IDM 2.500, daily Sharpe 0.1918, monthly Sharpe 0.2745
+  IS 1977-01-01 to 2021-12-31 (45 years), OOS 2022, instruments 102, vol weight 0.0540, IDM 2.500, daily Sharpe 0.5844, monthly Sharpe 0.6768
+  IS 1977-01-01 to 2022-12-31 (46 years), OOS 2023, instruments 102, vol weight 0.0540, IDM 2.500, daily Sharpe 1.2820, monthly Sharpe 1.3901
+  IS 1977-01-01 to 2023-12-31 (47 years), OOS 2024, instruments 102, vol weight 0.0540, IDM 2.500, daily Sharpe -1.4504, monthly Sharpe -1.2691
+  IS 1977-01-01 to 2024-12-31 (48 years), OOS 2025, instruments 97, vol weight 0.0540, IDM 2.500, daily Sharpe -0.6065, monthly Sharpe -0.6432
