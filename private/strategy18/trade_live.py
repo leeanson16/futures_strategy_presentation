@@ -12,13 +12,18 @@ capped at 2.5.
 
 Capital is the live account, $81,871, and the risk target is 20%. Port 4001.
 Orders go to account U3205788 only. Leave this process running.
+A daily bar is used only after that contract's trading session has ended.
+Positions are updated after that bar ends, and after the other markets in
+the same asset class have finished the same date's bar.
 """
 
 import os
+import re
 import sys
 import time
 import traceback
 from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, ROOT)
@@ -56,6 +61,7 @@ CAPITAL = 81871.0
 RISK_TARGET = 0.2
 CLIENT_ID = 18
 INTERVAL_MINUTES = 60
+BAR_SETTLE_SECONDS = 60
 HOST = "127.0.0.1"
 MIN_ROWS = 60
 # Chapter 4 opening test: four contracts in a one-fifth slot.
@@ -91,10 +97,204 @@ FORECAST_DIVERSIFICATION_MULTIPLIER = 1.26
 
 INSTRUMENTS = {}
 BOOK = {}
+UPDATED_BARS = {}
+BAR_STATE = {}
+DETAILS = {}
+FX_DETAILS = {}
 
 
 def stamp():
     return datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+
+HONG_KONG = ZoneInfo("Asia/Hong_Kong")
+IB_ZONES = {
+    "MET": "Europe/Berlin",
+    "US/Central": "America/Chicago",
+    "US/Eastern": "America/New_York",
+    "Japan": "Asia/Tokyo",
+    "Hongkong": "Asia/Hong_Kong",
+}
+SESSION_PIECE = re.compile(r"^(?:(\d{8}):)?(\d{4})-(?:(\d{8}):)?(\d{4})$")
+
+
+def exchange_zone(time_zone_id):
+    name = IB_ZONES.get(time_zone_id, time_zone_id or "UTC")
+    return ZoneInfo(name)
+
+
+def parse_ib_sessions(trading_hours, time_zone_id):
+    # IB hours look like 20261223:1700-20261224:1600 or 20261223:0830-1320.
+    tz = exchange_zone(time_zone_id)
+    sessions = []
+    if not trading_hours:
+        return sessions
+    for chunk in str(trading_hours).split(";"):
+        chunk = chunk.strip()
+        if len(chunk) < 9 or chunk[8] != ":" or chunk.endswith("CLOSED"):
+            continue
+        day = chunk[:8]
+        for piece in chunk[9:].split(","):
+            match = SESSION_PIECE.match(piece)
+            if match is None:
+                continue
+            start_day, start_hm, end_day, end_hm = match.groups()
+            start_day = start_day or day
+            end_day = end_day or start_day
+            start = datetime.strptime(start_day + start_hm, "%Y%m%d%H%M").replace(tzinfo=tz)
+            end = datetime.strptime(end_day + end_hm, "%Y%m%d%H%M").replace(tzinfo=tz)
+            if end <= start:
+                end = end + timedelta(days=1)
+            sessions.append((start, end))
+    return sessions
+
+
+def bar_session_end(sessions, bar_date, time_zone_id):
+    # A futures daily bar is dated on the day its session ends.
+    tz = exchange_zone(time_zone_id)
+    day = pd.Timestamp(bar_date).date()
+    ends = [end for _start, end in sessions if end.astimezone(tz).date() == day]
+    if not ends:
+        return None
+    return max(ends)
+
+
+def completed_daily_closes(series, detail, label):
+    # Drop the latest daily bar until IB's session end for that bar has passed.
+    time_zone_id = getattr(detail, "timeZoneId", "") or ""
+    sessions = parse_ib_sessions(getattr(detail, "tradingHours", ""), time_zone_id)
+    if not sessions:
+        raise RuntimeError("no trading hours for %s" % label)
+    tz = exchange_zone(time_zone_id)
+    now = datetime.now(tz)
+    kept = []
+    dropped = None
+    for bar_date, value in series.items():
+        end = bar_session_end(sessions, bar_date, time_zone_id)
+        if end is None:
+            if pd.Timestamp(bar_date).date() < now.date():
+                kept.append((bar_date, value))
+            else:
+                dropped = (bar_date, None)
+            continue
+        if now >= end:
+            kept.append((bar_date, value))
+        else:
+            dropped = (bar_date, end)
+    if not kept:
+        raise RuntimeError("no completed daily bar for %s" % label)
+    completed = pd.Series(
+        [value for _bar_date, value in kept],
+        index=pd.DatetimeIndex([bar_date for bar_date, _value in kept]),
+    )
+    last_date = completed.index.max()
+    last_end = bar_session_end(sessions, last_date, time_zone_id)
+    BAR_STATE[label] = {
+        "detail": detail,
+        "dropped": None if dropped is None else pd.Timestamp(dropped[0]),
+        "last_date": last_date,
+        "time_zone_id": time_zone_id,
+    }
+    if dropped is None:
+        print(
+            "%s  %s daily bar %s ended %s"
+            % (stamp(), label, last_date.date(), format_bar_end(last_end, time_zone_id))
+        )
+    else:
+        print(
+            "%s  %s daily bar %s still open until %s, using %s"
+            % (
+                stamp(),
+                label,
+                pd.Timestamp(dropped[0]).date(),
+                format_bar_end(dropped[1], time_zone_id),
+                last_date.date(),
+            )
+        )
+    return completed
+
+
+def format_bar_end(end, time_zone_id):
+    if end is None:
+        return "unknown"
+    local = end.astimezone(exchange_zone(time_zone_id))
+    hong_kong = end.astimezone(HONG_KONG)
+    return "%s %s (%s Hong Kong)" % (
+        local.strftime("%Y-%m-%d %H:%M"),
+        time_zone_id or "UTC",
+        hong_kong.strftime("%Y-%m-%d %H:%M"),
+    )
+
+
+def sessions_of(detail):
+    time_zone_id = getattr(detail, "timeZoneId", "") or ""
+    return parse_ib_sessions(getattr(detail, "tradingHours", ""), time_zone_id), time_zone_id
+
+
+def market_open(detail):
+    sessions, time_zone_id = sessions_of(detail)
+    now = datetime.now(exchange_zone(time_zone_id))
+    return any(start <= now < end for start, end in sessions)
+
+
+def next_session_start(detail):
+    sessions, time_zone_id = sessions_of(detail)
+    now = datetime.now(exchange_zone(time_zone_id))
+    starts = [start for start, _end in sessions if start > now]
+    if not starts:
+        return None
+    return min(starts)
+
+
+def next_session_end(detail):
+    sessions, time_zone_id = sessions_of(detail)
+    now = datetime.now(exchange_zone(time_zone_id))
+    ends = [end for _start, end in sessions if end > now]
+    if not ends:
+        return None
+    return min(ends)
+
+
+def session_end_on(detail, bar_date):
+    sessions, time_zone_id = sessions_of(detail)
+    return bar_session_end(sessions, bar_date, time_zone_id)
+
+
+def class_bars_finished(name, bar_date, live):
+    # Strategy 18 uses one asset-class price, so wait until that class's bars for this date have ended.
+    group = BOOK[name]["group"]
+    for other, spec in BOOK.items():
+        if spec["group"] != group or other not in DETAILS or other not in live:
+            continue
+        end = session_end_on(DETAILS[other], bar_date)
+        if end is None:
+            continue
+        now = datetime.now(exchange_zone(DETAILS[other].timeZoneId))
+        if now < end:
+            return False
+    return True
+
+
+def fx_pair_for(currency):
+    if currency in FX_DIRECT:
+        return FX_DIRECT[currency]
+    if currency in FX_INVERT:
+        return FX_INVERT[currency]
+    return None
+
+
+def fx_bar_complete(currency):
+    pair = fx_pair_for(currency)
+    if pair is None or pair not in BAR_STATE:
+        return False
+    return BAR_STATE[pair]["dropped"] is None
+
+
+def contract_details(ib, contract):
+    details = ib.reqContractDetails(contract)
+    if not details:
+        raise RuntimeError("no contract details for %s" % contract)
+    return details[0]
 
 
 def daily_last(series):
@@ -405,9 +605,12 @@ def send_market(ib, contract, signed_qty):
         raise RuntimeError("%s order %s" % (contract.localSymbol, trade.orderStatus.status))
 
 
-def align_positions(ib, targets):
+def align_positions(ib, targets, names=None):
+    if names is None:
+        names = list(INSTRUMENTS)
     held = {}
-    for name, spec in INSTRUMENTS.items():
+    for name in names:
+        spec = INSTRUMENTS[name]
         held[name] = [
             pos
             for pos in ib.positions()
@@ -416,7 +619,8 @@ def align_positions(ib, targets):
             and pos.contract.symbol == spec["symbol"]
             and pos.position != 0
         ]
-    for name, spec in INSTRUMENTS.items():
+    for name in names:
+        spec = INSTRUMENTS[name]
         detail = front_detail(ib, spec)
         front = future_for_order(detail)
         print(
@@ -444,7 +648,7 @@ def align_positions(ib, targets):
         send_market(ib, front, targets[name] - front_qty)
 
 
-def historical_closes(ib, contract):
+def historical_closes(ib, contract, detail, label):
     bars = ib.reqHistoricalData(
         contract,
         endDateTime="",
@@ -458,12 +662,15 @@ def historical_closes(ib, contract):
         raise RuntimeError("no history for %s" % contract.localSymbol)
     frame = pd.DataFrame([{"date": bar.date, "close": bar.close} for bar in bars])
     frame["date"] = pd.to_datetime(frame["date"])
-    return daily_last(frame.set_index("date")["close"])
+    return completed_daily_closes(daily_last(frame.set_index("date")["close"]), detail, label)
 
 
 def fx_history(ib, pair, invert):
+    contract = Forex(pair)
+    detail = contract_details(ib, contract)
+    FX_DETAILS[pair] = detail
     bars = ib.reqHistoricalData(
-        Forex(pair),
+        contract,
         endDateTime="",
         durationStr="4 Y",
         barSizeSetting="1 day",
@@ -475,7 +682,7 @@ def fx_history(ib, pair, invert):
         raise RuntimeError("no FX history for %s" % pair)
     frame = pd.DataFrame([{"date": bar.date, "close": bar.close} for bar in bars])
     frame["date"] = pd.to_datetime(frame["date"])
-    series = daily_last(frame.set_index("date")["close"])
+    series = completed_daily_closes(daily_last(frame.set_index("date")["close"]), detail, pair)
     if invert:
         series = 1.0 / series
     return series
@@ -489,11 +696,15 @@ def trade_once():
         live = {}
         ready = {}
         last_dates = []
+        DETAILS.clear()
+        FX_DETAILS.clear()
         for name, spec in BOOK.items():
             try:
                 contract = ContFuture(spec["symbol"], spec["exchange"], currency=spec["currency"])
                 ib.qualifyContracts(contract)
-                live[name] = historical_closes(ib, contract)
+                detail = contract_details(ib, contract)
+                DETAILS[name] = detail
+                live[name] = historical_closes(ib, contract, detail, name)
             except Exception as exc:
                 print("%s  skip %s: %s" % (stamp(), name, exc))
                 continue
@@ -505,7 +716,7 @@ def trade_once():
             )
         if not ready:
             print("%s  no instruments, no orders" % stamp())
-            return
+            return next_position_wake([])
         INSTRUMENTS = ready
         currencies = {spec["currency"].lower() for spec in ready.values()} - {"usd"}
         fx_by_currency = {}
@@ -524,19 +735,67 @@ def trade_once():
         newest = max(last_dates)
         if newest < pd.Timestamp(datetime.now().date()) - pd.Timedelta(days=4):
             print("%s  prices end %s, no orders" % (stamp(), newest.date()))
-            return
+            return next_position_wake([])
+        update_names = []
+        deferred = []
+        for name, spec in INSTRUMENTS.items():
+            bar_date = live[name].index.max()
+            previous = UPDATED_BARS.get(name)
+            if previous is not None and bar_date <= previous:
+                continue
+            if not class_bars_finished(name, bar_date, live):
+                print(
+                    "%s  %s waits for the other %s bars dated %s"
+                    % (stamp(), name, spec["group"], bar_date.date())
+                )
+                continue
+            currency = spec["currency"].lower()
+            if currency != "usd" and not fx_bar_complete(currency):
+                print("%s  %s waits for the %s daily bar" % (stamp(), name, currency))
+                continue
+            if not market_open(DETAILS[name]):
+                reopen = next_session_start(DETAILS[name])
+                if reopen is not None:
+                    deferred.append(reopen)
+                print(
+                    "%s  %s daily bar %s has ended, market closed, position update at the next open"
+                    % (stamp(), name, bar_date.date())
+                )
+                continue
+            update_names.append(name)
+        if not update_names:
+            print("%s  no position update" % stamp())
+            return next_position_wake(deferred)
         adjusted = {}
         underlying = {}
         for name, spec in INSTRUMENTS.items():
             hist_adj, hist_und = load_pst(spec["pst"])
             adjusted[name], underlying[name] = extend_history(hist_adj, hist_und, live[name])
         targets = targets_from_prices(adjusted, underlying, fx_by_currency)
+        update_names = [name for name in update_names if name in targets]
         held_names = [name for name, qty in targets.items() if qty != 0]
         print("%s  non-zero targets %d of %d" % (stamp(), len(held_names), len(targets)))
         print("%s  targets %s" % (stamp(), targets))
-        align_positions(ib, targets)
+        print("%s  position update %s" % (stamp(), update_names))
+        align_positions(ib, targets, update_names)
+        for name in update_names:
+            UPDATED_BARS[name] = live[name].index.max()
+        return next_position_wake(deferred)
     finally:
         ib.disconnect()
+
+
+def next_position_wake(deferred):
+    # Wake just after the next daily bar ends, or at the next open if an order is waiting.
+    wakes = []
+    for detail in list(DETAILS.values()) + list(FX_DETAILS.values()):
+        end = next_session_end(detail)
+        if end is not None:
+            wakes.append(end + timedelta(seconds=BAR_SETTLE_SECONDS))
+    wakes.extend(deferred)
+    if not wakes:
+        return None
+    return min(wakes)
 
 
 def main():
@@ -546,22 +805,33 @@ def main():
         print("%s  empty pool, stopped" % stamp())
         return
     print(
-        "%s  strategy 18 live jumbo, port %s, account %s, capital %s, risk %.0f%%, every %s minutes"
-        % (stamp(), PORT, ACCOUNT, f"{CAPITAL:,.0f}", RISK_TARGET * 100, INTERVAL_MINUTES)
+        "%s  strategy 18 live jumbo, port %s, account %s, capital %s, risk %.0f%%, positions update when daily bars end"
+        % (stamp(), PORT, ACCOUNT, f"{CAPITAL:,.0f}", RISK_TARGET * 100)
     )
     while True:
+        wake = None
         try:
-            trade_once()
+            wake = trade_once()
         except KeyboardInterrupt:
             print("%s  stopped" % stamp())
             return
         except Exception:
             print("%s  cycle failed" % stamp())
             traceback.print_exc()
-        wake = datetime.now() + timedelta(minutes=INTERVAL_MINUTES)
-        print("%s  next check %s" % (stamp(), wake.strftime("%Y-%m-%d %H:%M:%S")))
+        if wake is None:
+            wake = datetime.now() + timedelta(minutes=INTERVAL_MINUTES)
+            print("%s  next retry %s" % (stamp(), wake.strftime("%Y-%m-%d %H:%M:%S")))
+            pause = INTERVAL_MINUTES * 60
+        else:
+            local = wake.astimezone(HONG_KONG)
+            print(
+                "%s  next position update %s Hong Kong"
+                % (stamp(), local.strftime("%Y-%m-%d %H:%M:%S"))
+            )
+            pause = (wake - datetime.now(wake.tzinfo)).total_seconds()
         try:
-            time.sleep(INTERVAL_MINUTES * 60)
+            if pause > 0:
+                time.sleep(pause)
         except KeyboardInterrupt:
             print("%s  stopped" % stamp())
             return
