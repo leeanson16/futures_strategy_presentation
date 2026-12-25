@@ -28,3 +28,6 @@ Old adjusted prices are shifted so they match the current adjusted price on the 
 Where the current file starts earlier, those earlier rows are kept, with adjusted prices shifted so the first old date follows the current file's change.
 Carry files use the same dates. Carry prices are not shifted.
 LIW repeated some dates with a blank traded price on the later copy. The spliced file keeps the row that has the traded price.
+
+FX files keep the old rows through 2024-03-29. Later rows come from leeanson16/futures_systemTrade_fullCode develop afc749fc.
+CNH and HKD run through 2026-12-24. The other FX files run through 2026-12-25.
