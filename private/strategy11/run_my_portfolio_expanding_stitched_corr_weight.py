@@ -45,8 +45,8 @@ cost is measured at the price known before the in-sample end, then scaled
 by price volatility known before the trade, relative to the volatility
 known before the in-sample end. The cost screen uses the cash cost, price,
 and volatility known before the trade. Rolls are excluded from profit.
-MSCI EM has a zero spread and a zero commission, so its forecast stays at
-zero.
+MSCI EM cash cost is the copied spread of 0.18 times the multiplier, plus
+the copied PerBlock commission of 2.07.
 
 The out-of-sample years are stitched into one return series. Reported
 figures are the after-cost stats of that stitched series.
@@ -366,7 +366,7 @@ def write_run(prepared, unit_returns, prices, skipped, sample_start, sample_end)
             "Carry uses the previous day's carry prices, contracts, and volatility. Missing carry dates are forward filled after annualising, as in chapter 10.",
             "AUD FX starts on 1994-05-27, so SPI 200 and the Australian 10-year have no FX before that date.",
             "EUR FX starts on 1999-09-06, so Euribor and Dutch TTF gas have no FX before that date.",
-            "MSCI EM has a zero spread and a zero commission, so its Strategy 11 forecast stays at zero.",
+            "MSCI EM cash cost is the copied spread of 0.18 times the multiplier, plus the copied PerBlock commission of 2.07.",
             "An instrument trades in an out-of-sample year only after its one-month wait has finished by the in-sample end, and only if it still has a price in that year.",
             "2026 is unfinished, so the last scored out-of-sample year is the last complete calendar year.",
             "Rolls per year are the median number of priced-contract changes in years known before the trading date. The first year uses 4.",

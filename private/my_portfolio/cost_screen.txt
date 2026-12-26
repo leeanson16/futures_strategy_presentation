@@ -14,5 +14,5 @@ hang (HSI): SR cost 0.0005, rolls 12, strategy 3 annual cost 0.0143 pass, strate
 spi200 (AP): SR cost 0.0006, rolls 4, strategy 3 annual cost 0.0063 pass, strategy 11 max turnover 254.22 pass
 sugar11 (SB): SR cost 0.0016, rolls 4, strategy 3 annual cost 0.0181 pass, strategy 11 max turnover 83.06 pass
 cotton2 (CT): SR cost 0.0026, rolls 4, strategy 3 annual cost 0.0281 pass, strategy 11 max turnover 50.77 pass
-msciem (MFS): costs are missing, so neither screen can be scored.
+msciem (MFS): SR cost 0.0009, rolls 4, strategy 3 annual cost 0.0094 pass, strategy 11 max turnover 168.21 pass
 gas_nl (TFM): SR cost 0.0009, rolls 4, strategy 3 annual cost 0.0104 pass, strategy 11 max turnover 151.02 pass

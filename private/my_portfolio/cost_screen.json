@@ -13,6 +13,7 @@
     "spi200",
     "sugar11",
     "cotton2",
+    "msciem",
     "gas_nl"
   ],
   "strategy3_fail": [
@@ -30,12 +31,11 @@
     "spi200",
     "sugar11",
     "cotton2",
+    "msciem",
     "gas_nl"
   ],
   "strategy11_fail": [],
-  "cost_missing": [
-    "msciem"
-  ],
+  "cost_missing": [],
   "rows": [
     {
       "instrument": "sofr",
@@ -406,18 +406,30 @@
       "ann_vol": 0.2854360035197725,
       "multiplier": 100.0,
       "currency": "USD",
-      "spread_cost": 0.0,
-      "commission": 0.0,
-      "cash_cost": 0.0,
+      "spread_cost": 0.18,
+      "commission": 2.07,
+      "cash_cost": 20.07,
       "rolls_per_year": 4,
-      "sr_cost": 0.0,
-      "strategy3_annual_cost": 0.0,
-      "strategy3_pass": false,
-      "strategy11_max_turnover": null,
-      "strategy11_ewmac": [],
-      "strategy11_carry": [],
-      "strategy11_pass": false,
-      "cost_missing": true
+      "sr_cost": 0.0008512528385915904,
+      "strategy3_annual_cost": 0.009363781224507494,
+      "strategy3_pass": true,
+      "strategy11_max_turnover": 168.21086614897763,
+      "strategy11_ewmac": [
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "strategy11_carry": [
+        5,
+        20,
+        60,
+        120
+      ],
+      "strategy11_pass": true,
+      "cost_missing": false
     },
     {
       "instrument": "gas_nl",
