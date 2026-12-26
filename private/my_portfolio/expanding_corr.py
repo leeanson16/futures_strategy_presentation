@@ -61,7 +61,7 @@ def read_price_csv(path):
     return frame
 
 
-def load_added(with_carry):
+def load_added(with_carry, carry_reader=None, exclude_groups=()):
     costs = pd.read_csv(COSTS).set_index("instrument")
     instruments = []
     skipped = []
@@ -81,10 +81,25 @@ def load_added(with_carry):
                 )
             )
             continue
+        if group in exclude_groups:
+            skipped.append(
+                dict(
+                    market_code=stub,
+                    name=stub,
+                    reason="FX and metals are excluded from the seasonality set",
+                )
+            )
+            continue
         carry_path = os.path.join(MARKET_PRICES, "%s_carry.csv" % stub)
         if with_carry and not os.path.exists(carry_path):
             skipped.append(dict(market_code=stub, name=stub, reason="no carry file"))
             continue
+        carry = None
+        if carry_reader is not None:
+            carry = carry_reader(carry_path)
+            if carry is None:
+                skipped.append(dict(market_code=stub, name=stub, reason="no carry file"))
+                continue
         row = costs.loc[stub]
         item = dict(
             stub=stub,
@@ -104,6 +119,8 @@ def load_added(with_carry):
         )
         if with_carry:
             item["carry_path"] = carry_path
+        if carry is not None:
+            item["carry"] = carry
         instruments.append(item)
     return instruments, skipped
 
@@ -116,9 +133,11 @@ def load_strategy(path, name):
     return module
 
 
-def load_book(strategy, with_carry):
+def load_book(strategy, with_carry, carry_reader=None, exclude_groups=()):
     instruments, skipped = strategy.load_book()
-    added, added_skipped = load_added(with_carry)
+    added, added_skipped = load_added(
+        with_carry, carry_reader=carry_reader, exclude_groups=exclude_groups
+    )
     return instruments + added, skipped + added_skipped
 
 
@@ -153,7 +172,16 @@ def weights_for(prepared, in_sample):
     return weights, by_group, list(by_group), vol_weight
 
 
-def expanding_windows(strategy, prepared, unit_returns, prices, sample_start, sample_end):
+def expanding_windows(
+    strategy,
+    prepared,
+    unit_returns,
+    prices,
+    sample_start,
+    sample_end,
+    extra_ok=None,
+    skip_empty=False,
+):
     prices = prices.loc[prices.index <= sample_end]
     if len(prices) == 0:
         raise ValueError("No prices inside the sample")
@@ -187,8 +215,14 @@ def expanding_windows(strategy, prepared, unit_returns, prices, sample_start, sa
             ]
             if oos_prices.empty:
                 continue
+            if extra_ok is not None and not extra_ok(item, in_sample_end):
+                continue
             eligible.append(item)
         if not eligible:
+            if skip_empty:
+                # The seasonality set can have no eligible instrument in an early year.
+                in_sample_year += 1
+                continue
             raise ValueError("No instrument is eligible for out-of-sample year %d" % out_sample_year)
 
         weights, shares, active_groups, vol_weight = weights_for(eligible, in_sample)
@@ -238,6 +272,8 @@ def expanding_windows(strategy, prepared, unit_returns, prices, sample_start, sa
             )
         )
         in_sample_year += 1
+    if not stitched:
+        raise ValueError("No out-of-sample year had an eligible instrument")
     stitched_returns = pd.concat(stitched).sort_index()
     stitched_returns = stitched_returns[~stitched_returns.index.duplicated(keep="last")]
     stitched_plain = pd.concat(stitched_precost).sort_index()
@@ -305,7 +341,16 @@ def write_run(strategy, prepared, unit_returns, prices, skipped, spec):
         last_year,
         sample_prices,
         weight_rows,
-    ) = expanding_windows(strategy, prepared, unit_returns, sample_prices, sample_start, sample_end)
+    ) = expanding_windows(
+        strategy,
+        prepared,
+        unit_returns,
+        sample_prices,
+        sample_start,
+        sample_end,
+        extra_ok=spec.get("extra_ok"),
+        skip_empty=spec.get("skip_empty", False),
+    )
     stitched_daily = strategy.stats_row(stitched)
     stitched_monthly = strategy.stats_row(stitched, MONTH)
     precost_daily = strategy.stats_row(stitched_precost)

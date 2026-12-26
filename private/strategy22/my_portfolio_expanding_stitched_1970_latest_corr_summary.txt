@@ -1,0 +1,36 @@
+Strategy 22 my portfolio, stitched expanding calendar years, correlation weights
+======================================================
+Requested window: 1970-01-01 through latest, 2026-12-24.
+My portfolio dates 1970-02-03 -> 2026-12-24.
+Loaded 112 instruments. Skipped 2.
+Capital 50,000,000, risk target 20%, IDM capped at 2.5.
+The handcrafted weights are kept. When the volatility class is active, its weight is the sum of the handcrafted weights of the volatility instruments.
+Weights come from the in-sample correlation of Strategy 4 unit returns. That correlation is clustered into two groups, each group gets equal risk, and the split repeats until every group has one or two instruments.
+Value, five-year relative price change, span 32, scalar 7.27, cap +/-20, times the position divided by 10, then a 10% no-trade buffer. Costs included, rolls excluded.
+First in-sample year: 1972. Out-of-sample years: 1973 through 2025. Windows: 53.
+Risk, FX, and each rule used on a date are measured before that date.
+Weights, correlation, and IDM use in-sample Strategy 4 returns only.
+Stitched out-of-sample returns: 13920, 1975-05-12 -> 2025-12-31.
+The figures below are the after-cost stats of the stitched out-of-sample returns.
+
+Stitched out-of-sample stats (natural / daily):
+  ann_mean: -0.002847
+  ann_std: 0.095815
+  sharpe_ratio: -0.029710
+  skew: 0.060280
+  avg_drawdown: 0.389157
+  max_drawdown: 1.004089
+  quant_ratio_lower: 1.501032
+  quant_ratio_upper: 1.501032
+
+Stitched out-of-sample stats (monthly):
+  ann_mean: -0.003055
+  ann_std: 0.109713
+  sharpe_ratio: -0.027846
+  skew: -0.029695
+  avg_drawdown: 0.380461
+  max_drawdown: 0.950749
+  quant_ratio_lower: 1.362952
+  quant_ratio_upper: 1.362952
+
+Before costs daily: Sharpe=-0.020066, ann_mean=-0.001923, ann_std=0.095815
