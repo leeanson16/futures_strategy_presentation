@@ -440,3 +440,259 @@ def write_run(strategy, prepared, unit_returns, prices, skipped, spec):
         handle.write(text)
     print(text)
     return summary
+
+
+def prepare_units(instruments, unit_fn):
+    fx_cache = {}
+    prepared = []
+    skipped = []
+    unit_returns = {}
+    for item in instruments:
+        position, perc, risk, fx, add_on = unit_fn(item, fx_cache)
+        if position.dropna().empty or perc.dropna().empty:
+            skipped.append(
+                dict(
+                    market_code=item["market_code"],
+                    name=item["name"],
+                    reason="risk or FX produced no positions",
+                )
+            )
+            continue
+        ready = dict(item)
+        ready["position"] = position
+        ready["risk"] = risk
+        ready["fx"] = fx
+        ready["added_on"] = add_on
+        ready["unit_return"] = perc
+        unit_returns[ready["stub"]] = perc
+        prepared.append(ready)
+    return prepared, skipped, pd.DataFrame(unit_returns).sort_index()
+
+
+def expanding_windows_nocost(strategy, prepared, unit_returns, prices, sample_start, sample_end):
+    prices = prices.loc[prices.index <= sample_end]
+    if len(prices) == 0:
+        raise ValueError("No prices inside the sample")
+    in_sample_year, warmup_end = strategy.first_in_sample_year(prices, sample_start, sample_end)
+    first_year = in_sample_year
+    last_year = strategy.last_complete_year(prices, sample_end)
+    windows = []
+    stitched = []
+    weight_rows = []
+    while in_sample_year + 1 <= last_year:
+        out_sample_year = in_sample_year + 1
+        in_sample_start = strategy.year_start(first_year)
+        in_sample_end = strategy.year_end(in_sample_year)
+        out_sample_start = strategy.year_start(out_sample_year)
+        out_sample_end = strategy.year_end(out_sample_year)
+
+        # Weights, correlation, and IDM use in-sample unit returns only.
+        in_sample = unit_returns.loc[
+            (unit_returns.index >= in_sample_start) & (unit_returns.index <= in_sample_end)
+        ]
+        eligible = []
+        for item in prepared:
+            if item["added_on"] > in_sample_end:
+                continue
+            observed = in_sample[item["stub"]].dropna()
+            if observed.empty:
+                continue
+            oos_prices = item["frame"].loc[
+                (item["frame"].index >= out_sample_start) & (item["frame"].index <= out_sample_end)
+            ]
+            if oos_prices.empty:
+                continue
+            eligible.append(item)
+        if not eligible:
+            raise ValueError("No instrument is eligible for out-of-sample year %d" % out_sample_year)
+
+        weights, shares, active_groups, vol_weight = weights_for(eligible, in_sample)
+        idm, raw_idm, variance = strategy.correlation_idm(in_sample, weights)
+        names = list(weights)
+        scaled = unit_returns.loc[
+            (unit_returns.index >= out_sample_start) & (unit_returns.index <= out_sample_end),
+            names,
+        ].copy()
+        for name in names:
+            scaled[name] = scaled[name] * weights[name] * idm
+        reported = scaled.sum(axis=1, min_count=1).dropna()
+        stitched.append(reported)
+        weight_row = dict(out_sample_year=out_sample_year)
+        weight_row.update(weights)
+        weight_rows.append(weight_row)
+        windows.append(
+            dict(
+                in_sample_start=str(in_sample_start.date()),
+                in_sample_end=str(in_sample_end.date()),
+                in_sample_years=in_sample_year - first_year + 1,
+                out_sample_year=out_sample_year,
+                out_sample_start=str(reported.index.min().date()),
+                out_sample_end=str(reported.index.max().date()),
+                out_sample_rows=int(reported.shape[0]),
+                instruments=len(weights),
+                active_groups=active_groups,
+                group_shares=shares,
+                volatility_weight=vol_weight,
+                weights=weights,
+                idm_raw=raw_idm,
+                idm_used=idm,
+                correlation_variance=variance,
+                stats_natural=strategy.stats_row(reported),
+                stats_monthly=strategy.stats_row(reported, MONTH),
+            )
+        )
+        in_sample_year += 1
+    stitched_returns = pd.concat(stitched).sort_index()
+    stitched_returns = stitched_returns[~stitched_returns.index.duplicated(keep="last")]
+    return (
+        windows,
+        stitched_returns,
+        warmup_end,
+        first_year,
+        last_year,
+        prices,
+        weight_rows,
+    )
+
+
+def write_nocost_run(strategy, prepared, unit_returns, skipped, spec):
+    sample_start = pd.Timestamp("1970-01-01")
+    price_index = prepared[0]["frame"].index
+    for item in prepared[1:]:
+        price_index = price_index.union(item["frame"].index)
+    sample_prices = pd.DataFrame(index=price_index.sort_values())
+    sample_end = sample_prices.index.max()
+    (
+        windows,
+        stitched,
+        warmup_end,
+        first_year,
+        last_year,
+        sample_prices,
+        weight_rows,
+    ) = expanding_windows_nocost(
+        strategy, prepared, unit_returns, sample_prices, sample_start, sample_end
+    )
+    stitched_daily = strategy.stats_row(stitched)
+    stitched_monthly = strategy.stats_row(stitched, MONTH)
+    out_dir = spec["out_dir"]
+    stem = "my_portfolio_expanding_stitched_1970_latest_corr"
+
+    rows = []
+    for window in windows:
+        row = dict(
+            in_sample_start=window["in_sample_start"],
+            in_sample_end=window["in_sample_end"],
+            in_sample_years=window["in_sample_years"],
+            out_sample_year=window["out_sample_year"],
+            out_sample_rows=window["out_sample_rows"],
+            instruments=window["instruments"],
+            volatility_weight=window["volatility_weight"],
+            idm_raw=window["idm_raw"],
+            idm_used=window["idm_used"],
+        )
+        for key in strategy.STAT_KEYS:
+            row["daily_" + key] = window["stats_natural"][key]
+            row["monthly_" + key] = window["stats_monthly"][key]
+        rows.append(row)
+    pd.DataFrame(rows).to_csv(os.path.join(out_dir, stem + "_windows.csv"), index=False)
+    stitched.rename("stitched_perc_return").to_csv(os.path.join(out_dir, stem + "_returns.csv"))
+    pd.DataFrame(weight_rows).to_csv(os.path.join(out_dir, stem + "_weights.csv"), index=False)
+
+    first_vol_year = None
+    for window in windows:
+        if window["volatility_weight"]:
+            first_vol_year = window["out_sample_year"]
+            break
+
+    summary = dict(
+        strategy=spec["strategy"],
+        method=spec["method"],
+        fix_volatility_class=False,
+        volatility_class="volatility class from the handcrafted weights",
+        volatility_weight_rule="sum of the handcrafted weights of the volatility instruments",
+        weighting=spec["weighting"],
+        requested_start=str(sample_start.date()),
+        requested_end="latest",
+        latest_price=str(sample_end.date()),
+        data_start=str(sample_prices.index.min().date()),
+        data_end=str(sample_prices.index.max().date()),
+        warmup_end=str(warmup_end.date()),
+        first_in_sample_year=first_year,
+        last_out_sample_year=last_year,
+        window_count=len(windows),
+        first_out_sample_year_with_volatility=first_vol_year,
+        stitched_start=str(stitched.index.min().date()),
+        stitched_end=str(stitched.index.max().date()),
+        stitched_rows=int(stitched.shape[0]),
+        instruments_loaded=len(prepared),
+        skipped=skipped,
+        capital=base.CAPITAL,
+        risk_target_tau=base.RISK_TARGET,
+        idm_cap=base.IDM_CAP,
+        costs="none",
+        added_groups=ADDED_GROUPS,
+        data_notes=spec["data_notes"],
+        stitched_out_sample_stats_natural=stitched_daily,
+        stitched_out_sample_stats_monthly=stitched_monthly,
+        windows=windows,
+    )
+    with open(os.path.join(out_dir, stem + "_summary.json"), "w") as handle:
+        json.dump(summary, handle, indent=2)
+        handle.write("\n")
+
+    lines = [
+        spec["title"],
+        "======================================================",
+        "Requested window: %s through latest, %s." % (sample_start.date(), sample_end.date()),
+        "My portfolio dates %s -> %s. The sample starts on the requested date, or on the first price if prices begin later."
+        % (sample_prices.index.min().date(), sample_prices.index.max().date()),
+        "Loaded %d instruments. Skipped %d." % (len(prepared), len(skipped)),
+        "Capital %s, risk target %.0f%%, IDM capped at %.1f."
+        % (f"{base.CAPITAL:,.0f}", base.RISK_TARGET * 100, base.IDM_CAP),
+        "The handcrafted weights are kept. When the volatility class is active, its weight is the sum of the handcrafted weights of the volatility instruments.",
+        spec["weighting"],
+        spec["rule_line"],
+        "First in-sample year starts only after one year of prices, on %s." % warmup_end.date(),
+        "First in-sample year: %d. Out-of-sample years: %d through %d. Windows: %d."
+        % (first_year, first_year + 1, last_year, len(windows)),
+        "Risk and FX used on a date are measured before that date.",
+        "Weights, correlation, and IDM use in-sample unit returns only.",
+        "No forecast and no costs.",
+        "Stitched out-of-sample returns: %d, %s -> %s."
+        % (stitched.shape[0], stitched.index.min().date(), stitched.index.max().date()),
+        "The figures below are the stats of the stitched out-of-sample returns.",
+        "",
+        "Stitched out-of-sample stats (natural / daily):",
+    ]
+    for key in strategy.STAT_KEYS:
+        lines.append("  %s: %.6f" % (key, stitched_daily[key]))
+    lines.append("")
+    lines.append("Stitched out-of-sample stats (monthly):")
+    for key in strategy.STAT_KEYS:
+        lines.append("  %s: %.6f" % (key, stitched_monthly[key]))
+    lines.append("")
+    lines.append("Out-of-sample windows:")
+    for window in windows:
+        vol = window["volatility_weight"]
+        vol_text_row = "none" if vol is None else "%.4f" % vol
+        lines.append(
+            "  IS %s to %s (%d year%s), OOS %d, instruments %d, vol weight %s, IDM %.3f, daily Sharpe %.4f, monthly Sharpe %.4f"
+            % (
+                window["in_sample_start"],
+                window["in_sample_end"],
+                window["in_sample_years"],
+                "" if window["in_sample_years"] == 1 else "s",
+                window["out_sample_year"],
+                window["instruments"],
+                vol_text_row,
+                window["idm_used"],
+                window["stats_natural"]["sharpe_ratio"],
+                window["stats_monthly"]["sharpe_ratio"],
+            )
+        )
+    text = "\n".join(lines) + "\n"
+    with open(os.path.join(out_dir, stem + "_summary.txt"), "w") as handle:
+        handle.write(text)
+    print(text)
+    return summary
