@@ -1,0 +1,72 @@
+Strategy 28 my portfolio, stitched expanding calendar years, correlation weights
+======================================================
+Requested window: 1970-01-01 through latest, 2026-12-16.
+Spread dates 1988-05-27 -> 2026-12-16.
+One relative-value instrument. Correlation weight 1. IDM 1.
+Capital 50,000,000, risk target 20%.
+Carry 60, cap +/-20, times the position divided by 10, then a 10% no-trade buffer. Costs included, rolls excluded.
+First in-sample year starts only after one year of prices, on 1989-05-27.
+First in-sample year: 1990. Out-of-sample years: 1991 through 2025. Windows: 35.
+Risk, the rule, and the cash cost used on a date are measured before that date.
+The unfinished latest year is not scored.
+Stitched out-of-sample returns: 8802, 1991-01-02 -> 2025-12-31.
+The figures below are the after-cost stats of the stitched out-of-sample returns.
+
+Stitched out-of-sample stats (natural / daily):
+  ann_mean: -0.098072
+  ann_std: 0.302941
+  sharpe_ratio: -0.323735
+  skew: 0.213596
+  avg_drawdown: 2.395630
+  max_drawdown: 4.859869
+  quant_ratio_lower: 2.150135
+  quant_ratio_upper: 2.150135
+
+Stitched out-of-sample stats (monthly):
+  ann_mean: -0.096343
+  ann_std: 0.300564
+  sharpe_ratio: -0.320541
+  skew: -0.277189
+  avg_drawdown: 2.345285
+  max_drawdown: 4.794596
+  quant_ratio_lower: 1.864911
+  quant_ratio_upper: 1.864911
+
+Before costs daily: Sharpe=-0.314347, ann_mean=-0.095230, ann_std=0.302946
+
+Out-of-sample windows:
+  IS 1990-01-01 to 1990-12-31 (1 year), OOS 1991, instruments 1, IDM 1.000, daily Sharpe 1.5370, monthly Sharpe 1.0985
+  IS 1990-01-01 to 1991-12-31 (2 years), OOS 1992, instruments 1, IDM 1.000, daily Sharpe 1.1215, monthly Sharpe 1.0167
+  IS 1990-01-01 to 1992-12-31 (3 years), OOS 1993, instruments 1, IDM 1.000, daily Sharpe 0.7360, monthly Sharpe 0.7229
+  IS 1990-01-01 to 1993-12-31 (4 years), OOS 1994, instruments 1, IDM 1.000, daily Sharpe -2.0289, monthly Sharpe -1.9353
+  IS 1990-01-01 to 1994-12-31 (5 years), OOS 1995, instruments 1, IDM 1.000, daily Sharpe 0.8085, monthly Sharpe 1.2865
+  IS 1990-01-01 to 1995-12-31 (6 years), OOS 1996, instruments 1, IDM 1.000, daily Sharpe -0.2896, monthly Sharpe -0.4381
+  IS 1990-01-01 to 1996-12-31 (7 years), OOS 1997, instruments 1, IDM 1.000, daily Sharpe 1.1327, monthly Sharpe 1.6557
+  IS 1990-01-01 to 1997-12-31 (8 years), OOS 1998, instruments 1, IDM 1.000, daily Sharpe -0.1042, monthly Sharpe -0.1153
+  IS 1990-01-01 to 1998-12-31 (9 years), OOS 1999, instruments 1, IDM 1.000, daily Sharpe -1.2993, monthly Sharpe -1.0443
+  IS 1990-01-01 to 1999-12-31 (10 years), OOS 2000, instruments 1, IDM 1.000, daily Sharpe -0.9358, monthly Sharpe -1.3058
+  IS 1990-01-01 to 2000-12-31 (11 years), OOS 2001, instruments 1, IDM 1.000, daily Sharpe -1.0087, monthly Sharpe -1.2030
+  IS 1990-01-01 to 2001-12-31 (12 years), OOS 2002, instruments 1, IDM 1.000, daily Sharpe 2.2540, monthly Sharpe 1.9778
+  IS 1990-01-01 to 2002-12-31 (13 years), OOS 2003, instruments 1, IDM 1.000, daily Sharpe -0.3329, monthly Sharpe -0.4633
+  IS 1990-01-01 to 2003-12-31 (14 years), OOS 2004, instruments 1, IDM 1.000, daily Sharpe -0.9830, monthly Sharpe -1.2259
+  IS 1990-01-01 to 2004-12-31 (15 years), OOS 2005, instruments 1, IDM 1.000, daily Sharpe -1.9807, monthly Sharpe -1.9459
+  IS 1990-01-01 to 2005-12-31 (16 years), OOS 2006, instruments 1, IDM 1.000, daily Sharpe 0.6828, monthly Sharpe 0.8024
+  IS 1990-01-01 to 2006-12-31 (17 years), OOS 2007, instruments 1, IDM 1.000, daily Sharpe -1.0804, monthly Sharpe -1.2132
+  IS 1990-01-01 to 2007-12-31 (18 years), OOS 2008, instruments 1, IDM 1.000, daily Sharpe -0.9567, monthly Sharpe -0.7206
+  IS 1990-01-01 to 2008-12-31 (19 years), OOS 2009, instruments 1, IDM 1.000, daily Sharpe -0.9223, monthly Sharpe -0.8438
+  IS 1990-01-01 to 2009-12-31 (20 years), OOS 2010, instruments 1, IDM 1.000, daily Sharpe 0.3040, monthly Sharpe 0.3521
+  IS 1990-01-01 to 2010-12-31 (21 years), OOS 2011, instruments 1, IDM 1.000, daily Sharpe -0.8473, monthly Sharpe -0.7252
+  IS 1990-01-01 to 2011-12-31 (22 years), OOS 2012, instruments 1, IDM 1.000, daily Sharpe 0.0932, monthly Sharpe 0.1390
+  IS 1990-01-01 to 2012-12-31 (23 years), OOS 2013, instruments 1, IDM 1.000, daily Sharpe 0.1055, monthly Sharpe 0.1199
+  IS 1990-01-01 to 2013-12-31 (24 years), OOS 2014, instruments 1, IDM 1.000, daily Sharpe -1.6953, monthly Sharpe -2.0688
+  IS 1990-01-01 to 2014-12-31 (25 years), OOS 2015, instruments 1, IDM 1.000, daily Sharpe 0.7094, monthly Sharpe 0.8533
+  IS 1990-01-01 to 2015-12-31 (26 years), OOS 2016, instruments 1, IDM 1.000, daily Sharpe -1.9988, monthly Sharpe -2.4340
+  IS 1990-01-01 to 2016-12-31 (27 years), OOS 2017, instruments 1, IDM 1.000, daily Sharpe -0.8689, monthly Sharpe -1.2020
+  IS 1990-01-01 to 2017-12-31 (28 years), OOS 2018, instruments 1, IDM 1.000, daily Sharpe 0.0139, monthly Sharpe 0.0181
+  IS 1990-01-01 to 2018-12-31 (29 years), OOS 2019, instruments 1, IDM 1.000, daily Sharpe -1.8422, monthly Sharpe -1.6914
+  IS 1990-01-01 to 2019-12-31 (30 years), OOS 2020, instruments 1, IDM 1.000, daily Sharpe 0.3344, monthly Sharpe 0.5023
+  IS 1990-01-01 to 2020-12-31 (31 years), OOS 2021, instruments 1, IDM 1.000, daily Sharpe -0.7420, monthly Sharpe -0.4638
+  IS 1990-01-01 to 2021-12-31 (32 years), OOS 2022, instruments 1, IDM 1.000, daily Sharpe -0.4954, monthly Sharpe -0.4321
+  IS 1990-01-01 to 2022-12-31 (33 years), OOS 2023, instruments 1, IDM 1.000, daily Sharpe -0.8227, monthly Sharpe -0.8134
+  IS 1990-01-01 to 2023-12-31 (34 years), OOS 2024, instruments 1, IDM 1.000, daily Sharpe -0.0058, monthly Sharpe -0.0088
+  IS 1990-01-01 to 2024-12-31 (35 years), OOS 2025, instruments 1, IDM 1.000, daily Sharpe 0.0276, monthly Sharpe 0.0291
