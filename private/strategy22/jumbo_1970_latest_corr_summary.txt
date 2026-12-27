@@ -1,0 +1,42 @@
+Strategy 22 jumbo, one book, correlation weights
+===============================================
+Requested window: 1970-01-01 through latest, 2026-12-18.
+Jumbo portfolio dates 1970-02-03 -> 2026-12-18. The sample starts on the requested date, or on the first price if prices begin later.
+Loaded 100 instruments. Traded 100. Skipped 2.
+Capital 50,000,000, risk target 20%, IDM capped at 2.5.
+The handcrafted weights are kept. When the volatility class is active, its weight is the sum of the handcrafted weights of the volatility instruments.
+Weights come from the correlation of Strategy 4 unit returns before the date the active set changes. That correlation is clustered into two groups, each group gets equal risk, and the split repeats until every group has one or two instruments.
+Value inside each handcraft group. Negative of the five-year relative outperformance, smoothed over 32 days, times 7.27, cap +/-20, times the position divided by 10, then a 10% no-trade buffer. Costs included, rolls excluded.
+Risk, FX, and the value forecast used on a date are measured before that date.
+Weights, correlation, and IDM use Strategy 4 returns before the date the active set changes, then stay until the next change.
+Book returns: 14148, 1975-05-12 -> 2026-12-18.
+Membership changes: 104.
+The figures below are the after-cost stats of this one book.
+
+Stats (natural / daily):
+  ann_mean: -0.020056
+  ann_std: 0.121059
+  sharpe_ratio: -0.165672
+  skew: 0.115053
+  avg_drawdown: 0.964392
+  max_drawdown: 1.515970
+  quant_ratio_lower: 1.584770
+  quant_ratio_upper: 1.584770
+
+Stats (monthly):
+  ann_mean: -0.021453
+  ann_std: 0.140285
+  sharpe_ratio: -0.152926
+  skew: -0.056832
+  avg_drawdown: 0.933739
+  max_drawdown: 1.450673
+  quant_ratio_lower: 1.496830
+  quant_ratio_upper: 1.496830
+
+Before costs daily: Sharpe=-0.157899, ann_mean=-0.019115, ann_std=0.121059
+
+Last membership from 2026-12-18: instruments 34, vol weight 0.0312, IDM 2.500.
+
+Skipped:
+  XIN01 FTSE China H: forecast produced no values
+  KOSDQ150 Korea KOSDAQ: forecast produced no values
