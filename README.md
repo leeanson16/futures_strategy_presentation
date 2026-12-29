@@ -7,7 +7,7 @@ Presentation copy of the futures strategies kept from the systematic trading sys
 | Presentation name | Folder | Result kept for the quoted Sharpe |
 | --- | --- | --- |
 | Risk target | `private/risk_target` | 1970-latest stitched expanding window, daily Sharpe 0.56 |
-| Position by risk in a portfolio | `private/portfolio_risk` | My portfolio, stitched expanding window, correlation weights, daily Sharpe 0.60 |
+| Position by risk in a portfolio | `private/portfolio_risk` | Standard, whole 114-instrument portfolio, stitched expanding window, daily Sharpe 0.60 |
 | Forecast strength | `private/forecast_strength` | My portfolio, stitched expanding window, daily Sharpe 0.90 |
 | Buffering | `private/buffering` | My portfolio, stitched expanding window, 10% buffer, daily Sharpe 0.89 |
 | Multiple moving averages | `private/multiple_moving_averages` | My portfolio, stitched expanding window, daily Sharpe 0.94 |
