@@ -1,5 +1,5 @@
 """
-Asset-class normalised price on the Appendix C jumbo portfolio, as one book from 1970
+Asset-class normalised price on the jumbo portfolio, as one book from 1970
 through 2022-09-30. There is no expanding window.
 
 This run does not limit risk, FX, the forecast, weights, correlation, IDM,
@@ -55,15 +55,15 @@ sys.path.insert(0, os.path.join(ROOT, "private"))
 sys.path.insert(0, os.path.join(ROOT, "private", "portfolio_risk"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import book_stats
-from book_stats import MONTH, calculate_stats
+import performance_stats
+from performance_stats import MONTH, calculate_stats
 from variable_risk import calculate_perc_returns, calculate_position_series_given_variable_risk
 from static_instrument_selection import div_multiplier_from_np
 from trading_costs import calculate_perc_returns_with_costs, ewmac
 from normalised_price import calculate_normalised_price
 from asset_class_normalised_price import get_normalised_price_for_asset_class
 import run_jumbo_handcraft as base
-import window_book
+import window_loop
 
 # Asset-class normalised price sets the Tk backend. This run writes no interactive plots.
 matplotlib.use("Agg")
@@ -71,20 +71,20 @@ matplotlib.use("Agg")
 # Read through 2022-09-30. Later jumbo and merged prices stay out.
 base.SAMPLE_START = pd.Timestamp("1970-01-01")
 base.SAMPLE_END = pd.Timestamp("2022-09-30")
-window_book.base.SAMPLE_START = base.SAMPLE_START
-window_book.base.SAMPLE_END = base.SAMPLE_END
+window_loop.base.SAMPLE_START = base.SAMPLE_START
+window_loop.base.SAMPLE_END = base.SAMPLE_END
 
 
-def _sum_at_frequency(perc_return, at_frequency=book_stats.NATURAL):
-    # Pandas no longer accepts the book's "1M" offset. Month-end is the same bucket.
+def _sum_at_frequency(perc_return, at_frequency=performance_stats.NATURAL):
+    # Pandas no longer accepts the "1M" offset. Month-end is the same bucket.
     if at_frequency == MONTH:
         return perc_return.resample("ME").sum()
-    return book_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
+    return performance_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
 
 
-if not hasattr(book_stats, "_sum_at_frequency_original"):
-    book_stats._sum_at_frequency_original = book_stats.sum_at_frequency
-book_stats.sum_at_frequency = _sum_at_frequency
+if not hasattr(performance_stats, "_sum_at_frequency_original"):
+    performance_stats._sum_at_frequency_original = performance_stats.sum_at_frequency
+performance_stats.sum_at_frequency = _sum_at_frequency
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 MERGED_SP500 = os.path.join(ROOT, "private", "merged_prices", "merged", "sp500.csv")
@@ -108,8 +108,8 @@ VOL_MODES = (
 )
 
 
-def stats_row(series, at_frequency=book_stats.NATURAL):
-    # The book quantile functions write NaN back into the series they are given.
+def stats_row(series, at_frequency=performance_stats.NATURAL):
+    # The quantile functions write NaN back into the series they are given.
     clean = series.copy()
     return {key: float(value) for key, value in calculate_stats(clean, at_frequency).items()}
 
@@ -126,7 +126,7 @@ def resolve_carry_path(stub):
     if stub == "sp500_micro":
         # Root sp500_carry.csv starts in 2019. The merged carry keeps the shipped history.
         return MERGED_SP500_CARRY
-    return window_book.carry_path_for(stub)
+    return window_loop.carry_path_for(stub)
 
 
 def load_book():
@@ -139,12 +139,12 @@ def load_book():
     items = []
     skipped = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub or stub not in config.index:
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file in the source dataset",
                 )
             )
@@ -154,7 +154,7 @@ def load_book():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no suggested asset group",
                 )
             )
@@ -162,7 +162,7 @@ def load_book():
         path = resolve_price_path(stub)
         if path is None:
             skipped.append(
-                dict(market_code=row.market_code, name=row.appendix_name, reason="no price file")
+                dict(market_code=row.market_code, name=row.instrument_name, reason="no price file")
             )
             continue
         frame = base.read_price_csv(path)
@@ -170,15 +170,15 @@ def load_book():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="fewer than %d aligned prices" % base.MIN_ROWS,
                 )
             )
             continue
-        carry = window_book.read_carry(resolve_carry_path(stub))
+        carry = window_loop.read_carry(resolve_carry_path(stub))
         if carry is None:
             skipped.append(
-                dict(market_code=row.market_code, name=row.appendix_name, reason="no carry file")
+                dict(market_code=row.market_code, name=row.instrument_name, reason="no carry file")
             )
             continue
         similar_group, subgroup = grouped.subgroup_of(stub)
@@ -189,7 +189,7 @@ def load_book():
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 frame=frame,
@@ -249,7 +249,7 @@ def attach_forecasts(prepared):
 
 def position_for(average, item):
     optimal = (item["forecast"] * average / 10).reindex(average.index)
-    return window_book.buffer_position(optimal, average)
+    return window_loop.buffer_position(optimal, average)
 
 
 def unit_returns(prepared):
@@ -262,7 +262,7 @@ def unit_returns(prepared):
             multiplier=item["multiplier"],
             instrument_risk=item["risk"],
         )
-        position = window_book.held_position(position, item["frame"]["adjusted"], True)
+        position = window_loop.held_position(position, item["frame"]["adjusted"], True)
         unit[item["stub"]] = calculate_perc_returns(
             position_contracts_held=position,
             adjusted_price=item["frame"]["adjusted"],
@@ -287,7 +287,7 @@ def sample_names(prepared, unit, sample_start, sample_end):
 
 
 def run_one(by_stub, names, corr, sample_start, sample_end, fix_volatility):
-    weights, vol_weight, class_shares = window_book.grouped_weights(
+    weights, vol_weight, class_shares = window_loop.grouped_weights(
         [by_stub[name] for name in names], fix_volatility
     )
     vector = np.array([weights[name] for name in names], dtype=float)
@@ -305,7 +305,7 @@ def run_one(by_stub, names, corr, sample_start, sample_end, fix_volatility):
             instrument_risk=item["risk"],
         )
         position = position_for(average, item)
-        position = window_book.held_position(position, item["frame"]["adjusted"], True)
+        position = window_loop.held_position(position, item["frame"]["adjusted"], True)
         costs[name] = calculate_perc_returns_with_costs(
             position_contracts_held=position,
             adjusted_price=item["frame"]["adjusted"],
@@ -322,10 +322,10 @@ def run_one(by_stub, names, corr, sample_start, sample_end, fix_volatility):
             fx_series=item["fx"],
             capital_required=base.CAPITAL,
         )
-    aggregate = window_book.window_of(
+    aggregate = window_loop.window_of(
         pd.DataFrame(costs).sort_index().sum(axis=1, min_count=1), sample_start, sample_end
     ).dropna()
-    precost = window_book.window_of(
+    precost = window_loop.window_of(
         pd.DataFrame(plain).sort_index().sum(axis=1, min_count=1), sample_start, sample_end
     ).dropna()
     return aggregate, precost, weights, vol_weight, class_shares, idm, raw_idm

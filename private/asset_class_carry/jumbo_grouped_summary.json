@@ -1,8 +1,8 @@
 {
   "strategy": "Asset-class carry, jumbo portfolio, grouped handcrafted weights",
   "method": "Portfolio risk grouped weights with volatility instruments fixed at 5.4%. Relative carry: 90-day smoothed carry minus the median of the same asset class, scalar 50, cap +/-20, 10% buffer. Costs included, rolls excluded.",
-  "enough_data_for_full_appendix_c": false,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
   "instruments_run": 97,
   "skipped": [
     {

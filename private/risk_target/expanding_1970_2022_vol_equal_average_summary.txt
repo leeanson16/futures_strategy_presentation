@@ -1,7 +1,7 @@
 Risk target, expanding calendar years, volatility class not fixed
 ==========================================
 Requested window: 1970-01-01 through 2022-09-30.
-Book S&P 500. Data 1982-09-14 -> 2022-09-30.
+Sample S&P 500. Data 1982-09-14 -> 2022-09-30.
 One instrument. The 5.4% volatility-class weight is not used.
 First in-sample year starts only after one year of prices, on 1983-09-14.
 First in-sample year: 1984. Out-of-sample years: 1985 through 2021. Windows: 37.

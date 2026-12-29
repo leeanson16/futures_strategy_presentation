@@ -1,21 +1,21 @@
 """
-Portfolio risk, the two instrument sets in the chapter, through 2021-12-31.
+Portfolio risk, the two instrument sets, through 2021-12-31.
 
 Portfolio risk holds each instrument long. The number of contracts is capital
 times the instrument diversification multiplier times the instrument weight
 times the 20% risk target, divided by the multiplier, price, FX rate, and
 percentage volatility.
 
-The chapter's worked portfolio is half S&P 500 and half US 10-year, with an
+The worked portfolio is half S&P 500 and half US 10-year, with an
 instrument diversification multiplier of 1.5 and capital of $1,000,000. That
-is the portfolio in the portfolio risk spreadsheet. The chapter then gives an
+is the portfolio in the portfolio risk spreadsheet. The later mix is an
 all-weather mix: 25% S&P 500, 12.5% US 10-year, 12.5% US 5-year, 12.5% WTI
 crude mini, 12.5% corn, and 25% gold. Its multiplier is 1 divided by the
 standard deviation of the weighted correlation matrix, capped at 2.5.
 
-The printed statistics are the ones in the book's performance tables: annual
+The printed statistics are the ones in the performance tables: annual
 mean, annual standard deviation, Sharpe ratio, skew, and the lower and upper
-tail ratios. Costs are not charged. Portfolio risk comes before the cost chapter.
+tail ratios. Costs are not charged. Portfolio risk comes before costs are charged.
 Returns end on 2021-12-31.
 """
 
@@ -31,7 +31,7 @@ import pandas as pd
 
 sys.path.insert(0, "/workspace")
 
-from book_stats import (
+from performance_stats import (
     calculate_quant_ratio_lower,
     calculate_quant_ratio_upper,
     calculate_stats,
@@ -61,7 +61,7 @@ PAIR = dict(
         us10=dict(file="us10.csv", multiplier=1000.0, weight=0.5),
     ),
 )
-# The chapter's all-weather mix. The IDM is estimated from the returns.
+# The all-weather mix. The IDM is estimated from the returns.
 ALL_WEATHER = dict(
     name="all_weather",
     idm=None,
@@ -266,12 +266,12 @@ def main():
                         series, SAMPLE_START
                     ).reindex(sample.index)
     text = "\n".join(lines) + "\n"
-    with open(os.path.join(OUT_DIR, "book_summary.json"), "w") as handle:
+    with open(os.path.join(OUT_DIR, "summary.json"), "w") as handle:
         json.dump(results, handle, indent=2)
         handle.write("\n")
-    pd.DataFrame(stat_rows).to_csv(os.path.join(OUT_DIR, "book_metrics.csv"), index=False)
-    pd.DataFrame(return_columns).to_csv(os.path.join(OUT_DIR, "book_returns.csv"))
-    with open(os.path.join(OUT_DIR, "book_summary.txt"), "w") as handle:
+    pd.DataFrame(stat_rows).to_csv(os.path.join(OUT_DIR, "metrics.csv"), index=False)
+    pd.DataFrame(return_columns).to_csv(os.path.join(OUT_DIR, "returns.csv"))
+    with open(os.path.join(OUT_DIR, "summary.txt"), "w") as handle:
         handle.write(text)
     print(text)
 

@@ -3,7 +3,7 @@ Buffering jumbo portfolio, grouped handcrafted weights
 Sample: 2000-01-01 through 2021-12-31.
 Volatility instruments weight 5.4%. The other asset classes share the rest equally.
 EWMAC(16, 64) forecast, capped at +/-20, times the portfolio risk position divided by 10, then a 10% no-trade buffer. Costs included, rolls excluded.
-Enough for the full 102-market Appendix C book test: no.
+Enough for the full 102-market jumbo test: no.
 Ran 97 instruments. Skipped 5.
 Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
 

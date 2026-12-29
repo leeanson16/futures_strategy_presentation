@@ -1,7 +1,7 @@
 """
 Expanding calendar-year runs for strategies 28 to 30 on my portfolio.
 
-Each chapter book is one relative-value instrument. The legs are already in
+Each relative-value book is one relative-value instrument. The legs are already in
 my portfolio, so the correlation weight is 1 and the instrument
 diversification multiplier is 1. Risk, the rule, and the cash cost used on a
 date come from data before that date. Weights use in-sample Portfolio risk unit
@@ -23,21 +23,21 @@ ROOT = "/workspace"
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "private", "portfolio_risk"))
 
-import book_stats
+import performance_stats
 import spread_carry
-from book_stats import MONTH, calculate_perc_returns, calculate_stats
+from performance_stats import MONTH, calculate_perc_returns, calculate_stats
 
-_TRUE_SUM_AT_FREQUENCY = book_stats.sum_at_frequency
+_TRUE_SUM_AT_FREQUENCY = performance_stats.sum_at_frequency
 
 
-def _sum_at_frequency(perc_return, at_frequency=book_stats.NATURAL):
-    # Pandas no longer accepts the book's "1M" offset. Month-end is the same bucket.
+def _sum_at_frequency(perc_return, at_frequency=performance_stats.NATURAL):
+    # Pandas no longer accepts the "1M" offset. Month-end is the same bucket.
     if at_frequency == MONTH:
         return perc_return.resample("ME").sum()
     return _TRUE_SUM_AT_FREQUENCY(perc_return, at_frequency=at_frequency)
 
 
-book_stats.sum_at_frequency = _sum_at_frequency
+performance_stats.sum_at_frequency = _sum_at_frequency
 from variable_risk import standardDeviation
 from forecast_strength import calculate_forecast_for_ewmac
 from buffering import apply_buffer_single_period
@@ -60,10 +60,10 @@ STAT_KEYS = (
 CARRY_COLUMNS = ("PRICE", "CARRY", "PRICE_CONTRACT", "CARRY_CONTRACT")
 
 
-def stats_row(series, at_frequency=book_stats.NATURAL):
-    # The book quantile functions write NaN back into the series they are given.
+def stats_row(series, at_frequency=performance_stats.NATURAL):
+    # The quantile functions write NaN back into the series they are given.
     clean = series.copy()
-    book_stats.sum_at_frequency = _sum_at_frequency
+    performance_stats.sum_at_frequency = _sum_at_frequency
     return {key: float(value) for key, value in calculate_stats(clean, at_frequency).items()}
 
 
@@ -177,7 +177,7 @@ def build_book(spec):
             multipliers[stub] = 1000.0
             cost_stub = "vix"
         else:
-            mapped = mapping[mapping.afts_stub == stub].iloc[0]
+            mapped = mapping[mapping.stub == stub].iloc[0]
             multipliers[stub] = float(mapped.multiplier)
             cost_stub = stub
         fx[stub] = pd.Series(1.0, index=adjusted[stub].index)

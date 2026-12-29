@@ -36,7 +36,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 
 import run_expanding_stitched_latest as strat2
-from book_stats import calculate_perc_returns
+from performance_stats import calculate_perc_returns
 from risk_target import calculate_position_series_given_fixed_risk
 
 VOL_TARGETS = (0.10, 0.15, 0.20, 0.25, 0.30)

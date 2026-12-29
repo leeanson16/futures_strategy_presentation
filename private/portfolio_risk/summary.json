@@ -1,5 +1,5 @@
 {
-  "strategy": "Portfolio risk, original chapter example",
+  "strategy": "Portfolio risk, original example",
   "method": "Portfolio risk variable-risk portfolio. Half S&P 500, half US 10-year, IDM 1.5, capital 1,000,000, risk target 20%. No volatility instrument, so the 5.4% volatility-class weight is not used. No forecast and no costs.",
   "volatility_weight_applied": false,
   "volatility_instrument_weight": 0.0,

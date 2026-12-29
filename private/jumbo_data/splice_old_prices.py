@@ -211,10 +211,10 @@ def jumbo_jobs():
 
 
 def update_mapping():
-    path = os.path.join(ROOT, "private", "jumbo_data", "meta", "mapping_appendix_c_to_pst.csv")
+    path = os.path.join(ROOT, "private", "jumbo_data", "meta", "mapping_jumbo_to_pst.csv")
     mapping = pd.read_csv(path)
     for idx, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         price_path = os.path.join(PRICE_DIR, "%s.csv" % stub)
         if not os.path.exists(price_path):
             continue

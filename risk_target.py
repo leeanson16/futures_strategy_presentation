@@ -1,9 +1,9 @@
 """
-This is the provided example python code for the risk target example of the book:
+This is the provided example python code for the risk target example:
 
 This code comes with no warranty, is not guaranteed to be accurate, and there is no responsibility for any losses that may result from it’s use.
 
-Results may not match the book exactly as different data may be used
+Results may not match exactly as different data may be used
 Results may be different from the corresponding spreadsheet as methods may be slightly different
 
 """
@@ -14,7 +14,7 @@ matplotlib.use("TkAgg")
 
 import pandas as pd
 
-from book_stats import pd_readcsv, BUSINESS_DAYS_IN_YEAR,\
+from performance_stats import pd_readcsv, BUSINESS_DAYS_IN_YEAR,\
     calculate_perc_returns, calculate_stats, MONTH
 
 def calculate_standard_deviation_for_risk_targeting(adjusted_price: pd.Series,

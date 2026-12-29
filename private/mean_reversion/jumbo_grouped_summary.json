@@ -1,8 +1,8 @@
 {
   "strategy": "Mean reversion, jumbo portfolio, grouped handcrafted weights",
   "method": "Portfolio risk grouped weights with volatility instruments fixed at 5.4%. Fast mean reversion: equilibrium is an exponentially weighted average of the adjusted price with centre of mass 5. Forecast is 9.3 times (equilibrium minus price) divided by the daily price standard deviation, capped at +/-20. Forecast times the portfolio risk position divided by 10, then a 10% buffer. Marked on the daily close, because the jumbo set does not have hourly prices. Costs included, rolls excluded.",
-  "enough_data_for_full_appendix_c": false,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
   "instruments_run": 97,
   "skipped": [
     {

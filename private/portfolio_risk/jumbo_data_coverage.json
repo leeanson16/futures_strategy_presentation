@@ -5,7 +5,7 @@
   "missing_count": 0,
   "data_location": "private/jumbo_data/prices/",
   "fx_location": "private/jumbo_data/fx/",
-  "mapping_csv": "private/jumbo_data/meta/mapping_appendix_c_to_pst.csv",
+  "mapping_csv": "private/jumbo_data/meta/mapping_jumbo_to_pst.csv",
   "missing_instruments": [],
   "substitutes": [
     {
@@ -29,5 +29,5 @@
       "note": "Mapped to GBPEUR futures (EURGBP not available; quote is GBP per EUR)."
     }
   ],
-  "note": "Copied 98/102 Appendix C markets from GitHub futures_trading_strategies into AFTS-shaped CSVs under private/jumbo_data/. Strat4 still needs handcrafted weights + rolling IDM + $50m capital wiring to match the book Jumbo test."
+  "note": "Copied 98/102 jumbo markets from GitHub futures_trading_strategies into sample-shaped CSVs under private/jumbo_data/. Strat4 still needs handcrafted weights + rolling IDM + $50m capital wiring to match the jumbo test."
 }

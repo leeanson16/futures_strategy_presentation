@@ -1,4 +1,4 @@
-Portfolio risk, original chapter example
+Portfolio risk, original example
 ====================================
 Requested window: 1970-01-01 through 2022-12-31.
 Instruments: S&P 500 50%, US 10-year 50%. IDM 1.5. Capital $1,000,000. Risk target 20%.
@@ -19,7 +19,7 @@ Portfolio stats (natural / daily):
   quant_ratio_lower: 1.273176
   quant_ratio_upper: 1.273176
 
-Portfolio stats (monthly, the book method):
+Portfolio stats (monthly, the monthly method):
   ann_mean: 0.157623
   ann_std: 0.207988
   sharpe_ratio: 0.757848

@@ -39,7 +39,7 @@ from variable_risk import (
 from trading_costs import calculate_perc_returns_with_costs
 from combined import calculate_combined_forecast
 import run_jumbo_handcraft as base
-import window_book
+import window_loop
 
 CAPITAL = 2_000_000
 RISK_TARGET = 0.1
@@ -76,10 +76,10 @@ def load_leg(stub):
 
 
 def save_case(perc, precost, start, end, label, wait, fix_volatility):
-    aggregate = window_book.window_of(perc, start, end).dropna()
-    plain = window_book.window_of(precost, start, end).dropna()
-    daily, monthly = window_book.stats_rows(aggregate)
-    pre_daily, _pre_monthly = window_book.stats_rows(plain)
+    aggregate = window_loop.window_of(perc, start, end).dropna()
+    plain = window_loop.window_of(precost, start, end).dropna()
+    daily, monthly = window_loop.stats_rows(aggregate)
+    pre_daily, _pre_monthly = window_loop.stats_rows(plain)
     rule = "after one calendar month" if wait else "when the volatility estimate exists"
     summary = dict(
         book="us5_us10_spread",
@@ -111,7 +111,7 @@ def save_case(perc, precost, start, end, label, wait, fix_volatility):
             f"{CAPITAL:,.0f}",
         ),
     ]
-    lines.extend(window_book.format_block("With costs", daily, monthly))
+    lines.extend(window_loop.format_block("With costs", daily, monthly))
     lines.append(
         "Before costs daily: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f"
         % (pre_daily["sharpe_ratio"], pre_daily["ann_mean"], pre_daily["ann_std"])
@@ -119,7 +119,7 @@ def save_case(perc, precost, start, end, label, wait, fix_volatility):
     warmup = "one_month" if wait else "from_first_vol"
     vol_label = "vol54" if fix_volatility else "vol_equal"
     stem = "spread_%s_%s_%s" % (label, warmup, vol_label)
-    window_book.write_result(OUT_DIR, stem, "\n".join(lines) + "\n", summary, aggregate)
+    window_loop.write_result(OUT_DIR, stem, "\n".join(lines) + "\n", summary, aggregate)
 
 
 def main():
@@ -138,7 +138,7 @@ def main():
         current[stub] = prices["underlying"].astype(float)
         carry[stub] = carry_frame
         mapping = pd.read_csv(base.MAPPING)
-        mapped = mapping[mapping.afts_stub == stub].iloc[0]
+        mapped = mapping[mapping.stub == stub].iloc[0]
         multipliers[stub] = float(mapped.multiplier)
         fx[stub] = pd.Series(1.0, index=adjusted[stub].index)
         final_price = current[stub].dropna().iloc[-1]
@@ -181,11 +181,11 @@ def main():
         rule_spec=RULES,
     )
     optimal = forecast.reindex(average.index).ffill() * average / 10
-    position = window_book.buffer_position(optimal, average)
+    position = window_loop.buffer_position(optimal, average)
     cost_scalar = float(sum(leg_costs.values()))
     price = spread["adjusted_prices_dict"][name]
     for wait in (True, False):
-        held = window_book.held_position(position, price, wait)
+        held = window_loop.held_position(position, price, wait)
         perc = calculate_perc_returns_with_costs(
             position_contracts_held=held,
             adjusted_price=price,
@@ -202,7 +202,7 @@ def main():
             fx_series=spread["fx_series_dict"][name],
             capital_required=CAPITAL,
         )
-        for start_text, end_text, label in window_book.WINDOWS:
+        for start_text, end_text, label in window_loop.WINDOWS:
             start = pd.Timestamp(start_text)
             end = pd.Timestamp(end_text)
             for fix_volatility in (True, False):

@@ -1,6 +1,6 @@
 Portfolio risk jumbo portfolio
 ==========================
-Enough for the full 102-market Appendix C book test: no.
+Enough for the full 102-market jumbo test: no.
 Ran 97 instruments. Skipped 5.
 Capital 50,000,000, risk target 20%, equal weights, IDM 2.500 (raw 2.914, cap 2.5).
 Pre-cost.

@@ -8,10 +8,10 @@ The forecast is set to zero when its sign disagrees with EWMAC 16, then
 multiplied by the risk regime volatility attenuation, and capped at +/-20.
 A position whose sign disagrees with EWMAC 16 is closed. The position is
 that forecast times the variable-risk position, divided by 10, then a 10%
-no-trade buffer. The chapter uses hourly bars. This book has daily prices,
+no-trade buffer. The example uses hourly bars. This book has daily prices,
 so the forecast is marked to the daily close.
 
-The book uses the page 142 groups. One set of results fixes the volatility
+The book uses the grouped asset classes. One set of results fixes the volatility
 class at 5.4%. The other gives every asset class the same share. The
 multiplier is capped at 2.5. Capital is $50,000,000.
 
@@ -35,12 +35,12 @@ sys.path.insert(0, os.path.join(ROOT, "private"))
 sys.path.insert(0, os.path.join(ROOT, "private/portfolio_risk"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from book_stats import BUSINESS_DAYS_IN_YEAR
+from performance_stats import BUSINESS_DAYS_IN_YEAR
 from forecast_strength import calculate_forecast_for_ewmac
 from buffering import apply_buffer_single_period
 from risk_regime import get_attenuation
 import risk_regime
-import window_book
+import window_loop
 
 FORECAST_SCALAR = 9.3
 EQUILIBRIUM_COM = 5
@@ -150,14 +150,14 @@ def position_for(average, item):
 
 
 def main():
-    prepared = window_book.load_book(require_carry=False)
+    prepared = window_loop.load_book(require_carry=False)
     for item in prepared:
         forecast, trend_sign = mean_reversion_forecast(
             item["frame"]["adjusted"], item["frame"]["underlying"], item["risk"]
         )
         item["forecast"] = forecast
         item["trend_sign"] = trend_sign
-    window_book.run_books(
+    window_loop.run_books(
         prepared,
         position_for,
         "Safer mean reversion, jumbo portfolio, grouped handcraft",

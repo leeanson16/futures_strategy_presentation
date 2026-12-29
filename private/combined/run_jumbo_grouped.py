@@ -28,7 +28,7 @@ sys.path.insert(0, "/workspace")
 sys.path.insert(0, "/workspace/private/portfolio_risk")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from book_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
+from performance_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
 from variable_risk import calculate_perc_returns, calculate_position_series_given_variable_risk
 from static_instrument_selection import div_multiplier_from_np
 from trading_costs import calculate_perc_returns_with_costs
@@ -122,12 +122,12 @@ def main():
     instruments = []
     skipped = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub:
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file in the source dataset",
                 )
             )
@@ -137,7 +137,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no suggested asset group for %s" % asset_class.get(stub),
                 )
             )
@@ -147,7 +147,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file",
                 )
             )
@@ -158,7 +158,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="fewer than %d aligned prices" % base.MIN_ROWS,
                 )
             )
@@ -169,7 +169,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no carry file",
                 )
             )
@@ -178,7 +178,7 @@ def main():
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 source=source,
@@ -379,8 +379,8 @@ def main():
     summary = dict(
         strategy="Combined, jumbo portfolio, grouped handcrafted weights",
         method="Portfolio risk grouped weights with volatility instruments fixed at 5.4%, then an equal mix of carry smoothed over 5, 20, 60, and 120 days and EWMAC(16, 64), EWMAC(32, 128), and EWMAC(64, 256), scaled by an FDM of 1.29, with a 10% no-trade buffer. Costs included, rolls excluded.",
-        enough_data_for_full_appendix_c=False,
-        appendix_c_instruments=102,
+        enough_data_for_full_jumbo=False,
+        jumbo_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
         parameters=dict(
@@ -423,7 +423,7 @@ def main():
         "Volatility instruments weight 5.4%. The other asset classes share the rest equally.",
         "Equal mix of carry smoothed over 5, 20, 60, and 120 days and EWMAC(16, 64), EWMAC(32, 128), and EWMAC(64, 256), FDM %.2f, cap +/-20, times the portfolio risk position divided by 10, then a 10%% no-trade buffer. Costs included, rolls excluded."
         % FORECAST_DIVERSIFICATION_MULTIPLIER,
-        "Enough for the full 102-market Appendix C book test: no.",
+        "Enough for the full 102-market jumbo test: no.",
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (

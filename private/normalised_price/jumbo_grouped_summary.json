@@ -1,8 +1,8 @@
 {
   "strategy": "Normalised price, jumbo portfolio, grouped handcrafted weights",
   "method": "Portfolio risk grouped weights with volatility instruments fixed at 5.4%. Carry and trend on normalised prices: equal mix of carry spans 5, 20, 60, and 120 and EWMAC(16, 64), EWMAC(32, 128), and EWMAC(64, 256) computed on the normalised price, FDM 1.29, 10% buffer. The trend is not also run on the adjusted price. Profits use the adjusted price. Costs included, roll costs excluded.",
-  "enough_data_for_full_appendix_c": false,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
   "instruments_run": 97,
   "skipped": [
     {

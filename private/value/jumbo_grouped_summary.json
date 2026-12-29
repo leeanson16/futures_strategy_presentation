@@ -1,8 +1,8 @@
 {
   "strategy": "Value, jumbo portfolio, grouped handcrafted weights",
   "method": "Portfolio risk grouped weights with volatility instruments fixed at 5.4%. Value is the negative of five-year relative outperformance inside the handcraft group, smoothed over 32 days, scalar 7.27, cap +/-20. Forecast times the portfolio risk position divided by 10, then a 10% buffer. Costs included, rolls excluded.",
-  "enough_data_for_full_appendix_c": false,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
   "instruments_run": 97,
   "skipped": [
     {

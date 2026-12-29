@@ -7,7 +7,7 @@ multiplier and capped at ±20, then times the portfolio risk size divided by 10.
 Each day a greedy search adds one contract at a time, in the sign of that
 unrounded position, to minimise tracking error plus 50 times the cost of the
 trade. If the tracking error of the position already held is inside 1%, the
-trade is scaled back by the same buffering rule as the chapter. Volatility
+trade is scaled back by the same buffering rule as the example. Volatility
 instruments take 5.4% of instrument weight. Costs use the jumbo instrument
 config and exclude rolls. Reported returns run from 2000-01-01 through
 2021-12-31. Capital is $50,000,000 and the risk target is 20%.
@@ -28,7 +28,7 @@ sys.path.insert(0, "/workspace")
 sys.path.insert(0, "/workspace/private/portfolio_risk")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from book_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
+from performance_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
 from variable_risk import calculate_perc_returns, calculate_position_series_given_variable_risk
 from static_instrument_selection import div_multiplier_from_np
 from trading_costs import calculate_perc_returns_with_costs
@@ -123,7 +123,7 @@ def buffer_weights(optimised, previous, per_contract, covariance):
 
 
 def shrunk_correlation(raw):
-    # Half the estimated correlation, diagonal left at one. Same shrink as the chapter.
+    # Half the estimated correlation, diagonal left at one. Same shrink as the example.
     values = np.array(raw, dtype=float, copy=True)
     shrunk = 0.5 * values
     np.fill_diagonal(shrunk, 1.0)
@@ -140,12 +140,12 @@ def main():
     instruments = []
     skipped = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub:
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file in the source dataset",
                 )
             )
@@ -155,7 +155,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no suggested asset group for %s" % asset_class.get(stub),
                 )
             )
@@ -165,7 +165,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file",
                 )
             )
@@ -176,7 +176,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="fewer than %d aligned prices" % base.MIN_ROWS,
                 )
             )
@@ -185,7 +185,7 @@ def main():
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 source=source,
@@ -514,8 +514,8 @@ def main():
     summary = dict(
         strategy="Asset-class carry-five, jumbo portfolio, grouped handcrafted weights",
         method="Portfolio risk grouped weights with volatility instruments fixed at 5.4%. Unrounded book is EWMAC 16, 32, and 64, equal weight, FDM 1.03, cap +/-20, times the portfolio risk position divided by 10. Dynamic optimisation adds one contract at a time to minimise tracking error plus 50 times trade cost, then applies a 1% tracking-error buffer. Costs included, rolls excluded.",
-        enough_data_for_full_appendix_c=False,
-        appendix_c_instruments=102,
+        enough_data_for_full_jumbo=False,
+        jumbo_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
         parameters=dict(
@@ -559,7 +559,7 @@ def main():
         "Sample: 2000-01-01 through 2021-12-31.",
         "Volatility instruments weight 5.4%. The other asset classes share the rest equally.",
         "Dynamic optimisation of EWMAC 16, 32, and 64. Equal weights, diversification multiplier 1.03, cap +/-20. Greedy one-contract search, cost penalty 50, then a 1% tracking-error buffer. Costs included, rolls excluded.",
-        "Enough for the full 102-market Appendix C book test: no.",
+        "Enough for the full 102-market jumbo test: no.",
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (

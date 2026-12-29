@@ -20,7 +20,7 @@ ROOT = "/workspace"
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "private", "portfolio_risk"))
 
-from book_stats import MONTH
+from performance_stats import MONTH
 from portfolio_handcrafting import correlationEstimate, handcraftPortfolio
 import run_jumbo_handcraft as base
 

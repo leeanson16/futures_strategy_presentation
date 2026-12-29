@@ -1,8 +1,8 @@
 {
   "strategy": "Risk regime, jumbo portfolio, grouped handcrafted weights",
   "method": "Portfolio risk grouped weights with volatility instruments fixed at 5.4%, then an equal mix of 60-day carry and EWMAC(16, 64), EWMAC(32, 128), and EWMAC(64, 256). EWMAC forecasts are scaled by the volatility regime 2 - 1.5 times the expanding quantile of vol over its ten-year average. Carry is not. FDM 1.23 and a 10% no-trade buffer. Costs included, rolls excluded.",
-  "enough_data_for_full_appendix_c": false,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
   "instruments_run": 97,
   "skipped": [
     {

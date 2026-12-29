@@ -26,7 +26,7 @@ sys.path.insert(0, "/workspace")
 sys.path.insert(0, "/workspace/private/portfolio_risk")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from book_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
+from performance_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
 from variable_risk import calculate_perc_returns, calculate_position_series_given_variable_risk
 from static_instrument_selection import div_multiplier_from_np
 from trading_costs import calculate_perc_returns_with_costs
@@ -70,12 +70,12 @@ def main(sample_start, sample_end, stem, fast_span=16):
     instruments = []
     skipped = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub:
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file in the source dataset",
                 )
             )
@@ -85,7 +85,7 @@ def main(sample_start, sample_end, stem, fast_span=16):
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no suggested asset group for %s" % asset_class.get(stub),
                 )
             )
@@ -95,7 +95,7 @@ def main(sample_start, sample_end, stem, fast_span=16):
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file",
                 )
             )
@@ -106,7 +106,7 @@ def main(sample_start, sample_end, stem, fast_span=16):
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="fewer than %d aligned prices" % base.MIN_ROWS,
                 )
             )
@@ -115,7 +115,7 @@ def main(sample_start, sample_end, stem, fast_span=16):
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 source=source,
@@ -318,8 +318,8 @@ def main(sample_start, sample_end, stem, fast_span=16):
             "Portfolio risk grouped weights with volatility fixed at 5.4%%, then scaled by a capped EWMAC(%d, %d) forecast (forecast * position / 10). A market is added after one calendar month of prices. Costs included, rolls excluded."
             % (fast_span, fast_span * 4)
         ),
-        enough_data_for_full_appendix_c=len(skipped) == 0 and len(per_instrument) == 102,
-        appendix_c_instruments=102,
+        enough_data_for_full_jumbo=len(skipped) == 0 and len(per_instrument) == 102,
+        jumbo_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
         parameters=dict(
@@ -367,7 +367,7 @@ def main(sample_start, sample_end, stem, fast_span=16):
         "Volatility weight 5.4%. The other asset classes share the rest equally.",
         "EWMAC(%d, %d) forecast, capped at +/-20, times the portfolio risk position divided by 10. Costs included, rolls excluded."
         % (fast_span, fast_span * 4),
-        "Enough for the full 102-market Appendix C book test: %s." % ("yes" if full_book else "no"),
+        "Enough for the full 102-market jumbo test: %s." % ("yes" if full_book else "no"),
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (

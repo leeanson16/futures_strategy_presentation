@@ -70,8 +70,8 @@ APPROX_IDM = 2.5
 JUMBO_FX = os.path.join(ROOT, "private", "jumbo_data", "fx")
 
 PST = r"C:\Users\Anson\Documents\python workspace\pysystemtrade_ori\data\futures"
-APPENDIX = os.path.join(ROOT, "private/portfolio_risk/jumbo_appendix_c_instruments.csv")
-# Book exchange names, then the exchange IB uses for the same contract.
+INSTRUMENTS = os.path.join(ROOT, "private/portfolio_risk/jumbo_instruments.csv")
+# Exchange names, then the exchange IB uses for the same contract.
 IB_EXCHANGE = {
     "ECBOT": "CBOT",
     "GLOBEX": "CME",
@@ -387,15 +387,15 @@ def minimum_capital_for_spec(spec):
 
 def load_jumbo_book():
     # Jumbo markets with a price file and a handcraft group, then the opening capital test.
-    appendix = pd.read_csv(APPENDIX).set_index("market_code")
+    instruments = pd.read_csv(INSTRUMENTS).set_index("market_code")
     mapping_path = base.MAPPING
     if not os.path.exists(mapping_path):
-        mapping_path = os.path.join(ROOT, "private/jumbo_data/meta/mapping_appendix_c_to_pst.csv")
+        mapping_path = os.path.join(ROOT, "private/jumbo_data/meta/mapping_jumbo_to_pst.csv")
     mapping = pd.read_csv(mapping_path)
     book = {}
     skipped = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub:
             continue
         group, subgroup = grouped.subgroup_of(stub)
@@ -403,10 +403,10 @@ def load_jumbo_book():
             skipped.append((stub, "no handcraft group"))
             continue
         code = str(row.market_code)
-        if code not in appendix.index:
+        if code not in instruments.index:
             skipped.append((stub, "no exchange"))
             continue
-        exchange = IB_EXCHANGE.get(str(appendix.loc[code, "exchange"]))
+        exchange = IB_EXCHANGE.get(str(instruments.loc[code, "exchange"]))
         if exchange is None:
             skipped.append((stub, "no IB exchange"))
             continue

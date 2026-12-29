@@ -1,11 +1,11 @@
 """
-Portfolio risk on the Appendix C jumbo portfolio.
+Portfolio risk on the jumbo portfolio.
 
 Uses the portfolio risk risk-targeting rules: equal instrument weights, an
 instrument diversification multiplier from the correlation of returns,
 20% risk target, and $50,000,000 capital. Percentage returns are before costs.
 
-Edited copy for a private run. The book handcrafted jumbo weights are not
+Edited copy for a private run. The handcrafted jumbo weights are not
 in this repository, so weights are equal across the instruments that have prices.
 """
 
@@ -19,7 +19,7 @@ matplotlib.use("Agg")
 import numpy as np
 import pandas as pd
 
-from book_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
+from performance_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
 from variable_risk import (
     calculate_perc_returns,
     calculate_position_series_given_variable_risk,
@@ -30,7 +30,7 @@ from static_instrument_selection import div_multiplier_from_np
 ROOT = "/workspace"
 REPAIRED_PRICES = "/tmp/jumbo-fixed/private/jumbo_data/prices"
 FX_DIR = os.path.join(ROOT, "private/jumbo_data/fx")
-MAPPING = os.path.join(ROOT, "private/jumbo_data/meta/mapping_appendix_c_to_pst.csv")
+MAPPING = os.path.join(ROOT, "private/jumbo_data/meta/mapping_jumbo_to_pst.csv")
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Jumbo copies of these markets were removed. Use the shipped sample instead.
@@ -86,12 +86,12 @@ def main():
     instruments = []
     skipped = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub:
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file in the source dataset",
                 )
             )
@@ -101,7 +101,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file",
                 )
             )
@@ -112,7 +112,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="fewer than %d aligned prices" % MIN_ROWS,
                 )
             )
@@ -121,7 +121,7 @@ def main():
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 source=source,
@@ -226,8 +226,8 @@ def main():
 
     summary = dict(
         strategy="Portfolio risk, jumbo portfolio",
-        enough_data_for_full_appendix_c=False,
-        appendix_c_instruments=102,
+        enough_data_for_full_jumbo=False,
+        jumbo_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
         parameters=dict(
@@ -245,7 +245,7 @@ def main():
             "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs because those jumbo copies were removed.",
             "HH uses gas_last.csv. Henry Hub mini still uses the shipped gas file.",
             "LIW is stub liw, N1U is stub n1u, NIFTY is stub nifty, and RY is stub ry.",
-            "Equal weights are used. The book handcrafted jumbo weight table is not in this repository.",
+            "Equal weights are used. The handcrafted jumbo weight table is not in this repository.",
             "EUR FX uses the jumbo eur_fx file, which runs past the shipped EUR sample.",
         ],
     )
@@ -262,7 +262,7 @@ def main():
     lines = [
         "Portfolio risk jumbo portfolio",
         "==========================",
-        "Enough for the full 102-market Appendix C book test: no.",
+        "Enough for the full 102-market jumbo test: no.",
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, equal weights, IDM %.3f (raw %.3f, cap %.1f)."
         % (f"{CAPITAL:,.0f}", RISK_TARGET * 100, idm, raw_idm, IDM_CAP),

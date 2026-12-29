@@ -13,7 +13,7 @@ Rolls are not charged.
 The S&P book is one market, so the weight is 1 and the diversification
 multiplier is 1. There is no volatility market. Capital is $1,000,000.
 
-The jumbo book uses the page 142 groups. The volatility class is 5.4%. The
+The jumbo book uses the grouped asset classes. The volatility class is 5.4%. The
 other classes, then similar groups, then instruments, share equally. The
 multiplier is 1 / sqrt(w' C w), capped at 2.5. Capital is $50,000,000.
 
@@ -40,7 +40,7 @@ sys.path.insert(0, os.path.join(ROOT, "private/trading_costs"))
 sys.path.insert(0, os.path.join(ROOT, "private/forecast_strength"))
 sys.path.insert(0, os.path.join(ROOT, "private/multiple_moving_averages"))
 
-from book_stats import MONTH, calculate_stats
+from performance_stats import MONTH, calculate_stats
 from variable_risk import (
     calculate_perc_returns,
     calculate_position_series_given_variable_risk,
@@ -306,7 +306,7 @@ def load_jumbo():
     mapping = pd.read_csv(base.MAPPING)
     items = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub or stub not in config.index:
             continue
         group = grouped.CLASS_TO_GROUP.get(config.loc[stub, "asset_class"])
@@ -323,7 +323,7 @@ def load_jumbo():
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 frame=frame,

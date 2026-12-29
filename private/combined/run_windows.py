@@ -13,7 +13,7 @@ capped at +/-20, times the variable-risk position divided by 10, then a
 10% no-trade buffer. Costs are the volatility-scaled cash cost. Rolls are
 not charged on the backtest, only in the speed limit.
 
-The jumbo book uses the page 142 groups. Similar groups, then instruments,
+The jumbo book uses the grouped asset classes. Similar groups, then instruments,
 share equally. One set of results fixes the volatility class at 5.4% and
 splits the rest across the other classes. The other set gives every asset
 class, including volatility, the same share. The multiplier is
@@ -42,7 +42,7 @@ sys.path.insert(0, os.path.join(ROOT, "private/trading_costs"))
 sys.path.insert(0, os.path.join(ROOT, "private/forecast_strength"))
 sys.path.insert(0, os.path.join(ROOT, "private/combined"))
 
-from book_stats import MONTH, calculate_stats
+from performance_stats import MONTH, calculate_stats
 from variable_risk import (
     calculate_perc_returns,
     calculate_position_series_given_variable_risk,
@@ -261,7 +261,7 @@ def load_jumbo():
     mapping = pd.read_csv(base.MAPPING)
     items = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub or stub not in config.index:
             continue
         group = grouped.CLASS_TO_GROUP.get(config.loc[stub, "asset_class"])
@@ -281,7 +281,7 @@ def load_jumbo():
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 frame=frame,

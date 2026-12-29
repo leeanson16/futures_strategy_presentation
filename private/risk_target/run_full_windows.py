@@ -1,5 +1,5 @@
 """
-Risk target on the book S&P 500, full sample windows.
+Risk target on the sample S&P 500, full sample windows.
 
 Windows are 1970-01-01 through 2022-09-30, and 2000-01-01 through
 2021-12-31. Each window is run with and without the one-month wait before
@@ -14,7 +14,7 @@ That risk is then held for the rest of the window. Capital is 100,000,
 the risk target is 20%, and the multiplier is 5. No forecast and no costs.
 
 The shipped sp500.csv is the micro series from 2019. This run uses
-sp500_book.csv, the book series from 1982-09-14 to 2022-09-30. A requested
+sp500_sample.csv, the sample series from 1982-09-14 to 2022-09-30. A requested
 1970 start therefore begins when the future exists.
 """
 
@@ -31,8 +31,8 @@ import pandas as pd
 ROOT = "/workspace"
 sys.path.insert(0, ROOT)
 
-import book_stats
-from book_stats import MONTH, calculate_perc_returns, calculate_stats
+import performance_stats
+from performance_stats import MONTH, calculate_perc_returns, calculate_stats
 from risk_target import (
     calculate_minimum_capital,
     calculate_position_series_given_fixed_risk,
@@ -40,18 +40,18 @@ from risk_target import (
 )
 
 
-def _sum_at_frequency(perc_return, at_frequency=book_stats.NATURAL):
-    # Pandas no longer accepts the book's "1M" offset. Month-end is the same bucket.
+def _sum_at_frequency(perc_return, at_frequency=performance_stats.NATURAL):
+    # Pandas no longer accepts the "1M" offset. Month-end is the same bucket.
     if at_frequency == MONTH:
         return perc_return.resample("ME").sum()
-    return book_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
+    return performance_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
 
 
-book_stats._sum_at_frequency_original = book_stats.sum_at_frequency
-book_stats.sum_at_frequency = _sum_at_frequency
+performance_stats._sum_at_frequency_original = performance_stats.sum_at_frequency
+performance_stats.sum_at_frequency = _sum_at_frequency
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_FILE = os.path.join(OUT_DIR, "sp500_book.csv")
+DATA_FILE = os.path.join(OUT_DIR, "sp500_sample.csv")
 MULTIPLIER = 5.0
 CAPITAL = 100000.0
 RISK_TARGET = 0.2
@@ -79,8 +79,8 @@ VOL_MODES = (
 )
 
 
-def stats_row(series, at_frequency=book_stats.NATURAL):
-    # The book quantile functions write NaN back into the series they are given.
+def stats_row(series, at_frequency=performance_stats.NATURAL):
+    # The quantile functions write NaN back into the series they are given.
     clean = series.copy()
     return {key: float(value) for key, value in calculate_stats(clean, at_frequency).items()}
 
@@ -194,7 +194,7 @@ def write_run(result, sample_start, sample_end, label, start_stem, start_text, f
         volatility_weight_reason="one instrument and no volatility market",
         volatility_class=vol_text,
         wait_one_month=start_stem == "one_month",
-        data_file="private/risk_target/sp500_book.csv",
+        data_file="private/risk_target/sp500_sample.csv",
         requested_start=str(sample_start.date()),
         requested_end=str(sample_end.date()),
         data_start=str(result["prices"].index.min().date()),

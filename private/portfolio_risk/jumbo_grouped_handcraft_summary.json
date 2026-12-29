@@ -1,6 +1,6 @@
 {
   "strategy": "Portfolio risk, jumbo portfolio, grouped handcrafted weights",
-  "method": "Volatility is fixed at 5.4%. The other asset classes share the rest equally, then similar groups and instruments share that class equally (book page 142)",
+  "method": "Volatility is fixed at 5.4%. The other asset classes share the rest equally, then similar groups and instruments share that class equally (book the grouped weights)",
   "groups": [
     {
       "group": "Agricultural",
@@ -178,8 +178,8 @@
       ]
     }
   ],
-  "enough_data_for_full_appendix_c": true,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": true,
+  "jumbo_instruments": 102,
   "instruments_run": 102,
   "skipped": [],
   "parameters": {

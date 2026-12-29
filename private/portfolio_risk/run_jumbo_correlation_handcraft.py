@@ -1,8 +1,8 @@
 """
-Portfolio risk on the Appendix C jumbo portfolio.
+Portfolio risk on the jumbo portfolio.
 
 Instrument weights and the diversification multiplier both come from
-portfolio_handcrafting.py, the code for book pages 141-145. Each instrument
+portfolio_handcrafting.py, portfolio_handcrafting.py. Each instrument
 is first run on its own at the risk target. The correlation of those
 sub-strategy returns is clustered into two groups, each group is given equal
 risk, and the split is repeated until every group has one or two instruments.
@@ -33,8 +33,8 @@ REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, REPO)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import book_stats
-from book_stats import MONTH, calculate_perc_returns, calculate_stats
+import performance_stats
+from performance_stats import MONTH, calculate_perc_returns, calculate_stats
 from variable_risk import calculate_position_series_given_variable_risk
 from portfolio_handcrafting import (
     cluster_correlation_matrix,
@@ -44,16 +44,16 @@ from portfolio_handcrafting import (
 from static_instrument_selection import div_multiplier_from_np
 import run_jumbo_handcraft as base
 
-# Pandas no longer accepts the book's "1M" offset. Month-end is the same bucket
+# Pandas no longer accepts the "1M" offset. Month-end is the same bucket
 # variable risk uses for its monthly Sharpe.
-def _sum_at_frequency(perc_return, at_frequency=book_stats.NATURAL):
+def _sum_at_frequency(perc_return, at_frequency=performance_stats.NATURAL):
     if at_frequency == MONTH:
         return perc_return.resample("ME").sum()
-    return book_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
+    return performance_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
 
 
-book_stats._sum_at_frequency_original = book_stats.sum_at_frequency
-book_stats.sum_at_frequency = _sum_at_frequency
+performance_stats._sum_at_frequency_original = performance_stats.sum_at_frequency
+performance_stats.sum_at_frequency = _sum_at_frequency
 
 # Same price cutoff as variable risk. The 2000 window then ends on 2021-12-31.
 base.ROOT = REPO
@@ -106,12 +106,12 @@ def load_instruments():
     instruments = []
     skipped = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub:
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file in the source dataset",
                 )
             )
@@ -121,7 +121,7 @@ def load_instruments():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file",
                 )
             )
@@ -132,7 +132,7 @@ def load_instruments():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="fewer than %d aligned prices" % base.MIN_ROWS,
                 )
             )
@@ -141,7 +141,7 @@ def load_instruments():
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 source=source,
@@ -290,16 +290,16 @@ def run_case(prepared, sleeves, skipped_load, sample_start, sample_end, label, w
     daily, monthly = stats_rows(aggregate)
     summary = dict(
         strategy="Portfolio risk, jumbo portfolio, correlation handcrafted weights",
-        method="portfolio_handcrafting.py, book pages 141-145",
-        book="jumbo appendix C",
+        method="portfolio_handcrafting.py, portfolio_handcrafting.py",
+        book="jumbo portfolio",
         weighting=(
             "Correlation of each instrument's own risk-targeted sub-strategy returns "
             "is clustered into two groups. Each group gets equal risk, and the split "
             "repeats until every group has one or two instruments. The same correlation "
             "sets the IDM, 1/sqrt(w' C w), capped at 2.5."
         ),
-        enough_data_for_full_appendix_c=len(skipped) == 0 and len(per_instrument) == 102,
-        appendix_c_instruments=102,
+        enough_data_for_full_jumbo=len(skipped) == 0 and len(per_instrument) == 102,
+        jumbo_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
         wait_one_month=wait,
@@ -334,7 +334,7 @@ def run_case(prepared, sleeves, skipped_load, sample_start, sample_end, label, w
         "============================================================",
         "Window %s through %s. Position starts %s."
         % (sample_start.date(), sample_end.date(), rule),
-        "Method: book pages 141-145, via portfolio_handcrafting.py.",
+        "Method: portfolio_handcrafting.py, via portfolio_handcrafting.py.",
         "Correlation of each instrument's own risk-targeted return sets the weights and the IDM.",
         "Volatility class weight %.4f%% (%s)."
         % (

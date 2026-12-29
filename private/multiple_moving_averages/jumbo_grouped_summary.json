@@ -1,8 +1,8 @@
 {
   "strategy": "Multiple moving averages, jumbo portfolio, grouped handcrafted weights",
   "method": "Grouped handcraft with volatility instruments fixed at 5.4%. The other asset classes share the rest equally. Each market keeps the EWMAC speeds whose book turnover is below [0.15 - cost per trade x rolls per year] / cost per trade. Equal weights and the matching FDM: 1.26, 1.19, 1.13, 1.08, 1.03, or 1.00. Cap +/-20, 10% buffer. Trading costs included, roll costs excluded from profit.",
-  "enough_data_for_full_appendix_c": true,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": true,
+  "jumbo_instruments": 102,
   "instruments_run": 102,
   "skipped": [],
   "parameters": {

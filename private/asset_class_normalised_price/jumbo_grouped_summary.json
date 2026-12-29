@@ -1,8 +1,8 @@
 {
   "strategy": "Asset-class normalised price, jumbo portfolio, grouped handcrafted weights",
   "method": "Portfolio risk grouped weights with volatility instruments fixed at 5.4%. Asset-class trend: equal mix of EWMAC speeds 2, 4, 8, 16, 32, and 64 on the cumulative average normalised price of the handcraft asset class, scaled by the instrument's own daily price volatility, FDM 1.26, 10% buffer. Profits use the adjusted price. Costs included, roll costs excluded.",
-  "enough_data_for_full_appendix_c": true,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": true,
+  "jumbo_instruments": 102,
   "instruments_run": 102,
   "skipped": [],
   "parameters": {

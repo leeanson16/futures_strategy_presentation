@@ -1,9 +1,9 @@
 """
-This is the provided example python code for the trading costs example of the book:
+This is the provided example python code for the trading costs example:
 
 This code comes with no warranty, is not guaranteed to be accurate, and there is no responsibility for any losses that may result from it’s use.
 
-Results may not match the book exactly as different data may be used
+Results may not match exactly as different data may be used
 Results may be different from the corresponding spreadsheet as methods may be slightly different
 
 """
@@ -16,7 +16,7 @@ matplotlib.use("TkAgg")
 from copy import copy
 import pandas as pd
 
-from book_stats import calculate_stats, BUSINESS_DAYS_IN_YEAR
+from performance_stats import calculate_stats, BUSINESS_DAYS_IN_YEAR
 from variable_risk import standardDeviation
 from portfolio_risk import (
     get_data_dict,

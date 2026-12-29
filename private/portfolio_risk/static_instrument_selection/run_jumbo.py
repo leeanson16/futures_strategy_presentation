@@ -28,7 +28,7 @@ import pandas as pd
 sys.path.insert(0, "/workspace")
 sys.path.insert(0, "/workspace/private/portfolio_risk")
 
-from book_stats import calculate_stats
+from performance_stats import calculate_stats
 from variable_risk import calculate_perc_returns, calculate_position_series_given_variable_risk
 from portfolio_handcrafting import correlationEstimate
 import static_instrument_selection as selector
@@ -51,26 +51,26 @@ def build_universe(mapping):
     config = pd.read_csv(CONFIG).set_index("instrument")
     names, codes = {}, {}
     for _, row in mapping.iterrows():
-        if isinstance(row.afts_stub, str) and row.afts_stub:
-            names[row.afts_stub] = row.appendix_name
-            codes[row.afts_stub] = row.market_code
+        if isinstance(row.stub, str) and row.stub:
+            names[row.stub] = row.instrument_name
+            codes[row.stub] = row.market_code
     fx_cache = {}
     rows, returns, skipped = [], {}, []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub:
-            skipped.append(dict(market_code=row.market_code, name=row.appendix_name, reason="no price file"))
+            skipped.append(dict(market_code=row.market_code, name=row.instrument_name, reason="no price file"))
             continue
         if stub not in config.index:
-            skipped.append(dict(market_code=row.market_code, name=row.appendix_name, reason="not in jumbo config"))
+            skipped.append(dict(market_code=row.market_code, name=row.instrument_name, reason="not in jumbo config"))
             continue
         path, _source = base.resolve_price_path(stub)
         if path is None:
-            skipped.append(dict(market_code=row.market_code, name=row.appendix_name, reason="no price file"))
+            skipped.append(dict(market_code=row.market_code, name=row.instrument_name, reason="no price file"))
             continue
         frame = base.read_price_csv(path)
         if len(frame[["adjusted", "underlying"]].dropna()) < base.MIN_ROWS:
-            skipped.append(dict(market_code=row.market_code, name=row.appendix_name, reason="too few prices"))
+            skipped.append(dict(market_code=row.market_code, name=row.instrument_name, reason="too few prices"))
             continue
         item = dict(currency=str(row.currency).lower(), multiplier=float(row.multiplier), frame=frame)
         risk, fx = base.instrument_risk_and_fx(item, fx_cache)
@@ -90,7 +90,7 @@ def build_universe(mapping):
         )
         perc = perc[(perc.index >= base.SAMPLE_START) & (perc.index <= base.SAMPLE_END)]
         if perc.dropna().empty:
-            skipped.append(dict(market_code=row.market_code, name=row.appendix_name, reason="no returns"))
+            skipped.append(dict(market_code=row.market_code, name=row.instrument_name, reason="no returns"))
             continue
         price = float(frame.loc[: base.SAMPLE_END, "underlying"].dropna().iloc[-1])
         fx_rate = float(fx.reindex(frame.loc[: base.SAMPLE_END].index).ffill().dropna().iloc[-1])
@@ -103,7 +103,7 @@ def build_universe(mapping):
         )
         denom = price * float(row.multiplier) * fx_rate * ann_std
         if denom <= 0 or ann_std <= 0:
-            skipped.append(dict(market_code=row.market_code, name=row.appendix_name, reason="bad cost or volatility"))
+            skipped.append(dict(market_code=row.market_code, name=row.instrument_name, reason="bad cost or volatility"))
             continue
         rows.append(
             dict(

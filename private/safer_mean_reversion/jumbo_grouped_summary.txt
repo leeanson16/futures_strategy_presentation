@@ -3,7 +3,7 @@ Safer mean reversion jumbo portfolio, grouped handcrafted weights
 Sample: 2000-01-01 through 2021-12-31.
 Volatility instruments weight 5.4%. The other asset classes share the rest equally.
 Fast mean reversion with an EWMAC 16 sign overlay and risk regime volatility attenuation. Equilibrium is an exponentially weighted average of the adjusted price with centre of mass 5. The raw forecast is 9.3 times (equilibrium minus price) divided by the daily price standard deviation. It is set to zero when its sign disagrees with EWMAC 16, multiplied by the vol attenuation, and capped at +/-20. A position that fights EWMAC 16 is closed. Times the portfolio risk position divided by 10, then a 10% no-trade buffer. Marked on the daily close. Costs included, rolls excluded.
-Enough for the full 102-market Appendix C book test: no.
+Enough for the full 102-market jumbo test: no.
 Ran 97 instruments. Skipped 5.
 Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
 

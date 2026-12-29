@@ -39,20 +39,20 @@ import pandas as pd
 ROOT = "/workspace"
 sys.path.insert(0, ROOT)
 
-import book_stats
-from book_stats import BUSINESS_DAYS_IN_YEAR, MONTH, calculate_perc_returns, calculate_stats
+import performance_stats
+from performance_stats import BUSINESS_DAYS_IN_YEAR, MONTH, calculate_perc_returns, calculate_stats
 from variable_risk import standardDeviation
 
 
-def _sum_at_frequency(perc_return, at_frequency=book_stats.NATURAL):
-    # Pandas no longer accepts the book's "1M" offset. Month-end is the same bucket.
+def _sum_at_frequency(perc_return, at_frequency=performance_stats.NATURAL):
+    # Pandas no longer accepts the "1M" offset. Month-end is the same bucket.
     if at_frequency == MONTH:
         return perc_return.resample("ME").sum()
-    return book_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
+    return performance_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
 
 
-book_stats._sum_at_frequency_original = book_stats.sum_at_frequency
-book_stats.sum_at_frequency = _sum_at_frequency
+performance_stats._sum_at_frequency_original = performance_stats.sum_at_frequency
+performance_stats.sum_at_frequency = _sum_at_frequency
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(ROOT, "private", "merged_prices", "merged")
@@ -82,8 +82,8 @@ VOL_MODES = (
 )
 
 
-def stats_row(series, at_frequency=book_stats.NATURAL):
-    # The book quantile functions write NaN back into the series they are given.
+def stats_row(series, at_frequency=performance_stats.NATURAL):
+    # The quantile functions write NaN back into the series they are given.
     clean = series.copy()
     return {key: float(value) for key, value in calculate_stats(clean, at_frequency).items()}
 

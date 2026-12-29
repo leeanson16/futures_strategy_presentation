@@ -1,8 +1,8 @@
 {
   "strategy": "Acceleration, jumbo portfolio, grouped handcrafted weights",
   "method": "Portfolio risk grouped weights with volatility instruments fixed at 5.4%. Acceleration on EWMAC fast spans 8, 16, 32, and 64, scalars 1.87, 1.91, 1.98, and 2.05. Each forecast capped at +/-20, equal weights, diversification multiplier 1.55, then capped at +/-20. Forecast times the portfolio risk position divided by 10, then a 10% buffer. Costs included, rolls excluded.",
-  "enough_data_for_full_appendix_c": false,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
   "instruments_run": 97,
   "skipped": [
     {

@@ -72,10 +72,10 @@
   "substitutes": [
     {
       "market_code": "GE",
-      "appendix_name": "Eurodollar",
+      "instrument_name": "Eurodollar",
       "currency": "USD",
       "pst_instrument": "SOFR",
-      "afts_stub": "sofr",
+      "stub": "sofr",
       "status": "copied_substitute",
       "note": "Mapped to SOFR (Eurodollar not in source dataset; SOFR is the post-LIBOR replacement series).",
       "rows": 10230,
@@ -85,10 +85,10 @@
     },
     {
       "market_code": "MYM",
-      "appendix_name": "Dow Jones industrial (micro)",
+      "instrument_name": "Dow Jones industrial (micro)",
       "currency": "USD",
       "pst_instrument": "DOW_mini",
-      "afts_stub": "dow_mini",
+      "stub": "dow_mini",
       "status": "copied_substitute",
       "note": "Mapped to DOW_mini (DOW_micro not available).",
       "rows": 6187,
@@ -98,10 +98,10 @@
     },
     {
       "market_code": "M2K",
-      "appendix_name": "Russell 2000 smallcap (micro)",
+      "instrument_name": "Russell 2000 smallcap (micro)",
       "currency": "USD",
       "pst_instrument": "RUSSELL_mini",
-      "afts_stub": "russell_mini",
+      "stub": "russell_mini",
       "status": "copied_substitute",
       "note": "Mapped to RUSSELL_mini (RUSSELL_micro not available).",
       "rows": 2653,
@@ -111,10 +111,10 @@
     },
     {
       "market_code": "RP",
-      "appendix_name": "EUR/GBP",
+      "instrument_name": "EUR/GBP",
       "currency": "GBP",
       "pst_instrument": "GBPEUR",
-      "afts_stub": "gbpeur",
+      "stub": "gbpeur",
       "status": "copied_substitute",
       "note": "Mapped to GBPEUR futures (EURGBP not available; quote is GBP per EUR).",
       "rows": 6939,
@@ -123,7 +123,7 @@
       "multiplier": 125000.0
     }
   ],
-  "afts_format": {
+  "sample_format": {
     "prices": "prices/{stub}.csv with columns index,adjusted,underlying",
     "carry": "prices/{stub}_carry.csv with columns index,PRICE,CARRY,PRICE_CONTRACT,CARRY_CONTRACT",
     "fx": "fx/{ccy}_fx.csv with columns index,price (quote is CCYUSD where available)"

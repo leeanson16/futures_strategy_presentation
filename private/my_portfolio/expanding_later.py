@@ -19,7 +19,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "private", "portfolio_risk"))
 sys.path.insert(0, os.path.join(ROOT, "private", "my_portfolio"))
 
-from book_stats import BUSINESS_DAYS_IN_YEAR, MONTH, calculate_perc_returns
+from performance_stats import BUSINESS_DAYS_IN_YEAR, MONTH, calculate_perc_returns
 from variable_risk import standardDeviation
 from buffering import apply_buffer_single_period
 from carry import calculate_smoothed_carry

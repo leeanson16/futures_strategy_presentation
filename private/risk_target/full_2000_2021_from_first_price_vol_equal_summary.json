@@ -8,7 +8,7 @@
   "volatility_weight_reason": "one instrument and no volatility market",
   "volatility_class": "volatility class not fixed",
   "wait_one_month": false,
-  "data_file": "private/risk_target/sp500_book.csv",
+  "data_file": "private/risk_target/sp500_sample.csv",
   "requested_start": "2000-01-01",
   "requested_end": "2021-12-31",
   "data_start": "1982-09-14",

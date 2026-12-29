@@ -14,7 +14,7 @@ unclipped forecast is 9.3 times (equilibrium minus the hourly price) divided
 by the daily price standard deviation. A gap of more than one contract is a
 market order and pays the full bid-ask spread. Otherwise a one-contract buy
 limit and a one-contract sell limit rest at the prices that would make the
-resulting position optimal, rounded to the tick. Commission is the chapter's
+resulting position optimal, rounded to the tick. Commission is the
 cash commission. The spread is in the fill price. Roll costs are not charged.
 
 Weights are the portfolio risk grouped handcraft on the markets that actually
@@ -40,7 +40,7 @@ sys.path.insert(0, "/workspace/private/portfolio_risk")
 
 import trading_costs
 import mean_reversion
-from book_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
+from performance_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
 from variable_risk import (
     calculate_perc_returns,
     calculate_position_series_given_variable_risk,
@@ -138,7 +138,7 @@ mean_reversion.fill_limit_order = _count_limit
 
 
 def _fill_list_of_orders(list_of_orders, fill_date, current_price, bid_ask_spread):
-    # The chapter raises if a buy limit and a sell limit both fill. At this
+    # The example raises if a buy limit and a sell limit both fill. At this
     # capital the one-contract price gap is smaller than the tick, so the two
     # limits round to the same price and the touch prints there. Those two
     # fills net to zero, so the position is left unchanged.
@@ -227,7 +227,7 @@ def main():
         path, source = base.resolve_price_path(stub)
         frame = base.read_price_csv(path)
         mapping = pd.read_csv(base.MAPPING)
-        mapped = mapping[mapping.afts_stub == stub].iloc[0]
+        mapped = mapping[mapping.stub == stub].iloc[0]
         item = dict(
             stub=stub,
             market_code=row.market_code,
@@ -427,13 +427,13 @@ def main():
             "centre of mass 5, forecast scalar 9.3, and a gap of more than one contract is a "
             "market order that pays the full bid-ask spread. Smaller gaps rest one-contract "
             "limits. When the tick is wider than that one-contract gap, both limits round to "
-            "the same price and a print there is left unfilled. Commission is the chapter cash "
+            "the same price and a print there is left unfilled. Commission is the example cash "
             "commission. Rolls are not charged. "
             "Grouped handcraft weights are rebuilt on the markets that trade. No volatility "
             "market has hourly data, so the 5.4% volatility weight is not used."
         ),
-        enough_data_for_full_appendix_c=False,
-        appendix_c_instruments=102,
+        enough_data_for_full_jumbo=False,
+        jumbo_instruments=102,
         screened_instruments=int(len(screen)),
         passed_turnover_screen=int((screen.max_turnover >= TURNOVER_FLOOR).sum()),
         instruments_run=len(per_instrument),
@@ -454,7 +454,7 @@ def main():
             turnover_floor=TURNOVER_FLOOR,
             sample_start=str(SAMPLE_START.date()),
             sample_end=str(base.SAMPLE_END.date()),
-            costs="bid-ask spread inside the fill; chapter cash commission; no roll costs",
+            costs="bid-ask spread inside the fill; cash commission; no roll costs",
             market_fills=FILL_COUNTS["market"],
             limit_fills=FILL_COUNTS["limit"],
             market_contracts=FILL_COUNTS["market_contracts"],

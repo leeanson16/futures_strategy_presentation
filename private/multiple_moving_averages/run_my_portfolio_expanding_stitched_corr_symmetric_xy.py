@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.join(ROOT, "private", "forecast_strength"))
 sys.path.insert(0, os.path.join(ROOT, "private", "my_portfolio"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from book_stats import BUSINESS_DAYS_IN_YEAR, MONTH
+from performance_stats import BUSINESS_DAYS_IN_YEAR, MONTH
 from trading_costs import ewmac
 import expanding_corr
 import run_jumbo_handcraft as base

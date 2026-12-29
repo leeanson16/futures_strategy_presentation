@@ -1,8 +1,8 @@
 """
-Risk target on the book S&P 500, with expanding calendar-year windows.
+Risk target on the sample S&P 500, with expanding calendar-year windows.
 
 Two sample windows are used: 1970-01-01 through 2022-09-30, and
-2000-01-01 through 2021-12-31. The book file starts on 1982-09-14, so a
+2000-01-01 through 2021-12-31. The sample file starts on 1982-09-14, so a
 1970 start begins when the future exists. The first in-sample year starts
 only after at least one year of prices, and only on a complete calendar
 year. Each in-sample window and each out-of-sample year is a complete
@@ -22,7 +22,7 @@ unfixed, are the same book. Both labels are written because the request
 asks for both.
 
 The shipped sp500.csv is the micro series from 2019. This run uses
-sp500_book.csv, the book series from 1982-09-14 to 2022-09-30.
+sp500_sample.csv, the sample series from 1982-09-14 to 2022-09-30.
 """
 
 import json
@@ -38,26 +38,26 @@ import pandas as pd
 ROOT = "/workspace"
 sys.path.insert(0, ROOT)
 
-import book_stats
-from book_stats import MONTH, calculate_perc_returns, calculate_stats
+import performance_stats
+from performance_stats import MONTH, calculate_perc_returns, calculate_stats
 from risk_target import (
     calculate_position_series_given_fixed_risk,
     calculate_standard_deviation_for_risk_targeting,
 )
 
 
-def _sum_at_frequency(perc_return, at_frequency=book_stats.NATURAL):
-    # Pandas no longer accepts the book's "1M" offset. Month-end is the same bucket.
+def _sum_at_frequency(perc_return, at_frequency=performance_stats.NATURAL):
+    # Pandas no longer accepts the "1M" offset. Month-end is the same bucket.
     if at_frequency == MONTH:
         return perc_return.resample("ME").sum()
-    return book_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
+    return performance_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
 
 
-book_stats._sum_at_frequency_original = book_stats.sum_at_frequency
-book_stats.sum_at_frequency = _sum_at_frequency
+performance_stats._sum_at_frequency_original = performance_stats.sum_at_frequency
+performance_stats.sum_at_frequency = _sum_at_frequency
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
-DATA_FILE = os.path.join(OUT_DIR, "sp500_book.csv")
+DATA_FILE = os.path.join(OUT_DIR, "sp500_sample.csv")
 MULTIPLIER = 5.0
 CAPITAL = 100000.0
 RISK_TARGET = 0.2
@@ -81,7 +81,7 @@ VOL_MODES = (
 )
 
 
-def stats_row(series, at_frequency=book_stats.NATURAL):
+def stats_row(series, at_frequency=performance_stats.NATURAL):
     return {key: float(value) for key, value in calculate_stats(series, at_frequency).items()}
 
 
@@ -223,7 +223,7 @@ def write_run(data, sample_start, sample_end, label, fix_volatility, vol_stem, v
             "average of the out-of-sample window stats. Every fitted parameter is "
             "measured on in-sample prices only."
         ),
-        data_file="private/risk_target/sp500_book.csv",
+        data_file="private/risk_target/sp500_sample.csv",
         instrument="sp500",
         snp_only=True,
         fix_volatility_class=fix_volatility,
@@ -253,7 +253,7 @@ def write_run(data, sample_start, sample_end, label, fix_volatility, vol_stem, v
         "Risk target, expanding calendar years, %s" % vol_text,
         "==========================================",
         "Requested window: %s through %s." % (sample_start.date(), sample_end.date()),
-        "Book S&P 500. Data %s -> %s." % (prices.index.min().date(), prices.index.max().date()),
+        "Sample S&P 500. Data %s -> %s." % (prices.index.min().date(), prices.index.max().date()),
         "One instrument. The 5.4% volatility-class weight is not used.",
         "First in-sample year starts only after one year of prices, on %s."
         % warmup_end.date(),

@@ -1,9 +1,9 @@
 """
-This is the provided example python code for the portfolio risk example of the book:
+This is the provided example python code for the portfolio risk example:
 
 This code comes with no warranty, is not guaranteed to be accurate, and there is no responsibility for any losses that may result from it’s use.
 
-Results may not match the book exactly as different data may be used
+Results may not match exactly as different data may be used
 Results may be different from the corresponding spreadsheet as methods may be slightly different
 
 """
@@ -16,7 +16,7 @@ matplotlib.use("TkAgg")
 import pandas as pd
 import numpy as np
 
-from book_stats import pd_readcsv, calculate_stats, MONTH
+from performance_stats import pd_readcsv, calculate_stats, MONTH
 from variable_risk import (
     standardDeviation,
     calculate_position_series_given_variable_risk,

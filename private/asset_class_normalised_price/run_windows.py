@@ -11,7 +11,7 @@ and capped at +/-20. The position is that forecast times the variable-risk
 position, divided by 10, then a 10% no-trade buffer. Profits use the
 adjusted futures price.
 
-The book uses the page 142 groups. One set of results fixes the volatility
+The book uses the grouped asset classes. One set of results fixes the volatility
 class at 5.4%. The other gives every asset class the same share. The
 multiplier is capped at 2.5. Capital is $50,000,000.
 
@@ -37,7 +37,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from trading_costs import ewmac
 from normalised_price import calculate_normalised_price
 from asset_class_normalised_price import get_normalised_price_for_asset_class
-import window_book
+import window_loop
 
 FAST_SPANS = [2, 4, 8, 16, 32, 64]
 FORECAST_SCALAR = {64: 1.91, 32: 2.79, 16: 4.1, 8: 5.95, 4: 8.53, 2: 12.1}
@@ -84,13 +84,13 @@ def attach_forecasts(prepared):
 
 def position_for(average, item):
     optimal = (item["forecast"] * average / 10).reindex(average.index)
-    return window_book.buffer_position(optimal, average)
+    return window_loop.buffer_position(optimal, average)
 
 
 def main():
-    prepared = window_book.load_book(require_carry=True)
+    prepared = window_loop.load_book(require_carry=True)
     attach_forecasts(prepared)
-    window_book.run_books(
+    window_loop.run_books(
         prepared,
         position_for,
         "Asset-class normalised price, jumbo portfolio, grouped handcraft",

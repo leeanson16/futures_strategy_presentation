@@ -1,10 +1,10 @@
 """
-Portfolio risk on the Appendix C jumbo portfolio.
+Portfolio risk on the jumbo portfolio.
 
 The top handcraft split gives volatility 5.4% of instrument weight. The other
 six asset classes share the remaining weight equally: agricultural, bonds and
-interest rates, equity, FX, metals, and energies. Inside an asset class, page 142
-is applied directly: similar
+interest rates, equity, FX, metals, and energies. Inside an asset class, the grouped weights
+are applied directly: similar
 instruments form a group, each of those groups gets an equal share of the
 asset-class weight, and each instrument gets an equal share of its group.
 Equity sectors sit in the equity group. The instrument diversification
@@ -29,19 +29,19 @@ import pandas as pd
 sys.path.insert(0, "/workspace")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-import book_stats
-from book_stats import calculate_stats, MONTH
+import performance_stats
+from performance_stats import calculate_stats, MONTH
 
 
-def _sum_at_frequency(perc_return, at_frequency=book_stats.NATURAL):
-    # Pandas no longer accepts the book's "1M" offset. Month-end is the same bucket.
+def _sum_at_frequency(perc_return, at_frequency=performance_stats.NATURAL):
+    # Pandas no longer accepts the "1M" offset. Month-end is the same bucket.
     if at_frequency == MONTH:
         return perc_return.resample("ME").sum()
-    return book_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
+    return performance_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
 
 
-book_stats._sum_at_frequency_original = book_stats.sum_at_frequency
-book_stats.sum_at_frequency = _sum_at_frequency
+performance_stats._sum_at_frequency_original = performance_stats.sum_at_frequency
+performance_stats.sum_at_frequency = _sum_at_frequency
 from variable_risk import (
     calculate_perc_returns,
     calculate_position_series_given_variable_risk,
@@ -83,7 +83,7 @@ CLASS_TO_GROUP = {
 }
 
 
-# Similar groups inside each asset class. Page 142 gives every group in an
+# Similar groups inside each asset class. The grouped weights gives every group in an
 # asset class the same share of that class, then splits a group equally
 # across its instruments.
 SIMILAR_GROUPS = {
@@ -145,12 +145,12 @@ def main():
     instruments = []
     skipped = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub:
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file in the source dataset",
                 )
             )
@@ -160,7 +160,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no suggested asset group for %s" % asset_class.get(stub),
                 )
             )
@@ -170,7 +170,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file",
                 )
             )
@@ -181,7 +181,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="fewer than %d aligned prices" % base.MIN_ROWS,
                 )
             )
@@ -190,7 +190,7 @@ def main():
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 source=source,
@@ -383,10 +383,10 @@ def main():
 
     summary = dict(
         strategy="Portfolio risk, jumbo portfolio, grouped handcrafted weights",
-        method="Volatility is fixed at 5.4%. The other asset classes share the rest equally, then similar groups and instruments share that class equally (book page 142)",
+        method="Volatility is fixed at 5.4%. The other asset classes share the rest equally, then similar groups and instruments share that class equally (book the grouped weights)",
         groups=group_rows,
-        enough_data_for_full_appendix_c=len(skipped) == 0 and len(per_instrument) == 102,
-        appendix_c_instruments=102,
+        enough_data_for_full_jumbo=len(skipped) == 0 and len(per_instrument) == 102,
+        jumbo_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
         parameters=dict(
@@ -437,7 +437,7 @@ def main():
         "An instrument is added once it has one calendar month of prices.",
         "Top split: volatility 5.4%. Agricultural, bonds and interest rates, equity, FX, metals, and energies share the rest equally.",
         "Inside each asset class: similar groups share that class equally, and instruments share their group equally.",
-        "Enough for the full 102-market Appendix C book test: %s."
+        "Enough for the full 102-market jumbo test: %s."
         % ("yes" if len(skipped) == 0 and len(per_instrument) == 102 else "no"),
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."

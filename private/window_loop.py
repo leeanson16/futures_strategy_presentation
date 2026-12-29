@@ -11,7 +11,7 @@ import os
 import numpy as np
 import pandas as pd
 
-from book_stats import MONTH, calculate_stats
+from performance_stats import MONTH, calculate_stats
 from variable_risk import (
     calculate_perc_returns,
     calculate_position_series_given_variable_risk,
@@ -150,7 +150,7 @@ def load_book(require_carry):
     mapping = pd.read_csv(base.MAPPING)
     items = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub or stub not in config.index:
             continue
         group = grouped.CLASS_TO_GROUP.get(config.loc[stub, "asset_class"])
@@ -170,7 +170,7 @@ def load_book(require_carry):
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 frame=frame,

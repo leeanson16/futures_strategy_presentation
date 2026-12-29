@@ -34,7 +34,7 @@ sys.path.insert(0, "/workspace")
 sys.path.insert(0, "/workspace/private/portfolio_risk")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from book_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
+from performance_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
 from variable_risk import calculate_perc_returns, calculate_position_series_given_variable_risk
 from static_instrument_selection import div_multiplier_from_np
 from trading_costs import calculate_perc_returns_with_costs
@@ -155,12 +155,12 @@ def main():
     instruments = []
     skipped = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub:
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file in the source dataset",
                 )
             )
@@ -170,7 +170,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no suggested asset group for %s" % asset_class.get(stub),
                 )
             )
@@ -180,7 +180,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file",
                 )
             )
@@ -193,7 +193,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="fewer than %d aligned prices" % base.MIN_ROWS,
                 )
             )
@@ -202,7 +202,7 @@ def main():
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 source=source,
@@ -425,8 +425,8 @@ def main():
     summary = dict(
         strategy="Multiple moving averages, jumbo portfolio, grouped handcrafted weights",
         method="Grouped handcraft with volatility instruments fixed at 5.4%. The other asset classes share the rest equally. Each market keeps the EWMAC speeds whose book turnover is below [0.15 - cost per trade x rolls per year] / cost per trade. Equal weights and the matching FDM: 1.26, 1.19, 1.13, 1.08, 1.03, or 1.00. Cap +/-20, 10% buffer. Trading costs included, roll costs excluded from profit.",
-        enough_data_for_full_appendix_c=len(per_instrument) == 102 and len(skipped) == 0,
-        appendix_c_instruments=102,
+        enough_data_for_full_jumbo=len(per_instrument) == 102 and len(skipped) == 0,
+        jumbo_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
         parameters=dict(
@@ -475,7 +475,7 @@ def main():
         "Volatility instruments weight %.1f%%. The other asset classes share the rest equally."
         % (group_shares.get(base.VOLATILITY_GROUP, 0.0) * 100),
         "Each market keeps EWMAC speeds whose book turnover is below the 0.15 cost budget after rolls. Weights are equal. FDM is 1.26, 1.19, 1.13, 1.08, 1.03, or 1.00 for six down to one speed. Cap +/-20, then a 10% no-trade buffer. Trading costs included. Roll costs are not in the profit.",
-        "Enough for the full 102-market Appendix C book test: %s."
+        "Enough for the full 102-market jumbo test: %s."
         % ("yes" if len(per_instrument) == 102 and len(skipped) == 0 else "no"),
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Speeds kept: six %d, five %d, four %d, three %d, two %d, one %d, none %d."

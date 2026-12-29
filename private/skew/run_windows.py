@@ -7,7 +7,7 @@ Each forecast is capped at +/-20. The three are averaged, multiplied by
 1.26, and capped again. The position is that forecast times the
 variable-risk position, divided by 10, then a 10% no-trade buffer.
 
-The book uses the page 142 groups. One set of results fixes the volatility
+The book uses the grouped asset classes. One set of results fixes the volatility
 class at 5.4%. The other gives every asset class the same share. The
 multiplier is capped at 2.5. Capital is $50,000,000.
 
@@ -31,7 +31,7 @@ sys.path.insert(0, os.path.join(ROOT, "private/portfolio_risk"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from skew import calculate_forecast_for_skew
-import window_book
+import window_loop
 
 SKEWS = [(60, 33.3), (120, 37.2), (240, 39.2)]
 FORECAST_DIVERSIFICATION_MULTIPLIER = 1.26
@@ -59,14 +59,14 @@ def skew_forecast(adjusted_price, risk):
 
 def position_for(average, item):
     optimal = (item["forecast"] * average / 10).reindex(average.index)
-    return window_book.buffer_position(optimal, average)
+    return window_loop.buffer_position(optimal, average)
 
 
 def main():
-    prepared = window_book.load_book(require_carry=False)
+    prepared = window_loop.load_book(require_carry=False)
     for item in prepared:
         item["forecast"] = skew_forecast(item["frame"]["adjusted"], item["risk"])
-    window_book.run_books(
+    window_loop.run_books(
         prepared,
         position_for,
         "Skew, jumbo portfolio, grouped handcraft",

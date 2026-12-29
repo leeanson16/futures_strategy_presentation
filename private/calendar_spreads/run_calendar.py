@@ -1,5 +1,5 @@
 """
-Calendar spreads, the chapter's VIX calendar trades, through 2021-12-31.
+Calendar spreads, the VIX calendar trades, through 2021-12-31.
 
 Calendar spreads builds two relative-value instruments from the first three VIX
 tenors. VIX123 is short one second month, long 0.5 of the front month, and
@@ -39,7 +39,7 @@ sys.path.insert(0, "/workspace/private/portfolio_risk")
 
 import trading_costs
 import spread_carry
-from book_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
+from performance_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
 from variable_risk import (
     calculate_perc_returns,
     calculate_position_series_given_variable_risk,

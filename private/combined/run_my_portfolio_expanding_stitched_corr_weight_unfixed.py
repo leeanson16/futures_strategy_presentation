@@ -65,7 +65,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "private", "portfolio_risk"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from book_stats import MONTH
+from performance_stats import MONTH
 from portfolio_handcrafting import correlationEstimate, handcraftPortfolio
 from static_instrument_selection import div_multiplier_from_np
 import run_jumbo_expanding_stitched_latest as jumbo

@@ -6,7 +6,7 @@ smoothed over 90 days. The forecast is that series minus the median of the
 same group, times 50, capped at +/-20. The position is the forecast times
 the variable-risk position, divided by 10, then a 10% no-trade buffer.
 
-The book uses the page 142 groups. One set of results fixes the volatility
+The book uses the grouped asset classes. One set of results fixes the volatility
 class at 5.4%. The other gives every asset class the same share. The
 multiplier is capped at 2.5. Capital is $50,000,000.
 
@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.join(ROOT, "private/portfolio_risk"))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from carry import calculate_smoothed_carry
-import window_book
+import window_loop
 
 CARRY_SPAN = 90
 RELATIVE_CARRY_SCALAR = 50.0
@@ -61,13 +61,13 @@ def attach_forecasts(prepared):
 
 def position_for(average, item):
     optimal = (item["forecast"] * average / 10).reindex(average.index)
-    return window_book.buffer_position(optimal, average)
+    return window_loop.buffer_position(optimal, average)
 
 
 def main():
-    prepared = window_book.load_book(require_carry=True)
+    prepared = window_loop.load_book(require_carry=True)
     attach_forecasts(prepared)
-    window_book.run_books(
+    window_loop.run_books(
         prepared,
         position_for,
         "Asset-class carry, jumbo portfolio, grouped handcraft",

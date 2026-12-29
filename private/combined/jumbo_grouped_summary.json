@@ -1,8 +1,8 @@
 {
   "strategy": "Combined, jumbo portfolio, grouped handcrafted weights",
   "method": "Portfolio risk grouped weights with volatility instruments fixed at 5.4%, then an equal mix of carry smoothed over 5, 20, 60, and 120 days and EWMAC(16, 64), EWMAC(32, 128), and EWMAC(64, 256), scaled by an FDM of 1.29, with a 10% no-trade buffer. Costs included, rolls excluded.",
-  "enough_data_for_full_appendix_c": false,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
   "instruments_run": 97,
   "skipped": [
     {

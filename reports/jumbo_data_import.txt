@@ -1,4 +1,4 @@
-Jumbo Appendix C data copy
+Jumbo jumbo data copy
 ==========================
 
 Source: leeanson16/futures_trading_strategies  data/futures/

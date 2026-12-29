@@ -1,8 +1,8 @@
 {
   "strategy": "Forecast strength, jumbo portfolio, grouped handcrafted weights",
   "method": "Portfolio risk grouped weights with volatility fixed at 5.4%, then scaled by a capped EWMAC(64, 256) forecast (forecast * position / 10). Costs included, rolls excluded.",
-  "enough_data_for_full_appendix_c": false,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
   "instruments_run": 97,
   "skipped": [
     {

@@ -1,7 +1,7 @@
 """
-Portfolio risk on the Appendix C jumbo portfolio, with handcrafted weights.
+Portfolio risk on the jumbo portfolio, with handcrafted weights.
 
-Handcrafting follows portfolio_handcrafting.py, the code for book pages 141-145:
+Handcrafting follows portfolio_handcrafting.py, portfolio_handcrafting.py:
 cluster the correlation of instrument sub-strategy returns into two groups,
 give each group equal risk, and repeat until every group has one or two
 instruments. The instrument diversification multiplier is 1 / sqrt(w' C w),
@@ -22,7 +22,7 @@ matplotlib.use("Agg")
 import numpy as np
 import pandas as pd
 
-from book_stats import calculate_stats
+from performance_stats import calculate_stats
 from variable_risk import (
     calculate_perc_returns,
     calculate_position_series_given_variable_risk,
@@ -38,7 +38,7 @@ from static_instrument_selection import div_multiplier_from_np
 ROOT = "/workspace"
 JUMBO_PRICES = os.path.join(ROOT, "private/jumbo_data/prices")
 FX_DIR = os.path.join(ROOT, "private/jumbo_data/fx")
-MAPPING = os.path.join(ROOT, "private/jumbo_data/meta/mapping_appendix_c_to_pst.csv")
+MAPPING = os.path.join(ROOT, "private/jumbo_data/meta/mapping_jumbo_to_pst.csv")
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # Jumbo copies of these markets were removed or truncated. Use the shipped sample.
@@ -177,12 +177,12 @@ def main():
     instruments = []
     skipped = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub:
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file in the source dataset",
                 )
             )
@@ -192,7 +192,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file",
                 )
             )
@@ -203,7 +203,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="fewer than %d aligned prices" % MIN_ROWS,
                 )
             )
@@ -212,7 +212,7 @@ def main():
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 source=source,
@@ -351,9 +351,9 @@ def main():
 
     summary = dict(
         strategy="Portfolio risk, jumbo portfolio, handcrafted weights",
-        method="portfolio_handcrafting.py, book pages 141-145",
-        enough_data_for_full_appendix_c=len(skipped) == 0 and len(per_instrument) == 102,
-        appendix_c_instruments=102,
+        method="portfolio_handcrafting.py, portfolio_handcrafting.py",
+        enough_data_for_full_jumbo=len(skipped) == 0 and len(per_instrument) == 102,
+        jumbo_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
         parameters=dict(
@@ -400,10 +400,10 @@ def main():
     lines = [
         "Portfolio risk jumbo portfolio, handcrafted weights",
         "==============================================",
-        "Method: book pages 141-145, via portfolio_handcrafting.py.",
+        "Method: portfolio_handcrafting.py, via portfolio_handcrafting.py.",
         "Sample: 1970-01-01 through 2022-12-31.",
         "An instrument is added once it has one calendar month of prices.",
-        "Enough for the full 102-market Appendix C book test: %s."
+        "Enough for the full 102-market jumbo test: %s."
         % ("yes" if len(skipped) == 0 and len(per_instrument) == 102 else "no"),
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, handcrafted weights (sum %.6f), IDM %.3f (raw %.3f, cap %.1f)."

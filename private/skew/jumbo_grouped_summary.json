@@ -1,8 +1,8 @@
 {
   "strategy": "Skew, jumbo portfolio, grouped handcrafted weights",
   "method": "Portfolio risk grouped weights with volatility instruments fixed at 5.4%. Skew horizons 60, 120, and 240, scalars 33.3, 37.2, and 39.2. Each forecast capped at +/-20, equal weights, diversification multiplier 1.26, then capped at +/-20. Forecast times the portfolio risk position divided by 10, then a 10% buffer. Costs included, rolls excluded.",
-  "enough_data_for_full_appendix_c": false,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
   "instruments_run": 97,
   "skipped": [
     {

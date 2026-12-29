@@ -1,9 +1,9 @@
 """
-This is the provided example python code for the static instrument selection outlined for portfolio risk in the book:
+This is the provided example python code for the static instrument selection outlined for portfolio risk :
 
 This code comes with no warranty, is not guaranteed to be accurate, and there is no responsibility for any losses that may result from it’s use.
 
-Results may not match the book exactly as different data may be used
+Results may not match exactly as different data may be used
 Results may be different from the corresponding spreadsheet as methods may be slightly different
 
 """

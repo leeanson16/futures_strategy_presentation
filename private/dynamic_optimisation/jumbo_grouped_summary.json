@@ -1,8 +1,8 @@
 {
   "strategy": "Asset-class carry-five, jumbo portfolio, grouped handcrafted weights",
   "method": "Portfolio risk grouped weights with volatility instruments fixed at 5.4%. Unrounded book is EWMAC 16, 32, and 64, equal weight, FDM 1.03, cap +/-20, times the portfolio risk position divided by 10. Dynamic optimisation adds one contract at a time to minimise tracking error plus 50 times trade cost, then applies a 1% tracking-error buffer. Costs included, rolls excluded.",
-  "enough_data_for_full_appendix_c": false,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
   "instruments_run": 97,
   "skipped": [
     {

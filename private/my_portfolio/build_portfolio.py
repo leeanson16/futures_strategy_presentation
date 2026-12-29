@@ -10,7 +10,7 @@ import pandas as pd
 
 ROOT = "/workspace"
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
-MAPPING = os.path.join(ROOT, "private/jumbo_data/meta/mapping_appendix_c_to_pst.csv")
+MAPPING = os.path.join(ROOT, "private/jumbo_data/meta/mapping_jumbo_to_pst.csv")
 MANIFEST = os.path.join(ROOT, "private/market_data/manifest.csv")
 
 ADDED = [
@@ -35,10 +35,10 @@ def main():
     for row in jumbo.itertuples(index=False):
         rows.append(
             dict(
-                instrument=row.afts_stub,
+                instrument=row.stub,
                 pst_instrument=row.pst_instrument,
                 symbol=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 source="jumbo",
                 price_dir="private/jumbo_data/prices",
             )

@@ -24,8 +24,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, HERE)
 
-import book_stats
-from book_stats import calculate_stats, MONTH
+import performance_stats
+from performance_stats import calculate_stats, MONTH
 from portfolio_risk import (
     aggregate_returns,
     calculate_perc_returns_for_dict,
@@ -38,15 +38,15 @@ from portfolio_risk import (
 )
 
 
-def _sum_at_frequency(perc_return, at_frequency=book_stats.NATURAL):
-    # Pandas no longer accepts the book's "1M" offset. Month-end is the same bucket.
+def _sum_at_frequency(perc_return, at_frequency=performance_stats.NATURAL):
+    # Pandas no longer accepts the "1M" offset. Month-end is the same bucket.
     if at_frequency == MONTH:
         return perc_return.resample("ME").sum()
-    return book_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
+    return performance_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
 
 
-book_stats._sum_at_frequency_original = book_stats.sum_at_frequency
-book_stats.sum_at_frequency = _sum_at_frequency
+performance_stats._sum_at_frequency_original = performance_stats.sum_at_frequency
+performance_stats.sum_at_frequency = _sum_at_frequency
 
 SAMPLE_START = pd.Timestamp("1970-01-01")
 SAMPLE_END = pd.Timestamp("2022-12-31")
@@ -111,7 +111,7 @@ def main():
             end=str(series.index.max().date()),
         )
     summary = dict(
-        strategy="Portfolio risk, original chapter example",
+        strategy="Portfolio risk, original example",
         method=(
             "Portfolio risk variable-risk portfolio. Half S&P 500, half US 10-year, "
             "IDM 1.5, capital 1,000,000, risk target 20%. No volatility instrument, "
@@ -157,7 +157,7 @@ def main():
     frame.to_csv(os.path.join(HERE, "returns_and_positions.csv"))
 
     lines = [
-        "Portfolio risk, original chapter example",
+        "Portfolio risk, original example",
         "====================================",
         "Requested window: 1970-01-01 through 2022-12-31.",
         "Instruments: S&P 500 50%, US 10-year 50%. IDM 1.5. Capital $1,000,000. Risk target 20%.",
@@ -176,7 +176,7 @@ def main():
     for key, value in flat(natural).items():
         lines.append("  %s: %.6f" % (key, value))
     lines.append("")
-    lines.append("Portfolio stats (monthly, the book method):")
+    lines.append("Portfolio stats (monthly, the monthly method):")
     for key, value in flat(monthly).items():
         lines.append("  %s: %.6f" % (key, value))
     text = "\n".join(lines) + "\n"

@@ -1,7 +1,7 @@
 Portfolio risk, jumbo portfolio, correlation handcrafted weights
 ============================================================
 Window 2000-01-01 through 2021-12-31. Position starts when the volatility estimate exists.
-Method: book pages 141-145, via portfolio_handcrafting.py.
+Method: portfolio_handcrafting.py, via portfolio_handcrafting.py.
 Correlation of each instrument's own risk-targeted return sets the weights and the IDM.
 Volatility class weight 3.1250% (vix 1.5625%, v2x 1.5625%).
 IDM 2.500 (raw 3.153, cap 2.5). Ran 102 instruments. Skipped 0. Capital 50,000,000.

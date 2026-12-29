@@ -1,7 +1,7 @@
-Jumbo vs shipped AFTS data — range & value consistency
+Jumbo vs shipped sample data — range & value consistency
 ============================================================
 
-Shipped = CSVs at repo root from AFTS download
+Shipped = CSVs at repo root from sample download
 Jumbo   = private/jumbo_data copied from futures_trading_strategies
 
 1) Overlapping instruments (price series)
@@ -103,5 +103,5 @@ vix3  vs  jumbo:vix  [related/substitute]
   FX eur: exact 100.0%, jumbo extends to 2024-03-29
 
   Date ranges: jumbo series generally cover the shipped window and often extend later (into 2023–2024).
-  Values: underlying/raw prices largely match on overlap for shared contracts; adjusted prices can diverge because roll-adjustment history differs between AFTS sample CSVs and the pysystemtrade dump.
+  Values: underlying/raw prices largely match on overlap for shared contracts; adjusted prices can diverge because roll-adjustment history differs between shipped sample CSVs and the pysystemtrade dump.
   Related (not exact) pairs: sp500 vs sp500_micro, gas vs gas_*, vix1/2/3 vs vix — different contracts; ranges/values are not expected to match.

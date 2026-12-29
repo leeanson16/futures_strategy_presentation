@@ -1,8 +1,8 @@
 {
   "strategy": "Portfolio risk, jumbo portfolio, handcrafted weights",
-  "method": "portfolio_handcrafting.py, book pages 141-145",
-  "enough_data_for_full_appendix_c": true,
-  "appendix_c_instruments": 102,
+  "method": "portfolio_handcrafting.py, portfolio_handcrafting.py",
+  "enough_data_for_full_jumbo": true,
+  "jumbo_instruments": 102,
   "instruments_run": 102,
   "skipped": [],
   "parameters": {

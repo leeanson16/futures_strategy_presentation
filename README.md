@@ -33,9 +33,9 @@ Presentation copy of the futures strategies kept from the systematic trading sys
 | --- | --- |
 | `private/<strategy name>/` | Code and saved results for the kept strategies |
 | `private/my_portfolio`, `private/jumbo_data`, `private/market_data`, `private/merged_prices` | Prices, costs, and portfolio inputs used by those runs |
-| Book example modules named for each kept strategy, plus `correlation_estimate.py` | Code still required by the kept strategies |
-| `*.csv` | Sample market and carry files loaded by the book examples |
-| `spreadsheets/` | Book spreadsheets for the kept strategies |
+| Example modules named for each kept strategy, plus `correlation_estimate.py` | Code still required by the kept strategies |
+| `*.csv` | Sample market and carry files loaded by the example modules |
+| `spreadsheets/` | Spreadsheets for the kept strategies |
 | `reports/` | Instrument, cost, and liquidity report snapshots |
 
 ## Requirements
@@ -51,6 +51,5 @@ pip install pandas numpy matplotlib scipy
 
 ## Provenance
 
-- Code + CSV data mirrored from the AFTS companion files
+- Code and CSV data are included with the example modules
 - Spreadsheets exported from the strategy Google Sheets
-- Live report pages remain available at [github.com/robcarver17/reports](https://github.com/robcarver17/reports)

@@ -1,5 +1,5 @@
 """
-Multiple moving averages in-sample risk-target search on the Appendix C jumbo portfolio.
+Multiple moving averages in-sample risk-target search on the jumbo portfolio.
 
 For each expanding in-sample window, the Multiple moving averages book is scored at risk
 targets of 10%, 15%, 20%, 25%, and 30%. Multiple moving averages keeps the EWMAC speeds
@@ -54,7 +54,7 @@ _spec = importlib.util.spec_from_file_location(
 )
 strat9 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(strat9)
-from book_stats import calculate_perc_returns
+from performance_stats import calculate_perc_returns
 import run_jumbo_handcraft as base
 
 RISK_TARGETS = (0.10, 0.15, 0.20, 0.25, 0.30)

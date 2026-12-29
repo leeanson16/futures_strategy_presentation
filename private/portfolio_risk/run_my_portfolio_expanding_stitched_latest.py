@@ -41,7 +41,7 @@ ROOT = "/workspace"
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from book_stats import MONTH
+from performance_stats import MONTH
 import run_jumbo_expanding_stitched_latest as jumbo
 import run_jumbo_handcraft as base
 

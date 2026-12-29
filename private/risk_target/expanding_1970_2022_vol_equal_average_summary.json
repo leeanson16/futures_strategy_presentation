@@ -1,7 +1,7 @@
 {
   "strategy": "Risk target, S&P 500 only, expanding calendar years",
   "method": "In-sample risk is the risk target estimate from the last 30 percentage changes on or before the in-sample end. That fixed risk sizes the following calendar year. The in-sample window expands by one year after each out-of-sample year. Reported figures are the equal-weight average of the out-of-sample window stats. Every fitted parameter is measured on in-sample prices only.",
-  "data_file": "private/risk_target/sp500_book.csv",
+  "data_file": "private/risk_target/sp500_sample.csv",
   "instrument": "sp500",
   "snp_only": true,
   "fix_volatility_class": false,

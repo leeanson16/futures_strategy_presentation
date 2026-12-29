@@ -1,4 +1,4 @@
-market_code,appendix_name,currency,pst_instrument,afts_stub,status,note,rows,start,end,multiplier
+market_code,instrument_name,currency,pst_instrument,stub,status,note,rows,start,end,multiplier
 ZT,2-year US,USD,US2,us2,copied,,9342,1990-08-28,2026-12-16,2000.0
 Z3N,3-year US,USD,US3,us3,copied,,1588,2020-08-27,2026-12-18,2000.0
 ZF,5-year US,USD,US5,us5,copied,,10009,1988-05-27,2026-12-16,1000.0

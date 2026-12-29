@@ -1,5 +1,5 @@
 """
-Dynamic strategy weights on the Appendix C jumbo portfolio, with expanding calendar-year
+Dynamic strategy weights on the jumbo portfolio, with expanding calendar-year
 windows.
 
 Two sample windows are used: 1970-01-01 through the latest price, and
@@ -61,8 +61,8 @@ ROOT = "/workspace"
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "private", "portfolio_risk"))
 
-import book_stats
-from book_stats import BUSINESS_DAYS_IN_YEAR, MONTH, calculate_perc_returns, calculate_stats
+import performance_stats
+from performance_stats import BUSINESS_DAYS_IN_YEAR, MONTH, calculate_perc_returns, calculate_stats
 from variable_risk import standardDeviation
 from static_instrument_selection import div_multiplier_from_np
 from buffering import apply_buffer_single_period
@@ -77,16 +77,16 @@ matplotlib.use("Agg")
 base.SAMPLE_END = pd.Timestamp("2026-12-31")
 
 
-def _sum_at_frequency(perc_return, at_frequency=book_stats.NATURAL):
-    # Pandas no longer accepts the book's "1M" offset. Month-end is the same bucket.
+def _sum_at_frequency(perc_return, at_frequency=performance_stats.NATURAL):
+    # Pandas no longer accepts the "1M" offset. Month-end is the same bucket.
     if at_frequency == MONTH:
         return perc_return.resample("ME").sum()
-    return book_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
+    return performance_stats._sum_at_frequency_original(perc_return, at_frequency=at_frequency)
 
 
-if not hasattr(book_stats, "_sum_at_frequency_original"):
-    book_stats._sum_at_frequency_original = book_stats.sum_at_frequency
-book_stats.sum_at_frequency = _sum_at_frequency
+if not hasattr(performance_stats, "_sum_at_frequency_original"):
+    performance_stats._sum_at_frequency_original = performance_stats.sum_at_frequency
+performance_stats.sum_at_frequency = _sum_at_frequency
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 MERGED_SP500 = os.path.join(ROOT, "private", "merged_prices", "merged", "sp500.csv")
@@ -128,8 +128,8 @@ VOL_MODES = (
 )
 
 
-def stats_row(series, at_frequency=book_stats.NATURAL):
-    # The book quantile functions write NaN back into the series they are given.
+def stats_row(series, at_frequency=performance_stats.NATURAL):
+    # The quantile functions write NaN back into the series they are given.
     clean = series.copy()
     return {key: float(value) for key, value in calculate_stats(clean, at_frequency).items()}
 
@@ -257,12 +257,12 @@ def load_book():
     instruments = []
     skipped = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub:
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file in the source dataset",
                 )
             )
@@ -272,7 +272,7 @@ def load_book():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no suggested asset group for %s" % asset_class.get(stub),
                 )
             )
@@ -282,7 +282,7 @@ def load_book():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file",
                 )
             )
@@ -293,7 +293,7 @@ def load_book():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="fewer than %d aligned prices" % base.MIN_ROWS,
                 )
             )
@@ -303,7 +303,7 @@ def load_book():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no carry file",
                 )
             )
@@ -315,7 +315,7 @@ def load_book():
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 source=source,

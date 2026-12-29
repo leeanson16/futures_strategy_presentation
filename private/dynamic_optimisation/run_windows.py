@@ -9,7 +9,7 @@ plus 50 times the cost of the trade. If the tracking error of the position
 already held is inside 1%, the trade is scaled back. The search is the same
 one as the single-window runner.
 
-The book uses the page 142 groups. One set of results fixes the volatility
+The book uses the grouped asset classes. One set of results fixes the volatility
 class at 5.4%. The other gives every asset class the same share. The
 multiplier is capped at 2.5. Capital is $50,000,000.
 
@@ -46,7 +46,7 @@ from combined import calculate_combined_forecast
 from correlation_estimate import get_weekly_df_of_percentage_returns
 import run_jumbo_grouped as grouped_runner
 import run_jumbo_handcraft as base
-import window_book
+import window_loop
 
 RULES = [
     dict(function="ewmac", fast_span=16),
@@ -215,7 +215,7 @@ def optimise_window(by_stub, names, weights, idm, start, end, wait, ordered_all,
         optimal = item["forecast"].reindex(average.index).ffill() * average / 10
         optimal = optimal[(optimal.index >= start) & (optimal.index <= end)]
         if wait:
-            optimal = window_book.held_position(optimal, item["frame"]["adjusted"], True)
+            optimal = window_loop.held_position(optimal, item["frame"]["adjusted"], True)
         unrounded.append(optimal)
     calendar = pd.DatetimeIndex([])
     for optimal in unrounded:
@@ -234,7 +234,7 @@ def optimise_window(by_stub, names, weights, idm, start, end, wait, ordered_all,
         prices[:, column] = item["frame"]["underlying"].reindex(calendar).to_numpy()
         fx_rates[:, column] = item["fx"].reindex(calendar, method="ffill").to_numpy()
         annual_vol[:, column] = pd.Series(item["risk"]).reindex(calendar, method="ffill").to_numpy()
-        local_cost = window_book._deflated_costs(item["risk"], item["cost"])
+        local_cost = window_loop._deflated_costs(item["risk"], item["cost"])
         cost_base[:, column] = (
             local_cost.reindex(calendar, method="ffill") * item["fx"].reindex(calendar, method="ffill")
         ).to_numpy()
@@ -292,7 +292,7 @@ def optimise_window(by_stub, names, weights, idm, start, end, wait, ordered_all,
 
 
 def save_configured_book(by_stub, names, position_frame, corr, start, end, label, wait, fix_volatility):
-    weights, vol_weight, class_shares = window_book.grouped_weights(
+    weights, vol_weight, class_shares = window_loop.grouped_weights(
         [by_stub[name] for name in names], fix_volatility
     )
     costs = {}
@@ -316,14 +316,14 @@ def save_configured_book(by_stub, names, position_frame, corr, start, end, label
             fx_series=item["fx"],
             capital_required=base.CAPITAL,
         )
-    aggregate = window_book.window_of(
+    aggregate = window_loop.window_of(
         pd.DataFrame(costs).sort_index().sum(axis=1, min_count=1), start, end
     ).dropna()
-    precost = window_book.window_of(
+    precost = window_loop.window_of(
         pd.DataFrame(plain).sort_index().sum(axis=1, min_count=1), start, end
     ).dropna()
-    daily, monthly = window_book.stats_rows(aggregate)
-    pre_daily, _pre_monthly = window_book.stats_rows(precost)
+    daily, monthly = window_loop.stats_rows(aggregate)
+    pre_daily, _pre_monthly = window_loop.stats_rows(precost)
     vector = np.array([weights[name] for name in names], dtype=float)
     raw_idm = float(div_multiplier_from_np(vector, corr.loc[names, names].values))
     idm = min(raw_idm, base.IDM_CAP)
@@ -354,7 +354,7 @@ def save_configured_book(by_stub, names, position_frame, corr, start, end, label
         title,
         "=" * len(title),
         "Window %s through %s. Position starts %s." % (start.date(), end.date(), rule),
-        window_book.weight_line(vol_weight, fix_volatility, idm, raw_idm),
+        window_loop.weight_line(vol_weight, fix_volatility, idm, raw_idm),
         class_line,
         METHOD % len(names),
         "Returns: %d, %s -> %s. Capital %s."
@@ -365,7 +365,7 @@ def save_configured_book(by_stub, names, position_frame, corr, start, end, label
             f"{base.CAPITAL:,.0f}",
         ),
     ]
-    lines.extend(window_book.format_block("With costs", daily, monthly))
+    lines.extend(window_loop.format_block("With costs", daily, monthly))
     lines.append(
         "Before costs daily: Sharpe=%.4f, ann_mean=%.4f, ann_std=%.4f"
         % (pre_daily["sharpe_ratio"], pre_daily["ann_mean"], pre_daily["ann_std"])
@@ -373,12 +373,12 @@ def save_configured_book(by_stub, names, position_frame, corr, start, end, label
     warmup = "one_month" if wait else "from_first_vol"
     vol_label = "vol54" if fix_volatility else "vol_equal"
     stem = "jumbo_%s_%s_%s" % (label, warmup, vol_label)
-    window_book.write_result(OUT_DIR, stem, "\n".join(lines) + "\n", summary, aggregate)
+    window_loop.write_result(OUT_DIR, stem, "\n".join(lines) + "\n", summary, aggregate)
 
 
 def main():
     check_greedy_matches()
-    prepared = window_book.load_book(require_carry=False)
+    prepared = window_loop.load_book(require_carry=False)
     for item in prepared:
         item["forecast"] = calculate_combined_forecast(
             adjusted_price=item["frame"]["adjusted"],
@@ -405,7 +405,7 @@ def main():
             fx_series=item["fx"],
             capital_required=base.CAPITAL,
         )
-    for start_text, end_text, label in window_book.WINDOWS:
+    for start_text, end_text, label in window_loop.WINDOWS:
         start = pd.Timestamp(start_text)
         end = pd.Timestamp(end_text)
         alive = [item for item in prepared if item["frame"]["adjusted"].dropna().index.min() <= end]
@@ -423,7 +423,7 @@ def main():
             if wait:
                 waited = {}
                 for item in alive:
-                    held = window_book.held_position(
+                    held = window_loop.held_position(
                         calculate_position_series_given_variable_risk(
                             capital=base.CAPITAL,
                             risk_target_tau=base.RISK_TARGET,
@@ -452,7 +452,7 @@ def main():
                 np.fill_diagonal(values, 1.0)
                 corr = pd.DataFrame(values, index=names, columns=names)
             for fix_volatility in (True, False):
-                weights, _vol_weight, _shares = window_book.grouped_weights(
+                weights, _vol_weight, _shares = window_loop.grouped_weights(
                     [by_stub[name] for name in names], fix_volatility
                 )
                 vector = np.array([weights[name] for name in names], dtype=float)

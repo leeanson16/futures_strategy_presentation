@@ -1,9 +1,9 @@
 """
-This is the provided example python code for the calendar spreads example of the book:
+This is the provided example python code for the calendar spreads example:
 
-This code comes with no warranty, is not guaranteed to be accurate or to match the methodology in the book, and there is no responsibility for any losses that may result from it’s use.
+This code comes with no warranty, is not guaranteed to be accurate or to match the methodology, and there is no responsibility for any losses that may result from it’s use.
 
-Results may not match the book exactly as different data may be used and the code may contain errors
+Results may not match exactly as different data may be used and the code may contain errors
 Results may be different from the corresponding spreadsheet as methods may be slightly different
 
 """

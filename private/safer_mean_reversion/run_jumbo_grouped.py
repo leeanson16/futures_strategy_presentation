@@ -9,7 +9,7 @@ standard deviation of price. The forecast is set to zero when its sign
 disagrees with EWMAC 16, then multiplied by the risk regime volatility
 attenuation, and capped at ±20. A position whose sign disagrees with EWMAC 16
 is closed. The remaining position is that forecast times the portfolio risk size,
-divided by 10, then a 10% no-trade buffer. The chapter places these orders on
+divided by 10, then a 10% no-trade buffer. The example places these orders on
 hourly bars. The jumbo set has daily prices, so this run marks the forecast
 to the daily close. Volatility instruments take 5.4% of instrument weight.
 Costs use the jumbo instrument config and exclude rolls. Reported returns run
@@ -32,7 +32,7 @@ sys.path.insert(0, "/workspace")
 sys.path.insert(0, "/workspace/private/portfolio_risk")
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
-from book_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
+from performance_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
 from variable_risk import calculate_perc_returns, calculate_position_series_given_variable_risk
 from static_instrument_selection import div_multiplier_from_np
 from trading_costs import calculate_perc_returns_with_costs
@@ -131,12 +131,12 @@ def main():
     instruments = []
     skipped = []
     for _, row in mapping.iterrows():
-        stub = row.afts_stub
+        stub = row.stub
         if not isinstance(stub, str) or not stub:
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file in the source dataset",
                 )
             )
@@ -146,7 +146,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no suggested asset group for %s" % asset_class.get(stub),
                 )
             )
@@ -156,7 +156,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="no price file",
                 )
             )
@@ -167,7 +167,7 @@ def main():
             skipped.append(
                 dict(
                     market_code=row.market_code,
-                    name=row.appendix_name,
+                    name=row.instrument_name,
                     reason="fewer than %d aligned prices" % base.MIN_ROWS,
                 )
             )
@@ -176,7 +176,7 @@ def main():
             dict(
                 stub=stub,
                 market_code=row.market_code,
-                name=row.appendix_name,
+                name=row.instrument_name,
                 currency=str(row.currency).lower(),
                 multiplier=float(row.multiplier),
                 source=source,
@@ -373,8 +373,8 @@ def main():
     summary = dict(
         strategy="Safer mean reversion, jumbo portfolio, grouped handcrafted weights",
         method="Portfolio risk grouped weights with volatility instruments fixed at 5.4%. Fast mean reversion with an EWMAC 16 sign overlay and risk regime volatility attenuation. Equilibrium is an exponentially weighted average of the adjusted price with centre of mass 5. The raw forecast is 9.3 times (equilibrium minus price) divided by the daily price standard deviation. It is set to zero when its sign disagrees with EWMAC 16, multiplied by the vol attenuation, and capped at +/-20. A position that fights EWMAC 16 is closed. Forecast times the portfolio risk position divided by 10, then a 10% buffer. Marked on the daily close, because the jumbo set does not have hourly prices. Costs included, rolls excluded.",
-        enough_data_for_full_appendix_c=False,
-        appendix_c_instruments=102,
+        enough_data_for_full_jumbo=False,
+        jumbo_instruments=102,
         instruments_run=len(per_instrument),
         skipped=skipped,
         parameters=dict(
@@ -417,7 +417,7 @@ def main():
         "Sample: 2000-01-01 through 2021-12-31.",
         "Volatility instruments weight 5.4%. The other asset classes share the rest equally.",
         "Fast mean reversion with an EWMAC 16 sign overlay and risk regime volatility attenuation. Equilibrium is an exponentially weighted average of the adjusted price with centre of mass 5. The raw forecast is 9.3 times (equilibrium minus price) divided by the daily price standard deviation. It is set to zero when its sign disagrees with EWMAC 16, multiplied by the vol attenuation, and capped at +/-20. A position that fights EWMAC 16 is closed. Times the portfolio risk position divided by 10, then a 10% no-trade buffer. Marked on the daily close. Costs included, rolls excluded.",
-        "Enough for the full 102-market Appendix C book test: no.",
+        "Enough for the full 102-market jumbo test: no.",
         "Ran %d instruments. Skipped %d." % (len(per_instrument), len(skipped)),
         "Capital %s, risk target %.0f%%, volatility weight %.1f%%, IDM %.3f (raw %.3f, cap %.1f)."
         % (

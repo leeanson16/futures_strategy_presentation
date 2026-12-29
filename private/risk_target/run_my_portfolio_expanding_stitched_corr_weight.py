@@ -16,7 +16,7 @@ sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "private", "portfolio_risk"))
 sys.path.insert(0, os.path.join(ROOT, "private", "my_portfolio"))
 
-from book_stats import BUSINESS_DAYS_IN_YEAR, calculate_perc_returns
+from performance_stats import BUSINESS_DAYS_IN_YEAR, calculate_perc_returns
 from risk_target import calculate_position_series_given_fixed_risk
 import expanding_corr
 import run_jumbo_handcraft as base

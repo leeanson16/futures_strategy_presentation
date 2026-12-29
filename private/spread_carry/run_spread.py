@@ -1,5 +1,5 @@
 """
-Spread carry, the chapter's US bond spread, on prices through 2021-12-31.
+Spread carry, the US bond spread, on prices through 2021-12-31.
 
 Spread carry builds one relative-value instrument: short one US 10-year and
 long 1.5 US 5-years. The spread price is the ratio-weighted sum of the leg
@@ -35,7 +35,7 @@ sys.path.insert(0, "/workspace/private/portfolio_risk")
 
 import trading_costs
 import spread_carry
-from book_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
+from performance_stats import BUSINESS_DAYS_IN_YEAR, calculate_stats
 from variable_risk import (
     calculate_perc_returns,
     calculate_position_series_given_variable_risk,
@@ -124,7 +124,7 @@ def main():
         current[stub] = prices["underlying"].astype(float)
         carry[stub] = carry_frame
         mapping = pd.read_csv(base.MAPPING)
-        mapped = mapping[mapping.afts_stub == stub].iloc[0]
+        mapped = mapping[mapping.stub == stub].iloc[0]
         multipliers[stub] = float(mapped.multiplier)
         fx[stub] = pd.Series(1.0, index=adjusted[stub].index)
         final_price = current[stub].dropna().iloc[-1]

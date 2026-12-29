@@ -1,8 +1,8 @@
 {
   "strategy": "Dynamic strategy weights, jumbo portfolio, grouped handcrafted weights",
   "method": "Portfolio risk grouped weights with volatility instruments fixed at 5.4%. Equities are 10% trend and 90% carry. Trend is EWMAC 16, 32, and 64 with FDM 1.03. Carry is spans 5, 20, 60, and 120 with FDM 1.23. Every other asset class uses the combined equal mix of those seven rules with FDM 1.29. Both are capped at +/-20, divided by 10, and held with a 10% buffer. Costs included, roll costs excluded.",
-  "enough_data_for_full_appendix_c": false,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
   "instruments_run": 97,
   "skipped": [
     {

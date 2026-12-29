@@ -1,7 +1,7 @@
 {
   "strategy": "Portfolio risk, jumbo portfolio",
-  "enough_data_for_full_appendix_c": false,
-  "appendix_c_instruments": 102,
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
   "instruments_run": 97,
   "skipped": [
     {
@@ -54,7 +54,7 @@
     "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs because those jumbo copies were removed.",
     "gas_last is omitted so shipped gas is not counted twice.",
     "LIW, N1U, NIFTY, and RY have no source prices.",
-    "Equal weights are used. The book handcrafted jumbo weight table is not in this repository.",
+    "Equal weights are used. The handcrafted jumbo weight table is not in this repository.",
     "EUR FX uses the jumbo eur_fx file, which runs past the shipped EUR sample."
   ],
   "aggregate_windows": {
