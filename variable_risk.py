@@ -1,5 +1,5 @@
 """
-This is the provided example python code for Chapter three of the book:
+This is the provided example python code for the variable risk example of the book:
  "Advanced Futures Trading Strategies", by Robert Carver
  https://www.systematicmoney.org/advanced-futures
 

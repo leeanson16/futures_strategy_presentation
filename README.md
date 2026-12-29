@@ -2,7 +2,7 @@
 
 Presentation copy of the futures strategies kept from the systematic trading system notes.
 
-Source book examples remain copyright Robert Carver and shared under the GNU GPL v3 (see `LICENSE`). Keep the copyright header when you modify the Python examples.
+Source book examples remain copyright Robert Carver and shared under the GNU GPL v3 (see `LICENSE`). Keep the copyright notice when you modify the Python examples.
 
 ## Kept strategies
 

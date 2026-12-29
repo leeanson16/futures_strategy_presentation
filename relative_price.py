@@ -1,5 +1,5 @@
 """
-This is the provided example python code for Chapter nineteen of the book:
+This is the provided example python code for the relative price example of the book:
  "Advanced Futures Trading Strategies", by Robert Carver
  https://www.systematicmoney.org/advanced-futures
 

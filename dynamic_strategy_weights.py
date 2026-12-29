@@ -1,5 +1,5 @@
 """
-This is the provided example python code for Chapter sixteen of the book:
+This is the provided example python code for the dynamic strategy weights example of the book:
  "Advanced Futures Trading Strategies", by Robert Carver
  https://www.systematicmoney.org/advanced-futures
 

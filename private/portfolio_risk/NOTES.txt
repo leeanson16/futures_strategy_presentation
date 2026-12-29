@@ -3,4 +3,4 @@ Also related (not run here): portfolio_handcrafting.py, static_instrument_select
 Data: sp500.csv + us10.csv at repo root.
 The 1970-2022 original run is that two-instrument book. Volatility instrument weight is 0.
 Root portfolio_risk.py left unchanged.
-Is Strat 4 used? Yes — portfolio_risk helpers are imported by chapters 5–30 and tactic4.py.
+Is Portfolio risk used? Yes — portfolio_risk helpers are imported by the later modules and the buffering tactic.

@@ -1,5 +1,5 @@
 """
-This is the provided example python code for the static instrument selection outlined Chapter four of the book:
+This is the provided example python code for the static instrument selection outlined for portfolio risk in the book:
  "Advanced Futures Trading Strategies", by Robert Carver
  https://www.systematicmoney.org/advanced-futures
 
