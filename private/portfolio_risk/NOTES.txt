@@ -1,6 +1,0 @@
-Portfolio risk = portfolio_risk.py (multi-instrument portfolio with IDM/weights).
-Also related (not run here): portfolio_handcrafting.py, static_instrument_selection.py.
-Data: sp500.csv + us10.csv at repo root.
-The 1970-2022 original run is that two-instrument book. Volatility instrument weight is 0.
-Root portfolio_risk.py left unchanged.
-Is Portfolio risk used? Yes — portfolio_risk helpers are imported by the later modules and the buffering tactic.
