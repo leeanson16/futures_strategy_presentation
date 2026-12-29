@@ -1,9 +1,0 @@
-Strategy 12, jumbo portfolio, grouped handcraft
-===============================================
-Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
-Volatility class weight 5.4000%. IDM 2.500 (raw 3.579, cap 2.5).
-Adjusted EWMAC speeds 2, 4, 8, 16, 32, and 64. FDM 1.26, then a 10% buffer. Costs included, rolls excluded. Ran 102 instruments.
-Returns: 6464, 2000-01-03 -> 2021-12-31. Capital 50,000,000.
-With costs daily: Sharpe=0.8689, ann_mean=0.0965, ann_std=0.1110, skew=0.1212, avg_drawdown=0.0837, max_drawdown=0.2504
-With costs monthly: Sharpe=0.8282, ann_mean=0.1107, ann_std=0.1337, avg_drawdown=0.0542, max_drawdown=0.1959
-Before costs daily: Sharpe=0.9125, ann_mean=0.1018, ann_std=0.1116

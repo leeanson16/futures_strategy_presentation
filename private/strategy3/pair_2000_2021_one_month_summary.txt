@@ -1,8 +1,0 @@
-Strategy 3, S&P 500 and US 10-year
-===================================
-Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
-Weights 50/50. IDM 1.5, set by the book, not from the correlation.
-No volatility market. The 5.4% class weight is not used. No forecast and no costs.
-Returns: 5629, 2000-01-03 -> 2021-12-31. Capital 1,000,000.
-Daily: Sharpe=0.8983, ann_mean=0.1586, ann_std=0.1765, skew=-0.2584, avg_drawdown=0.0548, max_drawdown=0.2408
-Monthly: Sharpe=0.9919, ann_mean=0.1585, ann_std=0.1598, avg_drawdown=0.0367, max_drawdown=0.1822

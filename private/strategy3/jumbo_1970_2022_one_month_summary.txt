@@ -1,8 +1,0 @@
-Strategy 3, jumbo portfolio, grouped handcraft
-==============================================
-Window 1970-01-01 through 2022-09-30. Position starts after one calendar month.
-Volatility class weight 5.4000%. IDM 2.500 (raw 3.426, cap 2.5).
-Ran 102 instruments. Capital 50,000,000. No forecast and no costs.
-Returns: 14274, 1970-03-04 -> 2022-09-30.
-Daily: Sharpe=0.5252, ann_mean=0.0430, ann_std=0.0818, skew=-0.2893, avg_drawdown=0.1119, max_drawdown=0.5595
-Monthly: Sharpe=0.4470, ann_mean=0.0456, ann_std=0.1019, avg_drawdown=0.1002, max_drawdown=0.4982

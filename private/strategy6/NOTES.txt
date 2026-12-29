@@ -1,3 +1,0 @@
-Strategy 6 = chapter6.py: symmetric EWMAC trend filter (long when bullish, short when bearish).
-Demo portfolio: sp500+us10, 50/50, IDM=1.5, capital=$1m, tau=0.2, with costs.
-Root chapter6.py left unchanged.

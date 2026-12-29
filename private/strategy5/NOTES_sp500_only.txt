@@ -1,7 +1,0 @@
-Strategy 5 backtest: S&P futures only.
-Changes vs book demo (sp500+us10):
-- instruments: sp500 only, weight=1.0
-- idm=1.0 (no multi-instrument diversification)
-- capital=1_000_000, tau=0.2, multiplier=5, cost=0.875
-- EWMAC(16,64) long-only trend filter + vol-deflated costs
-Root chapter files unchanged.
