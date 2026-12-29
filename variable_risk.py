@@ -162,7 +162,6 @@ def calculate_turnover(position, average_position):
 
 
 if __name__ == "__main__":
-    ## Get the file from https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/sp500.csv
     data = pd_readcsv("sp500.csv")
     data = data.dropna()
 

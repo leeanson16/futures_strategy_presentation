@@ -89,9 +89,6 @@ def long_only_returns(
 
 
 if __name__ == "__main__":
-    ## Get the files from:
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/sp500.csv
-    # and https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/US10.csv
     adjusted_prices_dict, current_prices_dict = get_data_dict()
 
     multipliers = dict(sp500=5, us10=1000)

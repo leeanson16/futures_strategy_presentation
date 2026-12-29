@@ -26,7 +26,6 @@ from trading_costs import calculate_perc_returns_for_dict_with_costs
 from carry import get_data_dict_with_carry
 from combined import calculate_position_dict_with_forecast_applied
 
-## GET THE FOLLOWING FILE FROM:  https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/dynamic_optimisation_objects.py
 from dynamic_optimisation_objects import *
 
 
@@ -251,16 +250,6 @@ def find_best_proposed_solution(
 
 
 if __name__ == "__main__":
-    ## Get the files from:
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/sp500.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/sp500_carry.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/eurostx.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/eurostx_carry.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/us10.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/us10_carry.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/us2.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/us2_carry.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/eur_fx.csv
 
     (
         adjusted_prices_dict,

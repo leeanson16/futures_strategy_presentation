@@ -27,13 +27,6 @@ from spread_carry import transform_into_RV_prices
 
 
 if __name__ == "__main__":
-    ## Get the files from:
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/vix1.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/vix1_carry.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/vix2.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/vix2_carry.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/vix3.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/vix3_carry.csv
     (
         adjusted_prices_dict,
         current_prices_dict,

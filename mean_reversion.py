@@ -27,7 +27,6 @@ from portfolio_risk import (
 )
 from trading_costs import calculate_perc_returns_with_costs
 
-## GET THE FOLLOWING FILE FROM: https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/correlation_estimate.py
 from correlation_estimate import get_row_of_series_before_date
 
 
@@ -624,9 +623,6 @@ def calculate_perc_returns_from_trade_list(
 
 
 if __name__ == "__main__":
-    ## Get the files from:
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/sp500.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/sp500_hourly.csv
 
     (
         adjusted_prices_hourly_dict,

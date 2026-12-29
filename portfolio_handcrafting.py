@@ -322,7 +322,6 @@ def aggregate_risk_weights_over_sub_portfolios(
 
 
 if __name__ == '__main__':
-    ## Get the file from: https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/example_instrument_returns.csv
     all_returns = pd_readcsv('example_instrument_returns.csv')
     #
     ## NOTE: Strictly speaking we should use instrument sub-strategy returns here, however

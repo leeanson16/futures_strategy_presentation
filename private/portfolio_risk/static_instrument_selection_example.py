@@ -295,7 +295,6 @@ def get_remaining_instruments(selected_instruments: list,
     return list(remaining)
 
 if __name__ == '__main__':
-    ## Get the file from: https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/example_instrument_returns.csv
     all_returns = pd_readcsv('example_instrument_returns.csv')
     #
     # Instruments should be pre-selected to pass liquidity and cost requirements
@@ -312,7 +311,6 @@ if __name__ == '__main__':
     ## Need a figure for turnover (assumed to be the same for each instrument)
 
     ## As well as the correlations, for each instrument we require some metadata:
-    # Get the file from here:https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/instrument_config.csv
     instrument_config = pd.read_csv('instrument_config.csv', index_col='instrument')
 
     capital = 50000000

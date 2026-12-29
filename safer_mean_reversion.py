@@ -28,7 +28,6 @@ from mean_reversion import generate_pandl_across_instruments_for_hourly_data, ge
     calculate_orders_given_forecast_and_positions, ListOfOrders, mr_forecast_unclipped,\
     optimal_position_given_unclipped_forecast, Order, OrderType, AVG_ABS_FORECAST, FORECAST_SCALAR
 
-## GET THE FOLLOWING FILE FROM: https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/correlation_estimate.py
 from correlation_estimate import get_row_of_series_before_date
 
 def build_ewmac_storage_dict(adjusted_price_dict: dict,
@@ -221,9 +220,6 @@ def get_limit_price_given_resulting_position_with_overlay(
 
 
 if __name__ == '__main__':
-    ## Get the files from:
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/sp500.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/sp500_hourly.csv
 
     adjusted_prices_hourly_dict, adjusted_prices_daily_dict, current_prices_daily_dict = \
         get_data_dict_with_hourly_adjusted(['sp500'])

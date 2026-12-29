@@ -6,7 +6,6 @@ import pandas as pd
 from variable_risk import standardDeviation
 from trading_costs import calculate_deflated_costs
 
-## GET THE FOLLOWING FILE FROM: https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/correlation_estimate.py
 from correlation_estimate import (
     covarianceList,
     covarianceEstimate,
