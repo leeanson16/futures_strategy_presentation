@@ -1,9 +1,0 @@
-Portfolio risk jumbo portfolio — data check
-=================================================
-
-Jumbo instruments: 102
-Copied into private/jumbo_data/prices: 102
-Still missing: 0
-
-Source: https://github.com/leeanson16/futures_trading_strategies (data/futures/)
-See private/jumbo_data/README.txt and meta/mapping_jumbo_to_pst.csv
