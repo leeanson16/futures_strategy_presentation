@@ -3,7 +3,6 @@ This is the provided example python code for the portfolio risk example of the b
  "Advanced Futures Trading Strategies", by Robert Carver
  https://www.systematicmoney.org/advanced-futures
 
-This code is copyright, Robert Carver 2022.
 Edited for private/portfolio_risk run: Agg backend; use .iloc[-1] for final fx/risk/price.
 Shared under https://www.gnu.org/licenses/gpl-3.0.en.html
 You may copy, modify, and share this code as long as this header is retained, and you disclose that it has been edited.
