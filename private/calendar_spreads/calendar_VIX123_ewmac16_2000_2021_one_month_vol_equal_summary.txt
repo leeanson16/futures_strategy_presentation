@@ -1,0 +1,9 @@
+Calendar spreads, VIX calendar spread and butterfly
+==============================================
+Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
+Calendar VIX123, rule ewmac16. Both legs are VIX, so the 5.4% volatility weight is not applied. IDM 1.
+VIX123 with ewmac16, cap +/-20, then a 10% buffer. Both legs are VIX, so the 5.4% volatility weight is not applied. Costs included, rolls excluded. Ran 1 instrument.
+Returns: 3551, 2008-02-05 -> 2021-12-31. Capital 2,000,000.
+With costs daily: Sharpe=0.6243, ann_mean=0.0489, ann_std=0.0783, skew=7.7872, avg_drawdown=0.0336, max_drawdown=0.0945
+With costs monthly: Sharpe=0.8108, ann_mean=0.0487, ann_std=0.0601, avg_drawdown=0.0238, max_drawdown=0.0780
+Before costs daily: Sharpe=0.6387, ann_mean=0.0501, ann_std=0.0784

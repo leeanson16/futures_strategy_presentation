@@ -1,0 +1,10 @@
+Value, jumbo portfolio, grouped handcraft
+===============================================
+Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
+Volatility class weight 14.2857%, equal with the other asset classes. IDM 2.500 (raw 4.160, cap 2.5).
+Asset classes: Agricultural 14.3%, Bonds and interest rates 14.3%, Energies 14.3%, Equity 14.3%, FX 14.3%, Metals 14.3%, Volatility 14.3%.
+Value inside each handcraft group. Negative of the five-year relative outperformance, smoothed over 32 days, times 7.27, cap +/-20, then a 10% buffer. Costs included, rolls excluded. Ran 102 instruments.
+Returns: 6464, 2000-01-03 -> 2021-12-31. Capital 50,000,000.
+With costs daily: Sharpe=-0.1924, ann_mean=-0.0116, ann_std=0.0601, skew=0.5525, avg_drawdown=0.2881, max_drawdown=0.5260
+With costs monthly: Sharpe=-0.2010, ann_mean=-0.0133, ann_std=0.0660, avg_drawdown=0.2725, max_drawdown=0.5006
+Before costs daily: Sharpe=-0.1953, ann_mean=-0.0118, ann_std=0.0603

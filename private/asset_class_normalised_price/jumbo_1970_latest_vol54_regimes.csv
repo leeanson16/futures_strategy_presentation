@@ -1,0 +1,94 @@
+start,end,instruments,volatility_weight,idm_raw,idm_used,active_groups
+1975-05-05,1979-01-19,1,,1.0,1.0,Metals
+1979-01-22,1979-02-20,3,,1.6329931618554523,1.6329931618554523,Agricultural;Metals
+1979-02-21,1979-03-16,4,,1.5177963210729908,1.5177963210729908,Agricultural;Metals;Energies
+1979-03-19,1979-10-23,5,,1.7271611969700513,1.7271611969700513,Agricultural;Metals;Energies
+1979-10-24,1979-11-19,6,,1.7434771020848387,1.7434771020848387,Agricultural;Metals;Energies
+1979-11-20,1979-11-20,7,,1.6408094441202152,1.6408094441202152,Agricultural;Metals;Energies
+1979-11-21,1980-01-21,8,,1.505129465757543,1.505129465757543,Agricultural;Metals;Energies
+1980-01-22,1980-02-01,9,,1.8021317087663777,1.8021317087663777,Agricultural;Metals;Energies
+1980-02-04,1980-02-05,10,,2.302428592932698,2.302428592932698,Agricultural;Metals;Energies
+1980-02-06,1980-03-13,11,,2.3873469140672947,2.3873469140672947,Agricultural;Metals;Energies
+1980-03-14,1980-03-18,12,,1.857767678655632,1.857767678655632,Agricultural;Metals;Energies
+1980-03-19,1980-03-20,13,,2.024939224834743,2.024939224834743,Agricultural;Metals;Energies
+1980-03-21,1980-03-24,14,,2.044035991684831,2.044035991684831,Agricultural;Metals;Energies
+1980-03-25,1980-03-27,15,,2.0357826737359006,2.0357826737359006,Agricultural;Metals;Energies
+1980-03-28,1980-04-15,16,,2.1570945532477186,2.1570945532477186,Agricultural;Bonds and interest rates;Metals;Energies
+1980-04-16,1982-06-29,20,,2.283722796527238,2.283722796527238,Agricultural;Bonds and interest rates;FX;Metals;Energies
+1982-06-30,1982-10-15,21,,2.0714867456203665,2.0714867456203665,Agricultural;Bonds and interest rates;FX;Metals;Energies
+1982-10-18,1982-12-30,22,,2.0153330370727223,2.0153330370727223,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1982-12-31,1986-11-21,23,,1.8881805926285804,1.8881805926285804,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1986-11-24,1987-04-20,24,,2.072248513187872,2.072248513187872,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1987-04-21,1988-06-28,25,,2.1574735901476596,2.1574735901476596,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1988-06-29,1988-12-06,26,,2.420716269528041,2.420716269528041,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1988-12-07,1990-06-26,27,,2.437109038735311,2.437109038735311,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1990-06-27,1990-10-01,28,,2.514875670500615,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1990-10-02,1995-07-17,29,,2.7775897893315826,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1995-07-18,1996-01-03,30,,2.7394957684335535,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1996-01-04,1998-11-27,31,,2.7011762424683763,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1998-11-30,1999-04-13,32,,3.044344646842605,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1999-04-14,1999-04-16,34,,3.1240970429314165,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1999-04-19,1999-09-08,35,,3.6106727822131774,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+1999-09-09,2000-01-14,41,,3.562069771493702,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+2000-01-17,2001-04-10,42,,3.1133060588311094,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+2001-04-11,2002-01-07,43,,3.2522840947362406,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+2002-01-08,2002-01-15,44,,3.4038787230317853,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+2002-01-16,2002-02-11,45,,3.315296443446752,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+2002-02-12,2002-04-15,46,,3.360502950378001,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+2002-04-16,2002-07-15,47,,3.414538760225911,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+2002-07-16,2002-07-16,48,,3.5269633707503285,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+2002-07-17,2003-04-15,50,,3.63813437409022,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+2003-04-16,2004-06-28,51,,3.532017338035904,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies
+2004-06-29,2006-01-06,52,0.054,3.436394290448981,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2006-01-09,2006-01-16,53,0.054,3.594745708921644,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2006-01-17,2006-01-20,54,0.054,3.5023496002260015,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2006-01-23,2007-01-16,55,0.054,3.6666278596991684,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2007-01-17,2007-01-29,56,0.054,3.486828785902938,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2007-01-30,2007-04-10,57,0.054,3.1483627731601613,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2007-04-11,2009-09-21,58,0.054,3.031593614365225,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2009-09-22,2010-01-05,59,0.054,2.8378457771753474,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2010-01-06,2010-01-15,60,0.054,2.7675845249762805,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2010-01-17,2010-03-25,61,0.054,2.837315478771433,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2010-03-26,2010-04-13,62,0.054,2.7182436343979393,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2010-04-14,2010-08-10,63,0.054,2.7495595584364434,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2010-08-11,2010-09-28,64,0.054,2.773377654005871,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2010-09-29,2011-07-12,65,0.054,2.8242223073832404,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2011-07-13,2011-10-10,66,0.054,2.7834317015989036,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2011-10-11,2012-07-05,67,0.054,2.7458669453108864,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2012-07-06,2013-02-05,68,0.054,2.742749591868072,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2013-02-06,2013-04-10,69,0.054,2.682921126123152,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2013-04-11,2013-06-10,70,0.054,2.797730855187763,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2013-06-11,2014-02-04,71,0.054,2.8328202387271486,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2014-02-05,2014-04-15,72,0.054,3.0713655219015674,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2014-04-16,2014-04-22,73,0.054,3.1484740379038754,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2014-04-23,2014-04-23,75,0.054,2.9606231182441256,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2014-04-24,2015-07-14,76,0.054,3.1676237574280575,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2015-07-15,2015-07-16,77,0.054,3.162061012412821,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2015-07-17,2015-12-10,78,0.054,3.123766443616561,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2015-12-11,2016-01-12,79,0.054,3.126345600584541,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2016-01-13,2016-03-29,80,0.054,3.090204797601466,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2016-03-30,2016-04-05,81,0.054,3.0185414677150804,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2016-04-06,2017-01-13,82,0.054,2.980926242431963,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2017-01-15,2018-04-13,83,0.054,3.0534159783994936,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2018-04-15,2018-06-11,86,0.054,3.1215831439889246,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2018-06-12,2018-07-10,87,0.054,3.092674897325314,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2018-07-11,2019-03-27,88,0.054,3.110638788964385,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2019-03-28,2019-07-12,89,0.054,3.116899553079669,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2019-07-14,2020-01-14,90,0.054,3.1681773105953703,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2020-01-15,2020-09-29,91,0.054,3.3104918696033585,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2020-09-30,2020-10-13,93,0.054,3.3959246493524513,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2020-10-14,2020-11-09,95,0.054,3.3008129791009697,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2020-11-10,2020-11-20,96,0.054,3.1963559169266835,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2020-11-22,2020-12-10,97,0.054,3.263840472108011,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2020-12-11,2021-02-01,98,0.054,3.2525932370384982,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2021-02-02,2021-03-15,99,0.054,3.283042468826972,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2021-03-16,2021-04-13,100,0.054,3.4333134762948263,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2021-04-14,2021-06-28,101,0.054,3.244723536384988,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2021-06-29,2024-03-29,102,0.054,3.3297842730307323,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2024-04-01,2024-06-13,98,0.054,3.077262921825556,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2024-06-14,2026-09-14,97,0.054,3.0886585279106997,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2026-09-15,2026-11-23,96,0.054,3.1551024782590478,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2026-11-24,2026-12-07,95,0.054,3.16718181268292,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2026-12-08,2026-12-16,93,0.054,3.1970374929809484,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2026-12-17,2026-12-17,40,0.054,3.021521512379387,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility
+2026-12-18,2026-12-18,35,0.054,3.027174758601547,2.5,Agricultural;Bonds and interest rates;Equity;FX;Metals;Energies;Volatility

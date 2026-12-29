@@ -1,0 +1,2 @@
+ccy,status,shipped_rows,shipped_start,shipped_end,jumbo_rows,jumbo_start,jumbo_end,overlap_rows,max_abs_diff,exact_match_pct
+eur,compared,6014,1999-09-06,2022-11-03,6377,1999-09-06,2024-03-29,6016,0.0003349999999999742,99.96675531914893

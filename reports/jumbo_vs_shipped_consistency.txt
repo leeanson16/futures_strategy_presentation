@@ -1,0 +1,107 @@
+Jumbo vs shipped AFTS data — range & value consistency
+============================================================
+
+Shipped = CSVs at repo root from AFTS download
+Jumbo   = private/jumbo_data copied from futures_trading_strategies
+
+1) Overlapping instruments (price series)
+----------------------------------------
+
+sp500  vs  jumbo:sp500_micro  [related/substitute]
+  shipped: 1982-09-14 → 2022-09-30  (10188 rows)
+  jumbo:   1982-09-14 → 2024-03-28  (10748 rows)
+  overlap: 1982-09-14 → 2022-09-30  (10185 rows)
+  range:   same start; jumbo ends later by 545d
+  adjusted: max|Δ|=440.5  mean|Δ|=273.957  exact=0.0%  within1%=0.0%
+  underlying: max|Δ|=166.5  mean|Δ|=2.85762  exact=79.6%  within1%=97.7%
+
+us10  vs  jumbo:us10  [exact_name]
+  shipped: 1982-08-30 → 2022-09-30  (10096 rows)
+  jumbo:   1982-08-30 → 2024-03-28  (10590 rows)
+  overlap: 1982-08-30 → 2022-09-30  (10094 rows)
+  range:   same start; jumbo ends later by 545d
+  adjusted: max|Δ|=4.22656  mean|Δ|=2.95224  exact=0.0%  within1%=0.0%
+  underlying: max|Δ|=2.96875  mean|Δ|=0.0384596  exact=79.6%  within1%=99.9%
+
+us2  vs  jumbo:us2  [exact_name]
+  shipped: 2000-03-02 → 2022-11-03  (5916 rows)
+  jumbo:   2000-03-02 → 2024-03-28  (6193 rows)
+  overlap: 2000-03-02 → 2022-11-03  (5713 rows)
+  range:   same start; jumbo ends later by 511d
+  adjusted: max|Δ|=2.7925  mean|Δ|=2.48455  exact=0.0%  within1%=0.0%
+  underlying: max|Δ|=0.511719  mean|Δ|=0.0125016  exact=63.6%  within1%=100.0%
+
+us5  vs  jumbo:us5  [exact_name]
+  shipped: 1989-05-31 → 2022-11-03  (8722 rows)
+  jumbo:   1989-05-31 → 2024-03-28  (8881 rows)
+  overlap: 1989-05-31 → 2022-11-03  (8437 rows)
+  range:   same start; jumbo ends later by 511d
+  adjusted: max|Δ|=3.56641  mean|Δ|=2.77299  exact=0.0%  within1%=0.0%
+  underlying: max|Δ|=1.34375  mean|Δ|=0.0279342  exact=74.6%  within1%=100.0%
+
+eurostx  vs  jumbo:eurostx  [exact_name]
+  shipped: 2014-03-13 → 2022-11-03  (2256 rows)
+  jumbo:   2014-03-13 → 2024-03-28  (2560 rows)
+  overlap: 2014-03-13 → 2022-11-03  (2202 rows)
+  range:   same start; jumbo ends later by 511d
+  adjusted: max|Δ|=198.5  mean|Δ|=26.6759  exact=0.1%  within1%=65.4%
+  underlying: max|Δ|=187.5  mean|Δ|=22.7999  exact=9.6%  within1%=76.7%
+
+gas  vs  jumbo:gas_last  [related/substitute]
+  shipped: 1990-07-26 → 2022-09-09  (8071 rows)
+  jumbo:   2006-12-26 → 2024-03-28  (4531 rows)
+  overlap: 2006-12-26 → 2022-09-09  (3925 rows)
+  range:   jumbo starts later by 5997d; jumbo ends later by 566d
+  adjusted: max|Δ|=1.911  mean|Δ|=0.697223  exact=0.0%  within1%=0.0%
+  underlying: max|Δ|=1  mean|Δ|=0.0661257  exact=22.3%  within1%=51.2%
+
+vix1  vs  jumbo:vix  [related/substitute]
+  shipped: 2006-11-13 → 2022-11-03  (4169 rows)
+  jumbo:   2006-01-26 → 2024-03-27  (4908 rows)
+  overlap: 2006-11-13 → 2022-11-03  (4063 rows)
+  range:   jumbo starts earlier by 291d; jumbo ends later by 510d
+  adjusted: max|Δ|=13.75  mean|Δ|=4.1318  exact=0.1%  within1%=8.1%
+  underlying: max|Δ|=12.75  mean|Δ|=0.618542  exact=19.0%  within1%=38.8%
+
+vix2  vs  jumbo:vix  [related/substitute]
+  shipped: 2006-11-13 → 2022-11-03  (4169 rows)
+  jumbo:   2006-01-26 → 2024-03-27  (4908 rows)
+  overlap: 2006-11-13 → 2022-11-03  (4063 rows)
+  range:   jumbo starts earlier by 291d; jumbo ends later by 510d
+  adjusted: max|Δ|=33  mean|Δ|=19.6502  exact=0.0%  within1%=0.0%
+  underlying: max|Δ|=7.55  mean|Δ|=0.467226  exact=23.4%  within1%=47.0%
+
+vix3  vs  jumbo:vix  [related/substitute]
+  shipped: 2006-11-13 → 2022-11-03  (4169 rows)
+  jumbo:   2006-01-26 → 2024-03-27  (4908 rows)
+  overlap: 2006-11-13 → 2022-11-03  (4063 rows)
+  range:   jumbo starts earlier by 291d; jumbo ends later by 510d
+  adjusted: max|Δ|=42.965  mean|Δ|=24.628  exact=0.0%  within1%=0.0%
+  underlying: max|Δ|=13.88  mean|Δ|=0.93878  exact=1.0%  within1%=17.2%
+
+2) FX series
+----------------------------------------
+  eur: shipped 1999-09-06→2022-11-03 (6014) | jumbo 1999-09-06→2024-03-29 (6377) | overlap 6016 | max|Δ|=0.0003349999999999742 exact=100.0%
+
+3) Jumbo universe span summary
+----------------------------------------
+  instruments: 98
+  earliest start: 1970-02-03 (soyoil)
+  latest end:     2024-03-29 (cnh)
+  median start:   2006-12-19
+  median end:     2024-03-28
+  shipped max end among root prices: 2022-11-03
+  jumbo series ending on/after that date: 98/98
+
+4) Verdict
+----------------------------------------
+  Exact-name pairs compared: 4
+    - us10: underlying exact 79.6%, adjusted exact 0.0%
+    - us2: underlying exact 63.6%, adjusted exact 0.0%
+    - us5: underlying exact 74.6%, adjusted exact 0.0%
+    - eurostx: underlying exact 9.6%, adjusted exact 0.1%
+  FX eur: exact 100.0%, jumbo extends to 2024-03-29
+
+  Date ranges: jumbo series generally cover the shipped window and often extend later (into 2023–2024).
+  Values: underlying/raw prices largely match on overlap for shared contracts; adjusted prices can diverge because roll-adjustment history differs between AFTS sample CSVs and the pysystemtrade dump.
+  Related (not exact) pairs: sp500 vs sp500_micro, gas vs gas_*, vix1/2/3 vs vix — different contracts; ranges/values are not expected to match.

@@ -1,0 +1,70 @@
+Content comparison: shipped root CSVs vs imported jumbo data
+==========================================================
+
+Date spans are not repeated here. Same-market jumbo copies of the shipped
+names were removed, so there is no overlapping price history left to diff.
+
+1) What each set contains
+-------------------------
+Shipped price files are 8 markets: sp500, us10, us5, us2, gas, eurostx,
+and three VIX tenors (vix1, vix2, vix3). Plus eur_fx and three hourly files
+(sp500, us10, us2). instrument_config.csv and example_instrument_returns.csv
+are a separate 16-name book universe (soybean, corn, btp, bund, us10,
+edollar, cac, dax, nasdaq, nok, gold, silver, copper, vix, milkwet, ethanol).
+
+Jumbo has 90 daily price series, 90 carry series, and 11 FX series
+(aud, cad, chf, cnh, gbp, hkd, jpy, krw, mxp, sek, sgd). No hourly files.
+Of the 16 config names, jumbo still has soybean, corn, btp, bund, cac, dax,
+nok, silver, copper, nasdaq_micro, gold_micro, and sofr (the edollar
+substitute). milkwet and ethanol were never imported. us10 and vix were
+removed because they match shipped files.
+
+2) Layout
+---------
+Both daily price files are index, adjusted, underlying. Jumbo always uses
+that column order. Shipped us5.csv stores underlying before adjusted.
+
+Shipped carry files are not one schema:
+  5 columns (PRICE, CARRY, both contracts): sp500, us5, gas, vix1, vix2, vix3
+  7 columns (those plus FORWARD and FORWARD_CONTRACT): us10, us2, eurostx
+Every jumbo carry file is the 5-column form. Jumbo has no forward columns.
+
+FX on both sides is index, price. Hourly shipped files are index, price only.
+
+3) Adjusted price vs underlying
+-------------------------------
+On the last row, adjusted equals underlying for every shipped price file
+and every jumbo price file. That is the usual end of a back-adjustment.
+
+Median |adjusted-underlying| / |underlying| is about 0.14 across jumbo.
+The large gaps are long agricultural and metal histories (soymeal 2.30,
+silver 1.87, rice 1.77, gold_micro 1.73). Shipped gas and the VIX tenors
+are in that same range (gas 2.41, vix1 2.55). Shipped us10 is 0.49 and
+also has 1,620 negative adjusted values. Jumbo underlying is never
+negative. Eleven jumbo series have negative adjusted values from the
+back-adjustment: bre, crude_w_mini, gasoiline, heatoil, iron, leanhog,
+mxp, oaties, soybean, soymeal, us20.
+
+4) Carry versus the price file
+-------------------------------
+In jumbo, carry PRICE equals that date's underlying on every aligned row
+(exact match across all 90 markets). Contract columns have no missing values.
+CARRY itself is often empty: 101,159 missing values, and 83 of 90 series
+have at least one. The emptiest are short sector and bond futures
+(eu_travel 99%, eu_insure 99%, eu_basic 98%, us30 96%, sp400 95%).
+
+Shipped files do not follow one rule:
+  sp500 and gas: carry PRICE matches underlying on the same date.
+  us10, us5, us2, eurostx, vix1, vix2, vix3: carry PRICE matches the
+  previous date's underlying (about 92% to 100%), not the same date.
+Shipped carry also has missing PRICE and CARRY values. sp500 carry is
+missing CARRY on 4,083 of 10,434 rows. No shipped or jumbo file has
+duplicate dates.
+
+5) FX
+-----
+Shipped eur_fx has no missing or negative prices (0.829 to 1.594).
+The 11 jumbo FX files have one missing price and no negative prices.
+Jumbo does not include eur_fx; that copy was removed because it matched
+the shipped file. The remaining eur.csv is the euro futures contract,
+not the spot FX series.

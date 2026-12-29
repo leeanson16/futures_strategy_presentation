@@ -1,0 +1,115 @@
+instrument,pst_instrument,symbol,name,source,price_dir
+us2,US2,ZT,2-year US,jumbo,private/jumbo_data/prices
+us3,US3,Z3N,3-year US,jumbo,private/jumbo_data/prices
+us5,US5,ZF,5-year US,jumbo,private/jumbo_data/prices
+us10,US10,ZN,10-year US,jumbo,private/jumbo_data/prices
+us10u,US10U,TN,10-year Ultra US,jumbo,private/jumbo_data/prices
+us20,US20,ZB,20-year US,jumbo,private/jumbo_data/prices
+us30,US30,UB,30-year US,jumbo,private/jumbo_data/prices
+liw,USIRS5ERIS,LIW,5-year US ERIS Swap,jumbo,private/jumbo_data/prices
+n1u,USIRS10,N1U,10-year US Swap,jumbo,private/jumbo_data/prices
+sofr,SOFR,GE,Eurodollar,jumbo,private/jumbo_data/prices
+oat,OAT,OAT,10-year French (OAT),jumbo,private/jumbo_data/prices
+shatz,SHATZ,GBS,2-year German (Schatz),jumbo,private/jumbo_data/prices
+bobl,BOBL,GBM,5-year German (Bobl),jumbo,private/jumbo_data/prices
+bund,BUND,GBL,10-year German (Bund),jumbo,private/jumbo_data/prices
+buxl,BUXL,GBX,20-year German (Buxl),jumbo,private/jumbo_data/prices
+btp3,BTP3,BTS,3-year Italian (BTP),jumbo,private/jumbo_data/prices
+btp,BTP,BTP,10-year Italian (BTP),jumbo,private/jumbo_data/prices
+jgb,JGB,JGB,10-year Japanese (JGB),jumbo,private/jumbo_data/prices
+kr3,KR3,3KTB,3-year Korea,jumbo,private/jumbo_data/prices
+kr10,KR10,FLKTB,10-year Korea,jumbo,private/jumbo_data/prices
+bono,BONO,FBON,10-year Spanish (Bono),jumbo,private/jumbo_data/prices
+dow_mini,DOW_mini,MYM,Dow Jones industrial (micro),jumbo,private/jumbo_data/prices
+nasdaq_micro,NASDAQ_micro,MNQ,Nasdaq (micro),jumbo,private/jumbo_data/prices
+r1000,R1000,RSV,Russell 1000 Value,jumbo,private/jumbo_data/prices
+russell_mini,RUSSELL_mini,M2K,Russell 2000 smallcap (micro),jumbo,private/jumbo_data/prices
+sp400,SP400,EMD,S&P 400 midcap (e-mini),jumbo,private/jumbo_data/prices
+sp500_micro,SP500_micro,MES,S&P 500 (micro),jumbo,private/jumbo_data/prices
+aex,AEX,EOE,Dutch AEX,jumbo,private/jumbo_data/prices
+cac,CAC,CAC40,French CAC 40,jumbo,private/jumbo_data/prices
+dax,DAX,DAX,German DAX 30,jumbo,private/jumbo_data/prices
+smi,SMI,SMI,Swiss SMI,jumbo,private/jumbo_data/prices
+djstx_small,DJSTX-SMALL,DJ200S,EU DJ Small cap 200,jumbo,private/jumbo_data/prices
+eu_div30,EU-DIV30,DJSD,EU STOXX select dividend 30,jumbo,private/jumbo_data/prices
+euro600,EURO600,DJ600,EU STOXX 600,jumbo,private/jumbo_data/prices
+eurostx,EUROSTX,ESTX50,EUROSTOXX 50,jumbo,private/jumbo_data/prices
+eu_auto,EU-AUTO,SXAP,EU Auto,jumbo,private/jumbo_data/prices
+eu_basic,EU-BASIC,SXPP,EU Basic materials,jumbo,private/jumbo_data/prices
+eu_health,EU-HEALTH,SXDP,EU Health,jumbo,private/jumbo_data/prices
+eu_insure,EU-INSURE,SXIP,EU Insurance,jumbo,private/jumbo_data/prices
+eu_oil,EU-OIL,SXEP,EU Oil,jumbo,private/jumbo_data/prices
+eu_tech,EU-TECH,SX8P,EU Technology,jumbo,private/jumbo_data/prices
+eu_travel,EU-TRAVEL,SXTP,EU Travel,jumbo,private/jumbo_data/prices
+eu_utils,EU-UTILS,SX6P,EU Utilities,jumbo,private/jumbo_data/prices
+msciasia,MSCIASIA,M1MS,MSCI Asia,jumbo,private/jumbo_data/prices
+ftsechinaa,FTSECHINAA,XINA50,FTSE China A,jumbo,private/jumbo_data/prices
+ftsechinah,FTSECHINAH,XIN01,FTSE China H,jumbo,private/jumbo_data/prices
+nifty,NIFTY,NIFTY,Indian NIFTY,jumbo,private/jumbo_data/prices
+nikkei,NIKKEI,N225M,Japan NIKKEI,jumbo,private/jumbo_data/prices
+nikkei400,NIKKEI400,JPNK400,Japan NIKKEI 400,jumbo,private/jumbo_data/prices
+mummy,MUMMY,TSEMOTHR,Japan Mothers index,jumbo,private/jumbo_data/prices
+topix,TOPIX,MNTPX,Japan TOPIX,jumbo,private/jumbo_data/prices
+kosdaq,KOSDAQ,KOSDQ150,Korea KOSDAQ,jumbo,private/jumbo_data/prices
+kospi,KOSPI,K200,Korea KOSPI,jumbo,private/jumbo_data/prices
+mscising,MSCISING,SSG,MSCI Singapore,jumbo,private/jumbo_data/prices
+ftsetaiwan,FTSETAIWAN,TWN,FTSE Taiwan,jumbo,private/jumbo_data/prices
+vix,VIX,VIX,VIX,jumbo,private/jumbo_data/prices
+v2x,V2X,V2TX,VSTOXX,jumbo,private/jumbo_data/prices
+aud,AUD,AUD,AUD/USD,jumbo,private/jumbo_data/prices
+cad,CAD,CAD,CAD/USD,jumbo,private/jumbo_data/prices
+chf,CHF,CHF,CHF/USD,jumbo,private/jumbo_data/prices
+eur,EUR,EUR,EUR/USD,jumbo,private/jumbo_data/prices
+gbp,GBP,GBP,GBP/USD,jumbo,private/jumbo_data/prices
+jpy,JPY,JPY,JPY/USD,jumbo,private/jumbo_data/prices
+nok,NOK,NOK,NOK/USD,jumbo,private/jumbo_data/prices
+nzd,NZD,NZD,NZD/USD,jumbo,private/jumbo_data/prices
+sek,SEK,SEK,SEK/USD,jumbo,private/jumbo_data/prices
+gbpeur,GBPEUR,RP,EUR/GBP,jumbo,private/jumbo_data/prices
+ry,YENEUR,RY,EUR/JPY,jumbo,private/jumbo_data/prices
+bre,BRE,BRE,BRE/USD,jumbo,private/jumbo_data/prices
+cnh,CNH,UC,USD/Offshore CNH,jumbo,private/jumbo_data/prices
+inr,INR,SIR,INR/USD,jumbo,private/jumbo_data/prices
+mxp,MXP,MXP,MXP/USD,jumbo,private/jumbo_data/prices
+rur,RUR,RUR,RUR/USD,jumbo,private/jumbo_data/prices
+sgd,SGD,SND,USD/SGD,jumbo,private/jumbo_data/prices
+aluminium,ALUMINIUM,ALI,Aluminium,jumbo,private/jumbo_data/prices
+copper,COPPER,HG,Copper,jumbo,private/jumbo_data/prices
+gold_micro,GOLD_micro,MGC,Gold (micro),jumbo,private/jumbo_data/prices
+iron,IRON,SCI,Iron,jumbo,private/jumbo_data/prices
+pallad,PALLAD,PA,Palladium,jumbo,private/jumbo_data/prices
+plat,PLAT,PL,Platinum,jumbo,private/jumbo_data/prices
+silver,SILVER,SI,Silver,jumbo,private/jumbo_data/prices
+bitcoin,BITCOIN,MBT,Bitcoin (micro),jumbo,private/jumbo_data/prices
+ethereum,ETHEREUM,ETHUSDRR,Ethereum,jumbo,private/jumbo_data/prices
+brent_last,BRENT-LAST,BZ,Brent Crude last day,jumbo,private/jumbo_data/prices
+crude_w_mini,CRUDE_W_mini,QM,WTI Crude (mini),jumbo,private/jumbo_data/prices
+gas_last,GAS-LAST,HH,Gas last day,jumbo,private/jumbo_data/prices
+gasoiline,GASOILINE,RB,Gasoline,jumbo,private/jumbo_data/prices
+gas_us_mini,GAS_US_mini,QG,Henry Hub Gas (mini),jumbo,private/jumbo_data/prices
+heatoil,HEATOIL,HO,Heating Oil,jumbo,private/jumbo_data/prices
+bbcomm,BBCOMM,AIGCI,Bloomberg Commodity,jumbo,private/jumbo_data/prices
+cheese,CHEESE,CSC,Cheese,jumbo,private/jumbo_data/prices
+corn,CORN,ZC,Corn,jumbo,private/jumbo_data/prices
+feedcow,FEEDCOW,GF,Feeder Cattle,jumbo,private/jumbo_data/prices
+leanhog,LEANHOG,HE,Lean Hogs,jumbo,private/jumbo_data/prices
+livecow,LIVECOW,LE,Live Cattle,jumbo,private/jumbo_data/prices
+oaties,OATIES,ZO,Oats,jumbo,private/jumbo_data/prices
+redwheat,REDWHEAT,KE,Red Wheat,jumbo,private/jumbo_data/prices
+rice,RICE,ZR,Rice,jumbo,private/jumbo_data/prices
+soybean,SOYBEAN,ZS,Soybeans,jumbo,private/jumbo_data/prices
+soymeal,SOYMEAL,ZM,Soybean Meal,jumbo,private/jumbo_data/prices
+soyoil,SOYOIL,ZL,Soybean Oil,jumbo,private/jumbo_data/prices
+wheat,WHEAT,ZW,Wheat,jumbo,private/jumbo_data/prices
+euribor,EURIBOR,FEI,Euribor,market_data,private/market_data/prices
+sonia3,SONIA3,SON,SONIA,market_data,private/market_data/prices
+gilt,GILT,R,Gilt,market_data,private/market_data/prices
+cad10,CAD10,CGB,10Y Canadian Bond,market_data,private/market_data/prices
+aus10,AUS10,XT,10Y Australian Bond,market_data,private/market_data/prices
+ftse100,FTSE100,Z,FTSE 100,market_data,private/market_data/prices
+hang,HANG,HSI,Hang Seng Index,market_data,private/market_data/prices
+spi200,SPI200,AP,SPI 200,market_data,private/market_data/prices
+sugar11,SUGAR11,SB,Sugar No. 11,market_data,private/market_data/prices
+cotton2,COTTON2,CT,Cotton No. 2,market_data,private/market_data/prices
+msciem,MSCIEM,MFS,MSCI EM,market_data,private/market_data/prices
+gas_nl,GAS_NL,TFM,Dutch TTF Gas,market_data,private/market_data/prices

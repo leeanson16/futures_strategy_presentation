@@ -1,0 +1,30 @@
+Jumbo static instrument selection
+=================================
+Sample: 2000-01-01 through 2021-12-31. First 70% trains the selection. Last 30% is the test.
+Capital 50,000,000, risk target 20%, turnover 5, assumed pre-cost Sharpe 0.4.
+Eligible markets with at least 252 training days: 73 of 97. Skipped 5.
+Train: 2000-01-03 -> 2015-12-09 (4529 rows).
+Test: 2015-12-10 -> 2021-12-31 (1941 rows).
+IDM raw 5.082, used 2.500. Selector peak score 10.114. Selected score 10.114.
+
+Train, before costs, IDM cap applied: Sharpe=0.4636, ann_mean=0.0495, ann_std=0.1068
+Test, before costs, IDM cap applied: Sharpe=0.9335, ann_mean=0.1211, ann_std=0.1297
+
+Selected book:
+   1  PA Palladium [Metals] weight 6.25%, test Sharpe 0.91, test ann 0.030, share of test return 24.7%
+   2  VIX VIX [Vol] weight 12.50%, test Sharpe -0.16, test ann -0.011, share of test return -9.3%
+   3  MES S&P 500 (micro) [Equity] weight 12.50%, test Sharpe 1.04, test ann 0.064, share of test return 52.6%
+   4  GBS 2-year German (Schatz) [Bond] weight 12.50%, test Sharpe 0.38, test ann 0.020, share of test return 16.7%
+   5  EUR EUR/USD [FX] weight 12.50%, test Sharpe -0.18, test ann -0.010, share of test return -8.6%
+   6  SMI Swiss SMI [Equity] weight 12.50%, test Sharpe 0.98, test ann 0.061, share of test return 50.0%
+   7  V2TX VSTOXX [Vol] weight 12.50%, test Sharpe -0.16, test ann -0.011, share of test return -9.4%
+   8  SXTP EU Travel [Sector] weight 12.50%, test Sharpe 0.11, test ann 0.007, share of test return 6.1%
+   9  CHF CHF/USD [FX] weight 6.25%, test Sharpe 0.01, test ann 0.000, share of test return 0.3%
+Rejected next: ZR Rice, selector score 8.243.
+
+Skipped:
+  LIW 5-year US ERIS Swap: no price file
+  N1U 10-year US Swap: no price file
+  NIFTY Indian NIFTY: no price file
+  RY EUR/JPY: no price file
+  HH Gas last day: no last-day gas series

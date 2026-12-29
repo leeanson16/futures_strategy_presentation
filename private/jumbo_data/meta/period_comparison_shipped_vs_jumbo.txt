@@ -1,0 +1,68 @@
+Time period analysis: shipped root CSVs vs imported jumbo data
+================================================================
+
+Measured from the files on disk after duplicate jumbo series were removed
+and truncated series were rebuilt. No jumbo price or carry file is truncated.
+
+1) Shipped daily prices
+-----------------------
+Series            Start        End         Rows
+sp500             1982-09-14   2022-09-30  10188
+us10              1982-08-30   2022-09-30  10096
+us5               1989-05-31   2022-11-03   8722
+us2               2000-03-02   2022-11-03   5916
+gas               1990-07-26   2022-09-09   8071
+vix1, vix2, vix3  2006-11-13   2022-11-03   4169 each
+eurostx           2014-03-13   2022-11-03   2256
+eur_fx            1999-09-06   2022-11-03   6014
+
+Outer window: 1982-08-30 (us10) through 2022-11-03.
+Hourly sp500, us10, and us2 run from early October 2013 through 2022-11-03.
+There is no jumbo hourly data.
+
+Carry files match those price dates except:
+  sp500 carry ends 2022-09-09, nine sessions before the price file.
+  us10 carry ends 2022-11-03, past the price file's 2022-09-30.
+  gas carry has 8382 rows against 8071 price rows over the same start and end.
+
+2) Imported jumbo
+-----------------
+90 price series, 90 carry series, 11 FX series.
+None still share a market with a shipped CSV. Those copies were removed
+(sp500_micro, us10, us2, us5, eurostx, gas_last, gas_us_mini, vix, eur_fx).
+
+Prices:
+  earliest start  1970-02-03  soyoil (54.1 years, 13755 rows)
+  latest start    2021-03-12  msciasia (3.0 years, 782 rows)
+  median start    2009-04-16
+  shortest 25% start on or after 2015-06-11
+  ends            75 series on 2024-03-28, 15 on 2024-03-29
+  history         3.0 to 54.1 years, median 16.1 years
+
+Start decade: 1970s 17, 1980s 7, 1990s 7, 2000s 17, 2010s 33, 2020s 9.
+
+The 15 series that end 2024-03-29 are the Asian and FX-linked names:
+mscising, jgb, topix, ftsechinaa, nikkei, cnh, kospi, kr10, kr3,
+nikkei400, mummy, kosdaq, sgd, ftsetaiwan, ftsechinah.
+
+FX files all end 2024-03-29. gbp_fx starts 1971-01-04. sek_fx starts 2022-06-14
+and is the short FX series (466 rows).
+
+Carry dates match the price file for every market except iron: the carry file
+also has 2024-03-17 and 2024-03-24, so 2769 rows against 2767.
+
+3) How the two windows relate
+------------------------------
+Jumbo continues past every shipped series. From the latest shipped end
+(2022-11-03) to the jumbo US/Europe end (2024-03-28) is 511 days.
+From the earlier shipped ends (2022-09-09 and 2022-09-30) the extra history
+is about 536 to 566 days.
+
+18 of 90 jumbo price series cover the whole shipped outer window
+(start on or before 1982-08-30 and end on or after 2022-11-03).
+31 start by 2000-01-01 and still reach the shipped end.
+
+Names that only share letters with a shipped file are different markets
+and were kept: eur futures (1999-06-15 to 2024-03-28), euro600
+(2005-12-13 to 2024-03-28), gasoiline (1985-01-15 to 2024-03-28),
+us10u (2016-03-02 to 2024-03-28), us20 (1978-05-31 to 2024-03-28).

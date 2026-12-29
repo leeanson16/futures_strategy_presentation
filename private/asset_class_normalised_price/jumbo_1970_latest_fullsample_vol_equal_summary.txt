@@ -1,0 +1,33 @@
+Asset-class normalised price jumbo, one book, volatility class not fixed
+================================
+Requested window: 1970-01-01 through latest, 2026-12-18.
+No expanding window. Risk, FX, the forecast, weights, correlation, IDM, and the cost reference are not limited to data before the trade.
+Position starts after one calendar month. Loaded instruments in the sample: 102. Skipped 0.
+Capital 50,000,000, risk target 20%, IDM 2.500 (raw 3.686, cap 2.5).
+Each asset class, including volatility, gets an equal share.
+Asset classes: Agricultural 14.3%, Bonds and interest rates 14.3%, Energies 14.3%, Equity 14.3%, FX 14.3%, Metals 14.3%, Volatility 14.3%.
+EWMAC 2, 4, 8, 16, 32, and 64 on the asset-class normalised price, divided by the instrument's own daily volatility. FDM 1.26, cap +/-20, times the position divided by 10, then a 10% no-trade buffer. Profits use the adjusted price. Costs included, rolls excluded.
+Returns: 13993, 1975-05-02 -> 2026-12-18.
+The figures below are the after-cost stats of this one book.
+
+Stats (natural / daily):
+  ann_mean: 0.108445
+  ann_std: 0.135301
+  sharpe_ratio: 0.801508
+  skew: 0.075757
+  avg_drawdown: 0.073145
+  max_drawdown: 0.670061
+  quant_ratio_lower: 2.641361
+  quant_ratio_upper: 2.641361
+
+Stats (monthly):
+  ann_mean: 0.114728
+  ann_std: 0.149688
+  sharpe_ratio: 0.766447
+  skew: 1.794798
+  avg_drawdown: 0.053800
+  max_drawdown: 0.651920
+  quant_ratio_lower: 2.786489
+  quant_ratio_upper: 2.786489
+
+Before costs daily: Sharpe=0.829976, ann_mean=0.112279, ann_std=0.135279

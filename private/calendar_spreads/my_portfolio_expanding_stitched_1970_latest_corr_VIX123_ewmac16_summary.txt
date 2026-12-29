@@ -1,0 +1,48 @@
+Calendar spreads VIX123 ewmac16 my portfolio, stitched expanding calendar years, correlation weights
+======================================================
+Requested window: 1970-01-01 through latest, 2022-11-03.
+Spread dates 2008-01-02 -> 2022-11-03.
+One relative-value instrument. Correlation weight 1. IDM 1.
+Capital 50,000,000, risk target 20%.
+VIX123 ewmac16, cap +/-20, times the position divided by 10, then a 10 percent no-trade buffer. Costs included, rolls excluded.
+First in-sample year starts only after one year of prices, on 2009-01-02.
+First in-sample year: 2010. Out-of-sample years: 2011 through 2021. Windows: 11.
+Risk, the rule, and the cash cost used on a date are measured before that date.
+The unfinished latest year is not scored.
+Stitched out-of-sample returns: 2803, 2011-01-03 -> 2021-12-31.
+The figures below are the after-cost stats of the stitched out-of-sample returns.
+
+Stitched out-of-sample stats (natural / daily):
+  ann_mean: 0.089819
+  ann_std: 0.176317
+  sharpe_ratio: 0.509417
+  skew: 0.714345
+  avg_drawdown: 0.123440
+  max_drawdown: 0.386684
+  quant_ratio_lower: 13.306068
+  quant_ratio_upper: 13.306068
+
+Stitched out-of-sample stats (monthly):
+  ann_mean: 0.089404
+  ann_std: 0.076791
+  sharpe_ratio: 1.164260
+  skew: 1.571487
+  avg_drawdown: 0.012863
+  max_drawdown: 0.087691
+  quant_ratio_lower: -10.153712
+  quant_ratio_upper: -10.153712
+
+Before costs daily: Sharpe=0.522896, ann_mean=0.092078, ann_std=0.176093
+
+Out-of-sample windows:
+  IS 2010-01-01 to 2010-12-31 (1 year), OOS 2011, instruments 1, IDM 1.000, daily Sharpe 1.6547, monthly Sharpe 2.3661
+  IS 2010-01-01 to 2011-12-31 (2 years), OOS 2012, instruments 1, IDM 1.000, daily Sharpe 1.8167, monthly Sharpe 4.1868
+  IS 2010-01-01 to 2012-12-31 (3 years), OOS 2013, instruments 1, IDM 1.000, daily Sharpe 0.8851, monthly Sharpe 1.4867
+  IS 2010-01-01 to 2013-12-31 (4 years), OOS 2014, instruments 1, IDM 1.000, daily Sharpe -0.1308, monthly Sharpe -0.4015
+  IS 2010-01-01 to 2014-12-31 (5 years), OOS 2015, instruments 1, IDM 1.000, daily Sharpe -0.0371, monthly Sharpe -0.7308
+  IS 2010-01-01 to 2015-12-31 (6 years), OOS 2016, instruments 1, IDM 1.000, daily Sharpe -0.0735, monthly Sharpe -0.4435
+  IS 2010-01-01 to 2016-12-31 (7 years), OOS 2017, instruments 1, IDM 1.000, daily Sharpe -0.1248, monthly Sharpe -0.5120
+  IS 2010-01-01 to 2017-12-31 (8 years), OOS 2018, instruments 1, IDM 1.000, daily Sharpe 0.0407, monthly Sharpe 1.2756
+  IS 2010-01-01 to 2018-12-31 (9 years), OOS 2019, instruments 1, IDM 1.000, daily Sharpe 0.1473, monthly Sharpe 0.8682
+  IS 2010-01-01 to 2019-12-31 (10 years), OOS 2020, instruments 1, IDM 1.000, daily Sharpe -0.3612, monthly Sharpe -0.6156
+  IS 2010-01-01 to 2020-12-31 (11 years), OOS 2021, instruments 1, IDM 1.000, daily Sharpe 1.0245, monthly Sharpe 2.1402
