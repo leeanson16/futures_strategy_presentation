@@ -2,8 +2,6 @@
 This is the provided example python code for the forecast strength example of the book:
 
 Edited for private/forecast_strength run: Agg backend. Forecast strength uses EWMAC(16, 64). That speed is for forecast strength only.
-Shared under https://www.gnu.org/licenses/gpl-3.0.en.html
-You may copy, modify, and share this code as long as this header is retained, and you disclose that it has been edited.
 This code comes with no warranty, is not guaranteed to be accurate, and there is no responsibility for any losses that may result from it’s use.
 
 Results may not match the book exactly as different data may be used
@@ -122,9 +120,6 @@ def calculate_risk_adjusted_forecast_for_ewmac(
 
 
 if __name__ == "__main__":
-    ## Get the files from:
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/sp500.csv
-    # and https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/US10.csv
     adjusted_prices_dict, current_prices_dict = get_data_dict()
 
     multipliers = dict(sp500=5, us10=1000)

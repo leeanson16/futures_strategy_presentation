@@ -1,8 +1,6 @@
 """
 This is the provided example python code for the risk target example of the book:
 
-Shared under https://www.gnu.org/licenses/gpl-3.0.en.html
-You may copy, modify, and share this code as long as this header is retained, and you disclose that it has been edited.
 This code comes with no warranty, is not guaranteed to be accurate, and there is no responsibility for any losses that may result from it’s use.
 
 Results may not match the book exactly as different data may be used
@@ -54,7 +52,6 @@ def calculate_minimum_capital(multiplier: float,
     return minimum_capital
 
 if __name__ == '__main__':
-    ## Get the file from https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/sp500.csv
     data = pd_readcsv('sp500.csv')
     data = data.dropna()
 

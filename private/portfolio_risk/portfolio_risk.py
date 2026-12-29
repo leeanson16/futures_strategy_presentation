@@ -2,8 +2,6 @@
 This is the provided example python code for the portfolio risk example of the book:
 
 Edited for private/portfolio_risk run: Agg backend; use .iloc[-1] for final fx/risk/price.
-Shared under https://www.gnu.org/licenses/gpl-3.0.en.html
-You may copy, modify, and share this code as long as this header is retained, and you disclose that it has been edited.
 This code comes with no warranty, is not guaranteed to be accurate, and there is no responsibility for any losses that may result from it’s use.
 
 Results may not match the book exactly as different data may be used
@@ -208,9 +206,6 @@ def minimum_capital_for_sub_strategy(
 
 
 if __name__ == "__main__":
-    ## Get the files from:
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/sp500.csv
-    # and https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/US10.csv
     adjusted_prices, current_prices = get_data_dict()
 
     multipliers = dict(sp500=5, us10=1000)

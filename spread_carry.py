@@ -1,8 +1,6 @@
 """
 This is the provided example python code for the spread carry example of the book:
 
-Shared under https://www.gnu.org/licenses/gpl-3.0.en.html
-You may copy, modify, and share this code as long as this header is retained, and you disclose that it has been edited.
 This code comes with no warranty, is not guaranteed to be accurate or to match the methodology in the book, and there is no responsibility for any losses that may result from it’s use.
 
 Results may not match the book exactly as different data may be used and the code may contain errors
@@ -119,11 +117,6 @@ def transform_into_RV_prices(
 
 
 if __name__ == "__main__":
-    ## Get the files from:
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/us10.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/us10_carry.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/us5_carry.csv
-    # https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/us5.csv
     (
         adjusted_prices_dict,
         current_prices_dict,

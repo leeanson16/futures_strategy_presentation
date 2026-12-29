@@ -1,8 +1,6 @@
 """
 This is the provided example python code for the static instrument selection outlined for portfolio risk in the book:
 
-Shared under https://www.gnu.org/licenses/gpl-3.0.en.html
-You may copy, modify, and share this code as long as this header is retained, and you disclose that it has been edited.
 This code comes with no warranty, is not guaranteed to be accurate, and there is no responsibility for any losses that may result from it’s use.
 
 Results may not match the book exactly as different data may be used
@@ -297,7 +295,6 @@ def get_remaining_instruments(selected_instruments: list,
     return list(remaining)
 
 if __name__ == '__main__':
-    ## Get the file from: https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/example_instrument_returns.csv
     all_returns = pd_readcsv('example_instrument_returns.csv')
     #
     # Instruments should be pre-selected to pass liquidity and cost requirements
@@ -314,7 +311,6 @@ if __name__ == '__main__':
     ## Need a figure for turnover (assumed to be the same for each instrument)
 
     ## As well as the correlations, for each instrument we require some metadata:
-    # Get the file from here:https://gitfront.io/r/user-4000052/iTvUZwEUN2Ta/AFTS-CODE/blob/instrument_config.csv
     instrument_config = pd.read_csv('instrument_config.csv', index_col='instrument')
 
     capital = 50000000
