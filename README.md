@@ -2,8 +2,6 @@
 
 Presentation copy of the futures strategies kept from the systematic trading system notes.
 
-Source book examples are shared under the GNU GPL v3 (see `LICENSE`).
-
 ## Kept strategies
 
 | Presentation name | Folder | Result kept for the quoted Sharpe |
