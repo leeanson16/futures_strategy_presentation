@@ -1,0 +1,10 @@
+Breakout, jumbo portfolio, grouped handcraft
+===============================================
+Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
+Volatility class weight 5.4000%, fixed. IDM 2.500 (raw 3.579, cap 2.5).
+Asset classes: Agricultural 15.8%, Bonds and interest rates 15.8%, Energies 15.8%, Equity 15.8%, FX 15.8%, Metals 15.8%, Volatility 5.4%.
+Breakout horizons 10, 20, 40, 80, 160, and 320, scalars 0.60, 0.67, 0.70, 0.73, 0.74, and 0.74. Each cap +/-20, equal weights, FDM 1.33, cap +/-20, then a 10% buffer. Costs included, rolls excluded. Ran 102 instruments.
+Returns: 6464, 2000-01-03 -> 2021-12-31. Capital 50,000,000.
+With costs daily: Sharpe=0.9680, ann_mean=0.0868, ann_std=0.0896, skew=-0.1832, avg_drawdown=0.0565, max_drawdown=0.1920
+With costs monthly: Sharpe=0.9414, ann_mean=0.0996, ann_std=0.1058, avg_drawdown=0.0358, max_drawdown=0.1511
+Before costs daily: Sharpe=0.9998, ann_mean=0.0901, ann_std=0.0902

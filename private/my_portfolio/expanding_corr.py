@@ -3,7 +3,7 @@ Shared pieces for an expanding my-portfolio run with correlation weights.
 
 The jumbo book is loaded by the strategy runner. The twelve copied markets
 that are not already in jumbo are added here. Instrument weights come from
-the in-sample correlation of Strategy 4 unit returns, using the chapter 4
+the in-sample correlation of Portfolio risk unit returns, using the portfolio risk
 handcraft. Those handcrafted weights are kept, so the volatility class
 weight is the sum of the volatility instrument weights.
 """
@@ -18,10 +18,10 @@ import pandas as pd
 
 ROOT = "/workspace"
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(ROOT, "private", "strategy4"))
+sys.path.insert(0, os.path.join(ROOT, "private", "portfolio_risk"))
 
-from chapter1 import MONTH
-from chapter4_handcrafting import correlationEstimate, handcraftPortfolio
+from book_stats import MONTH
+from portfolio_handcrafting import correlationEstimate, handcraftPortfolio
 import run_jumbo_handcraft as base
 
 COSTS = os.path.join(ROOT, "private/my_portfolio/costs.csv")
@@ -199,7 +199,7 @@ def expanding_windows(
         out_sample_start = strategy.year_start(out_sample_year)
         out_sample_end = strategy.year_end(out_sample_year)
 
-        # Weights, correlation, and IDM use in-sample Strategy 4 unit returns only.
+        # Weights, correlation, and IDM use in-sample Portfolio risk unit returns only.
         in_sample = unit_returns.loc[
             (unit_returns.index >= in_sample_start) & (unit_returns.index <= in_sample_end)
         ]
@@ -392,7 +392,7 @@ def write_run(strategy, prepared, unit_returns, prices, skipped, spec):
         volatility_class="volatility class from the handcrafted weights",
         volatility_weight_rule="sum of the handcrafted weights of the volatility instruments",
         weighting=(
-            "Correlation of in-sample Strategy 4 unit returns is clustered into two "
+            "Correlation of in-sample Portfolio risk unit returns is clustered into two "
             "groups. Each group gets equal risk, and the split repeats until every "
             "group has one or two instruments. The handcrafted weights are kept."
         ),
@@ -436,13 +436,13 @@ def write_run(strategy, prepared, unit_returns, prices, skipped, spec):
         "Capital %s, risk target %.0f%%, IDM capped at %.1f."
         % (f"{base.CAPITAL:,.0f}", base.RISK_TARGET * 100, base.IDM_CAP),
         "The handcrafted weights are kept. When the volatility class is active, its weight is the sum of the handcrafted weights of the volatility instruments.",
-        "Weights come from the in-sample correlation of Strategy 4 unit returns. That correlation is clustered into two groups, each group gets equal risk, and the split repeats until every group has one or two instruments.",
+        "Weights come from the in-sample correlation of Portfolio risk unit returns. That correlation is clustered into two groups, each group gets equal risk, and the split repeats until every group has one or two instruments.",
         spec["rule_line"],
         "First in-sample year starts only after one year of prices, on %s." % warmup_end.date(),
         "First in-sample year: %d. Out-of-sample years: %d through %d. Windows: %d."
         % (first_year, first_year + 1, last_year, len(windows)),
         "Risk, FX, and each rule used on a date are measured before that date.",
-        "Weights, correlation, and IDM use in-sample Strategy 4 returns only.",
+        "Weights, correlation, and IDM use in-sample Portfolio risk returns only.",
         "Stitched out-of-sample returns: %d, %s -> %s."
         % (stitched.shape[0], stitched.index.min().date(), stitched.index.max().date()),
         "The figures below are the after-cost stats of the stitched out-of-sample returns.",

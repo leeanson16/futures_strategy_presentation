@@ -1,0 +1,152 @@
+{
+  "strategy": "Forecast strength (forecast_strength.py)",
+  "description": "EWMAC forecast (fast=64/slow=256), scaled & capped \u00b120; position = forecast * avg_pos / 10; with costs",
+  "enough_data": true,
+  "data_coverage": {
+    "sp500": {
+      "rows": 10188,
+      "start": "1982-09-14",
+      "end": "2022-09-30"
+    },
+    "us10": {
+      "rows": 10096,
+      "start": "1982-08-30",
+      "end": "2022-09-30"
+    }
+  },
+  "parameters": {
+    "multipliers": {
+      "sp500": 5,
+      "us10": 1000
+    },
+    "risk_target_tau": 0.2,
+    "capital": 1000000,
+    "idm": 1.5,
+    "instrument_weights": {
+      "sp500": 0.5,
+      "us10": 0.5
+    },
+    "cost_per_contract_dict": {
+      "sp500": 0.875,
+      "us10": 5
+    },
+    "fast_span": 64,
+    "slow_span": 256,
+    "forecast_scalar": 1.91,
+    "forecast_cap": 20
+  },
+  "position_side_stats": {
+    "sp500": {
+      "pct_long": 78.60789318672688,
+      "pct_short": 21.39210681327312,
+      "pct_flat": 0.0,
+      "final_position": -28.570649300216076,
+      "final_forecast": -6.945024190435284,
+      "mean_abs_forecast": 8.894115938042933
+    },
+    "us10": {
+      "pct_long": 72.14186645531998,
+      "pct_short": 27.85813354468001,
+      "pct_flat": 0.0,
+      "final_position": -28.224580230478477,
+      "final_forecast": -17.578215005667513,
+      "mean_abs_forecast": 9.310358220833606
+    }
+  },
+  "regression_vs_long_only": {
+    "beta": 0.5573485358622446,
+    "daily_alpha": 0.00010067594179743604,
+    "annual_alpha_pct": 2.5773041100143628,
+    "rvalue": 0.47634602020303246
+  },
+  "stats": {
+    "sp500": {
+      "natural": {
+        "ann_mean": 0.046051796320744715,
+        "ann_std": 0.16301189729439317,
+        "sharpe_ratio": 0.2825057378332144,
+        "skew": -1.6335713646788208,
+        "avg_drawdown": 0.20940211413419405,
+        "max_drawdown": 0.6154786270537249,
+        "quant_ratio_lower": 2.2555499220144677,
+        "quant_ratio_upper": 2.2555499220144677
+      },
+      "monthly": {
+        "ann_mean": 0.045709220263135224,
+        "ann_std": 0.14732766750681697,
+        "sharpe_ratio": 0.31025550758156284,
+        "skew": -0.5402156279838825,
+        "avg_drawdown": 0.17023434258687317,
+        "max_drawdown": 0.5517893254051558,
+        "quant_ratio_lower": 1.8828120090363685,
+        "quant_ratio_upper": 1.8828120090363685
+      }
+    },
+    "us10": {
+      "natural": {
+        "ann_mean": 0.06853447738967136,
+        "ann_std": 0.17001592524828973,
+        "sharpe_ratio": 0.40310622248818295,
+        "skew": -0.15289274273276648,
+        "avg_drawdown": 0.23152566478842157,
+        "max_drawdown": 0.5918423513200033,
+        "quant_ratio_lower": 2.4965134106352274,
+        "quant_ratio_upper": 2.4965134106352274
+      },
+      "monthly": {
+        "ann_mean": 0.0674101949350916,
+        "ann_std": 0.17667579042377635,
+        "sharpe_ratio": 0.3815474365412534,
+        "skew": 0.4297519864169084,
+        "avg_drawdown": 0.1916097164959351,
+        "max_drawdown": 0.5592122992126579,
+        "quant_ratio_lower": 2.779432297380581,
+        "quant_ratio_upper": 2.779432297380581
+      }
+    },
+    "aggregate": {
+      "natural": {
+        "ann_mean": 0.11373270878118148,
+        "ann_std": 0.2463036541818783,
+        "sharpe_ratio": 0.46175810569662806,
+        "skew": -0.7258720025006843,
+        "avg_drawdown": 0.23388407798267685,
+        "max_drawdown": 0.9616313047620992,
+        "quant_ratio_lower": 1.7575505548898671,
+        "quant_ratio_upper": 1.7575505548898671
+      },
+      "monthly": {
+        "ann_mean": 0.11311941519822682,
+        "ann_std": 0.23914184295471194,
+        "sharpe_ratio": 0.4730222607661725,
+        "skew": 0.07415725226248682,
+        "avg_drawdown": 0.18165996297099665,
+        "max_drawdown": 0.871399502303293,
+        "quant_ratio_lower": 1.8510235389431005,
+        "quant_ratio_upper": 1.8510235389431005
+      }
+    },
+    "long_only_benchmark": {
+      "natural": {
+        "ann_mean": 0.1578180653959377,
+        "ann_std": 0.2105069949623052,
+        "sharpe_ratio": 0.7497046139687551,
+        "skew": -0.41401447042430406,
+        "avg_drawdown": 0.0932968436884515,
+        "max_drawdown": 0.6428940652833841,
+        "quant_ratio_lower": 1.2744895686191564,
+        "quant_ratio_upper": 1.2744895686191564
+      },
+      "monthly": {
+        "ann_mean": 0.15696704542271372,
+        "ann_std": 0.20799567531659413,
+        "sharpe_ratio": 0.7546649476427394,
+        "skew": -0.23037846062293385,
+        "avg_drawdown": 0.07454365635111641,
+        "max_drawdown": 0.6098089077546529,
+        "quant_ratio_lower": 1.0982727954405251,
+        "quant_ratio_upper": 1.0982727954405251
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+Asset-class carry, jumbo portfolio, grouped handcraft
+===============================================
+Window 1970-01-01 through 2022-09-30. Position starts after one calendar month.
+Volatility class weight 5.4000%, fixed. IDM 2.500 (raw 3.426, cap 2.5).
+Asset classes: Agricultural 15.8%, Bonds and interest rates 15.8%, Energies 15.8%, Equity 15.8%, FX 15.8%, Metals 15.8%, Volatility 5.4%.
+Relative carry inside each handcraft group. Smoothed span 90, minus the group median, times 50, cap +/-20, then a 10% buffer. Costs included, rolls excluded. Ran 102 instruments.
+Returns: 14274, 1970-03-04 -> 2022-09-30. Capital 50,000,000.
+With costs daily: Sharpe=0.5251, ann_mean=0.0293, ann_std=0.0557, skew=-0.5919, avg_drawdown=0.0515, max_drawdown=0.2743
+With costs monthly: Sharpe=0.5329, ann_mean=0.0310, ann_std=0.0582, avg_drawdown=0.0427, max_drawdown=0.2438
+Before costs daily: Sharpe=0.5434, ann_mean=0.0306, ann_std=0.0563

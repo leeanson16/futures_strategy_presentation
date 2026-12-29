@@ -1,9 +1,0 @@
-Strategy 9, S&P 500 only
-========================
-Window 2000-01-01 through 2021-12-31. Position starts when the volatility estimate exists.
-Weight 100%. IDM 1. No volatility market, so the 5.4% class weight is not used.
-EWMAC speeds 2 4 8 16 32 64. FDM 1.26. Cost $0.875 per contract, scaled with volatility. 10% buffer. Rolls excluded.
-Returns: 5622, 2000-01-03 -> 2021-12-31. Capital 1,000,000.
-With costs daily: Sharpe=-0.0255, ann_mean=-0.0052, ann_std=0.2052, skew=-0.8979, avg_drawdown=0.4269, max_drawdown=0.8522
-With costs monthly: Sharpe=-0.0311, ann_mean=-0.0052, ann_std=0.1683, avg_drawdown=0.3385, max_drawdown=0.7474
-Before costs daily: Sharpe=-0.0194, ann_mean=-0.0040, ann_std=0.2052

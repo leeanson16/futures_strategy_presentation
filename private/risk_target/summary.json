@@ -1,0 +1,39 @@
+{
+  "strategy": "Risk target (risk_target.py)",
+  "description": "Fixed-risk position sizing on S&P futures; constant risk target tau=0.2, capital=100000",
+  "data_file": "sp500.csv",
+  "data_rows": 10188,
+  "data_start": "1982-09-14",
+  "data_end": "2022-09-30",
+  "enough_data": true,
+  "parameters": {
+    "multiplier": 5,
+    "risk_target_tau": 0.2,
+    "capital": 100000,
+    "fx": 1.0,
+    "instrument_risk_ann_perc": 0.23405868594200582,
+    "final_price": 3641.5,
+    "final_position_contracts": 4.693047118313067,
+    "minimum_capital": 85232.4704857814
+  },
+  "stats_natural": {
+    "ann_mean": 0.07454854722720042,
+    "ann_std": 0.16282700280125678,
+    "sharpe_ratio": 0.4578389698555884,
+    "skew": -1.0558534331593132,
+    "avg_drawdown": 0.08994888999409513,
+    "max_drawdown": 0.6611944812307216,
+    "quant_ratio_lower": 1.6951062518784825,
+    "quant_ratio_upper": 1.6951062518784825
+  },
+  "stats_monthly": {
+    "ann_mean": 0.07400851584623415,
+    "ann_std": 0.12757119693417662,
+    "sharpe_ratio": 0.5801349961811567,
+    "skew": -0.5142429555363429,
+    "avg_drawdown": 0.07684189416165182,
+    "max_drawdown": 0.5697351141031377,
+    "quant_ratio_lower": 0.9932301706526572,
+    "quant_ratio_upper": 0.9932301706526572
+  }
+}

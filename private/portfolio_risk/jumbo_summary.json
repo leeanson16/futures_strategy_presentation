@@ -1,0 +1,80 @@
+{
+  "strategy": "Portfolio risk, jumbo portfolio",
+  "enough_data_for_full_appendix_c": false,
+  "appendix_c_instruments": 102,
+  "instruments_run": 97,
+  "skipped": [
+    {
+      "market_code": "LIW",
+      "name": "5-year US ERIS Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "N1U",
+      "name": "10-year US Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "NIFTY",
+      "name": "Indian NIFTY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "RY",
+      "name": "EUR/JPY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "HH",
+      "name": "Gas last day",
+      "reason": "jumbo gas_last was removed and there is no separate shipped last-day gas series"
+    }
+  ],
+  "parameters": {
+    "capital": 50000000,
+    "risk_target_tau": 0.2,
+    "weights": "equal",
+    "idm_raw": 2.9135654565777727,
+    "idm_used": 2.5,
+    "idm_cap": 2.5,
+    "costs": "not included; portfolio risk percentage returns are pre-cost"
+  },
+  "aggregate": {
+    "ann_mean": 0.0437001418492867,
+    "ann_std": 0.0921601449594443,
+    "sharpe_ratio": 0.47417614054879414,
+    "skew": -6.308121223582651,
+    "avg_drawdown": 0.13218844101947924,
+    "max_drawdown": 0.5201999957066303,
+    "quant_ratio_lower": 1.8624322953875454,
+    "quant_ratio_upper": 1.8624322953875454
+  },
+  "data_notes": [
+    "Repaired jumbo prices are used where the file is still in the jumbo set.",
+    "us2, us5, us10, eurostx, sp500, vix1, and gas come from the shipped CSVs because those jumbo copies were removed.",
+    "gas_last is omitted so shipped gas is not counted twice.",
+    "LIW, N1U, NIFTY, and RY have no source prices.",
+    "Equal weights are used. The book handcrafted jumbo weight table is not in this repository.",
+    "EUR FX uses the jumbo eur_fx file, which runs past the shipped EUR sample."
+  ],
+  "aggregate_windows": {
+    "from_2000": {
+      "sharpe_ratio": 0.7446,
+      "ann_mean": 0.0833,
+      "ann_std": 0.1119,
+      "max_drawdown": 0.5202
+    },
+    "from_2010": {
+      "sharpe_ratio": 0.549,
+      "ann_mean": 0.0686,
+      "ann_std": 0.1249,
+      "max_drawdown": 0.5202
+    },
+    "from_2015": {
+      "sharpe_ratio": 0.4016,
+      "ann_mean": 0.0541,
+      "ann_std": 0.1348,
+      "max_drawdown": 0.5202
+    }
+  }
+}

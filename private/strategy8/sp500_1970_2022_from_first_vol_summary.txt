@@ -1,9 +1,0 @@
-Strategy 8, S&P 500 only
-========================
-Window 1970-01-01 through 2022-09-30. Position starts when the volatility estimate exists.
-Weight 100%. IDM 1. No volatility market, so the 5.4% class weight is not used.
-EWMAC(16, 64) forecast, capped at +/-20, times the position divided by 10, then a 10% no-trade buffer. Cost $0.875 per contract, scaled with volatility. Rolls excluded.
-Returns: 10186, 1982-09-16 -> 2022-09-30. Capital 1,000,000.
-With costs daily: Sharpe=0.0322, ann_mean=0.0065, ann_std=0.2011, skew=-0.8659, avg_drawdown=0.2745, max_drawdown=0.7044
-With costs monthly: Sharpe=0.0394, ann_mean=0.0064, ann_std=0.1632, avg_drawdown=0.2217, max_drawdown=0.6311
-Before costs daily: Sharpe=0.0350, ann_mean=0.0070, ann_std=0.2011

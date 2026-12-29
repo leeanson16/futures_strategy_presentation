@@ -4,7 +4,7 @@ Expanding calendar-year runs for strategies 28 to 30 on my portfolio.
 Each chapter book is one relative-value instrument. The legs are already in
 my portfolio, so the correlation weight is 1 and the instrument
 diversification multiplier is 1. Risk, the rule, and the cash cost used on a
-date come from data before that date. Weights use in-sample Strategy 4 unit
+date come from data before that date. Weights use in-sample Portfolio risk unit
 returns only. Capital is 50,000,000 and the risk target is 20%.
 """
 
@@ -21,27 +21,27 @@ import pandas as pd
 
 ROOT = "/workspace"
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(ROOT, "private", "strategy4"))
+sys.path.insert(0, os.path.join(ROOT, "private", "portfolio_risk"))
 
-import chapter1
-import chapter28
-from chapter1 import MONTH, calculate_perc_returns, calculate_stats
+import book_stats
+import spread_carry
+from book_stats import MONTH, calculate_perc_returns, calculate_stats
 
-_TRUE_SUM_AT_FREQUENCY = chapter1.sum_at_frequency
+_TRUE_SUM_AT_FREQUENCY = book_stats.sum_at_frequency
 
 
-def _sum_at_frequency(perc_return, at_frequency=chapter1.NATURAL):
+def _sum_at_frequency(perc_return, at_frequency=book_stats.NATURAL):
     # Pandas no longer accepts the book's "1M" offset. Month-end is the same bucket.
     if at_frequency == MONTH:
         return perc_return.resample("ME").sum()
     return _TRUE_SUM_AT_FREQUENCY(perc_return, at_frequency=at_frequency)
 
 
-chapter1.sum_at_frequency = _sum_at_frequency
-from chapter3 import standardDeviation
-from chapter7 import calculate_forecast_for_ewmac
-from chapter8 import apply_buffer_single_period
-from chapter10 import calculate_forecast_for_carry
+book_stats.sum_at_frequency = _sum_at_frequency
+from variable_risk import standardDeviation
+from forecast_strength import calculate_forecast_for_ewmac
+from buffering import apply_buffer_single_period
+from carry import calculate_forecast_for_carry
 import run_jumbo_handcraft as base
 
 base.SAMPLE_END = pd.Timestamp("2026-12-31")
@@ -60,10 +60,10 @@ STAT_KEYS = (
 CARRY_COLUMNS = ("PRICE", "CARRY", "PRICE_CONTRACT", "CARRY_CONTRACT")
 
 
-def stats_row(series, at_frequency=chapter1.NATURAL):
+def stats_row(series, at_frequency=book_stats.NATURAL):
     # The book quantile functions write NaN back into the series they are given.
     clean = series.copy()
-    chapter1.sum_at_frequency = _sum_at_frequency
+    book_stats.sum_at_frequency = _sum_at_frequency
     return {key: float(value) for key, value in calculate_stats(clean, at_frequency).items()}
 
 
@@ -187,7 +187,7 @@ def build_book(spec):
             current=current[stub],
             cost=config.loc[cost_stub],
         )
-    built = chapter28.transform_into_RV_prices(
+    built = spread_carry.transform_into_RV_prices(
         adjusted_prices_dict=adjusted,
         carry_prices_dict=carry,
         multipliers=multipliers,

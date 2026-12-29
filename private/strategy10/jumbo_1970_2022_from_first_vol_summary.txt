@@ -1,9 +1,0 @@
-Strategy 10, jumbo portfolio, grouped handcraft
-===============================================
-Window 1970-01-01 through 2022-09-30. Position starts when the volatility estimate exists.
-Volatility class weight 5.4000%. IDM 2.500 (raw 3.451, cap 2.5).
-Carry smoothed over 5, 20, 60, and 120 days, FDM 1.04, then a 10% buffer. Costs included, rolls excluded. Ran 102 instruments.
-Returns: 14296, 1970-02-05 -> 2022-09-30. Capital 50,000,000.
-With costs daily: Sharpe=0.6442, ann_mean=0.0722, ann_std=0.1121, skew=56.8768, avg_drawdown=0.0474, max_drawdown=0.2804
-With costs monthly: Sharpe=0.6531, ann_mean=0.0766, ann_std=0.1172, avg_drawdown=0.0358, max_drawdown=0.2423
-Before costs daily: Sharpe=0.6545, ann_mean=0.0737, ann_std=0.1125

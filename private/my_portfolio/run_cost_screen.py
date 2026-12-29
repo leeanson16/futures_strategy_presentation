@@ -7,15 +7,15 @@ private/market_data. SOFR is already in the jumbo set, so it is not added twice.
 Cash cost per contract is the spread cost times the multiplier, plus the
 commission. Commission is the largest of the block, per-trade, and percentage
 charges. The risk-adjusted cost divides that cash cost by price, multiplier,
-and the chapter 3 annual volatility. Price and volatility are the latest
+and the variable risk annual volatility. Price and volatility are the latest
 values in each price file.
 
-Strategy 3 passes when the annual cost is below 0.10 SR units:
+Variable risk passes when the annual cost is below 0.10 SR units:
 cost per trade times (rolls per year times 2, plus turnover of 3).
 
-Strategy 11 passes when at least one of its rules has turnover below
+Combined passes when at least one of its rules has turnover below
 (0.15 - cost per trade times rolls per year times 2) / cost per trade.
-The rule turnovers are the book figures used by strategy 11.
+The rule turnovers are the book figures used by combined.
 """
 
 import json
@@ -28,15 +28,15 @@ import pandas as pd
 ROOT = "/workspace"
 sys.path.insert(0, ROOT)
 
-from chapter3 import standardDeviation
+from variable_risk import standardDeviation
 
 OUT_DIR = os.path.dirname(os.path.abspath(__file__))
 COSTS = os.path.join(OUT_DIR, "costs.csv")
 JUMBO_PRICES = os.path.join(ROOT, "private/jumbo_data/prices")
 MARKET_PRICES = os.path.join(ROOT, "private/market_data/prices")
-STRATEGY3_LIMIT = 0.10
-STRATEGY3_TURNOVER = 3.0
-STRATEGY11_LIMIT = 0.15
+VARIABLE_RISK_LIMIT = 0.10
+VARIABLE_RISK_TURNOVER = 3.0
+COMBINED_LIMIT = 0.15
 EWMAC_TURNOVER = [(2, 98.5), (4, 50.2), (8, 25.4), (16, 13.2), (32, 7.6), (64, 5.2)]
 CARRY_TURNOVER = [(5, 5.75), (20, 3.12), (60, 1.82), (120, 1.22)]
 
@@ -123,14 +123,14 @@ def screen_row(row):
     )
     denom = price * float(row.multiplier) * ann_vol
     sr_cost = cash / denom if denom > 0 and ann_vol > 0 else np.nan
-    strategy3_cost = sr_cost * (rolls * 2 + STRATEGY3_TURNOVER) if np.isfinite(sr_cost) else np.nan
+    variable_risk_cost = sr_cost * (rolls * 2 + VARIABLE_RISK_TURNOVER) if np.isfinite(sr_cost) else np.nan
     if np.isfinite(sr_cost) and sr_cost > 0:
-        strategy11_limit = (STRATEGY11_LIMIT - sr_cost * rolls * 2) / sr_cost
+        combined_limit = (COMBINED_LIMIT - sr_cost * rolls * 2) / sr_cost
     else:
-        strategy11_limit = np.nan
-    ewmac, carry_spans = kept_rules(strategy11_limit) if np.isfinite(strategy11_limit) else ([], [])
-    strategy3_pass = bool(np.isfinite(strategy3_cost) and strategy3_cost < STRATEGY3_LIMIT and not missing_cost)
-    strategy11_pass = bool((ewmac or carry_spans) and not missing_cost)
+        combined_limit = np.nan
+    ewmac, carry_spans = kept_rules(combined_limit) if np.isfinite(combined_limit) else ([], [])
+    variable_risk_pass = bool(np.isfinite(variable_risk_cost) and variable_risk_cost < VARIABLE_RISK_LIMIT and not missing_cost)
+    combined_pass = bool((ewmac or carry_spans) and not missing_cost)
     return dict(
         instrument=stub,
         symbol=row.symbol,
@@ -145,12 +145,12 @@ def screen_row(row):
         cash_cost=cash,
         rolls_per_year=rolls,
         sr_cost=None if not np.isfinite(sr_cost) else float(sr_cost),
-        strategy3_annual_cost=None if not np.isfinite(strategy3_cost) else float(strategy3_cost),
-        strategy3_pass=strategy3_pass,
-        strategy11_max_turnover=None if not np.isfinite(strategy11_limit) else float(strategy11_limit),
-        strategy11_ewmac=ewmac,
-        strategy11_carry=carry_spans,
-        strategy11_pass=strategy11_pass,
+        variable_risk_annual_cost=None if not np.isfinite(variable_risk_cost) else float(variable_risk_cost),
+        variable_risk_pass=variable_risk_pass,
+        combined_max_turnover=None if not np.isfinite(combined_limit) else float(combined_limit),
+        combined_ewmac=ewmac,
+        combined_carry=carry_spans,
+        combined_pass=combined_pass,
         cost_missing=missing_cost,
     )
 
@@ -161,13 +161,13 @@ def main():
     table = pd.DataFrame(rows)
     table.to_csv(os.path.join(OUT_DIR, "cost_screen.csv"), index=False)
     summary = dict(
-        strategy3_limit=STRATEGY3_LIMIT,
-        strategy3_turnover=STRATEGY3_TURNOVER,
-        strategy11_limit=STRATEGY11_LIMIT,
-        strategy3_pass=[row["instrument"] for row in rows if row["strategy3_pass"]],
-        strategy3_fail=[row["instrument"] for row in rows if not row["strategy3_pass"] and not row["cost_missing"]],
-        strategy11_pass=[row["instrument"] for row in rows if row["strategy11_pass"]],
-        strategy11_fail=[row["instrument"] for row in rows if not row["strategy11_pass"] and not row["cost_missing"]],
+        variable_risk_limit=VARIABLE_RISK_LIMIT,
+        variable_risk_turnover=VARIABLE_RISK_TURNOVER,
+        combined_limit=COMBINED_LIMIT,
+        variable_risk_pass=[row["instrument"] for row in rows if row["variable_risk_pass"]],
+        variable_risk_fail=[row["instrument"] for row in rows if not row["variable_risk_pass"] and not row["cost_missing"]],
+        combined_pass=[row["instrument"] for row in rows if row["combined_pass"]],
+        combined_fail=[row["instrument"] for row in rows if not row["combined_pass"] and not row["cost_missing"]],
         cost_missing=[row["instrument"] for row in rows if row["cost_missing"]],
         rows=rows,
     )
@@ -176,8 +176,8 @@ def main():
     lines = [
         "Cost screen for the new markets",
         "Cash cost is spread times multiplier, plus commission.",
-        "Strategy 3 passes below 0.10 SR a year, using turnover 3 and two trades per roll.",
-        "Strategy 11 passes when at least one rule stays inside the 0.15 SR speed limit.",
+        "Variable risk passes below 0.10 SR a year, using turnover 3 and two trades per roll.",
+        "Combined passes when at least one rule stays inside the 0.15 SR speed limit.",
         "",
     ]
     for row in rows:
@@ -185,16 +185,16 @@ def main():
             lines.append("%s (%s): costs are missing, so neither screen can be scored." % (row["instrument"], row["symbol"]))
             continue
         lines.append(
-            "%s (%s): SR cost %.4f, rolls %d, strategy 3 annual cost %.4f %s, strategy 11 max turnover %.2f %s"
+            "%s (%s): SR cost %.4f, rolls %d, variable risk annual cost %.4f %s, combined max turnover %.2f %s"
             % (
                 row["instrument"],
                 row["symbol"],
                 row["sr_cost"],
                 row["rolls_per_year"],
-                row["strategy3_annual_cost"],
-                "pass" if row["strategy3_pass"] else "fail",
-                row["strategy11_max_turnover"],
-                "pass" if row["strategy11_pass"] else "fail",
+                row["variable_risk_annual_cost"],
+                "pass" if row["variable_risk_pass"] else "fail",
+                row["combined_max_turnover"],
+                "pass" if row["combined_pass"] else "fail",
             )
         )
     text = "\n".join(lines) + "\n"

@@ -1,9 +1,9 @@
 """
-Expanding correlation-weight runs for strategies 19 to 25 on my portfolio.
+Expanding correlation-weight runs for the later strategies on my portfolio.
 
 These strategies did not already have a causal expanding jumbo runner.
 Risk, FX, and each forecast used on a date come from data before that date.
-Weights come from the in-sample correlation of Strategy 4 unit returns.
+Weights come from the in-sample correlation of Portfolio risk unit returns.
 The cash cost is measured at the price known before the in-sample end, then
 scaled by price volatility known before the trade.
 """
@@ -16,20 +16,20 @@ import pandas as pd
 
 ROOT = "/workspace"
 sys.path.insert(0, ROOT)
-sys.path.insert(0, os.path.join(ROOT, "private", "strategy4"))
+sys.path.insert(0, os.path.join(ROOT, "private", "portfolio_risk"))
 sys.path.insert(0, os.path.join(ROOT, "private", "my_portfolio"))
 
-from chapter1 import BUSINESS_DAYS_IN_YEAR, MONTH, calculate_perc_returns
-from chapter3 import standardDeviation
-from chapter8 import apply_buffer_single_period
-from chapter10 import calculate_smoothed_carry
-from chapter11 import calculate_combined_forecast
-from chapter17 import calculate_normalised_price
-from chapter18 import get_normalised_price_for_asset_class
-from chapter19 import relative_price_for_instrument
-from chapter21 import calculate_forecast_for_breakout
-from chapter23 import calculate_forecast_for_accel
-from chapter24 import calculate_forecast_for_skew
+from book_stats import BUSINESS_DAYS_IN_YEAR, MONTH, calculate_perc_returns
+from variable_risk import standardDeviation
+from buffering import apply_buffer_single_period
+from carry import calculate_smoothed_carry
+from combined import calculate_combined_forecast
+from normalised_price import calculate_normalised_price
+from asset_class_normalised_price import get_normalised_price_for_asset_class
+from relative_price import relative_price_for_instrument
+from breakout import calculate_forecast_for_breakout
+from acceleration import calculate_forecast_for_accel
+from skew import calculate_forecast_for_skew
 import expanding_corr
 import run_jumbo_handcraft as base
 
@@ -47,10 +47,10 @@ TREND_RULES = [
 ]
 
 
-def strategy4():
+def portfolio_risk():
     return expanding_corr.load_strategy(
-        os.path.join(ROOT, "private", "strategy4", "run_jumbo_expanding_stitched_latest.py"),
-        "strategy4_jumbo",
+        os.path.join(ROOT, "private", "portfolio_risk", "run_jumbo_expanding_stitched_latest.py"),
+        "portfolio_risk_jumbo",
     )
 
 
@@ -84,7 +84,7 @@ def resolve_carry_path(book, stub):
 
 
 def load_costed_book(need_carry):
-    book = strategy4()
+    book = portfolio_risk()
     config = pd.read_csv(CONFIG).set_index("instrument")
     instruments, skipped = expanding_corr.load_book(book, with_carry=need_carry)
     kept = []
@@ -283,7 +283,7 @@ def forecast_scalars(rules_by_instrument, in_sample_end):
     return scalars
 
 
-def strategy19_forecast(rules, scalars):
+def relative_price_forecast(rules, scalars):
     scaled = []
     for horizon, _smooth in HORIZONS:
         scaled.append((rules[horizon] * scalars[horizon]).clip(-20, 20))
@@ -475,7 +475,7 @@ def expanding_forecast_windows(book, prepared, unit_returns, prices, kind):
         plain_returns = {}
         for item in eligible:
             if kind == 19:
-                forecast = strategy19_forecast(item["rules"], scalars)
+                forecast = relative_price_forecast(item["rules"], scalars)
             else:
                 forecast = item["forecast"]
             scale = weights[item["stub"]] * idm
@@ -613,7 +613,7 @@ def weekly_correlations(prepared):
     return ordered, pd.DatetimeIndex(week_dates), np.stack(week_corr)
 
 
-def strategy25_positions(prepared, weights, idm, calendar, ordered, week_dates, week_corr, held):
+def dynamic_optimisation_positions(prepared, weights, idm, calendar, ordered, week_dates, week_corr, held):
     by_name = {item["stub"]: item for item in prepared}
     count = len(ordered)
     dates = len(calendar)
@@ -696,7 +696,7 @@ def strategy25_positions(prepared, weights, idm, calendar, ordered, week_dates, 
     }
 
 
-def expanding_strategy25(book, prepared, unit_returns, prices):
+def expanding_dynamic_optimisation(book, prepared, unit_returns, prices):
     for item in prepared:
         item["forecast"] = calculate_combined_forecast(
             adjusted_price=item["frame"]["adjusted"],
@@ -762,7 +762,7 @@ def expanding_strategy25(book, prepared, unit_returns, prices):
                 ]
             )
         calendar = calendar.sort_values()
-        positions, held = strategy25_positions(
+        positions, held = dynamic_optimisation_positions(
             prepared, weights, idm, calendar, ordered, week_dates, week_corr, held
         )
         cost_returns = {}
@@ -817,7 +817,7 @@ def expanding_strategy25(book, prepared, unit_returns, prices):
                 stats_natural_precost=book.stats_row(reported_precost),
             )
         )
-        print("strategy 25 finished out-of-sample year %d" % out_sample_year, flush=True)
+        print("dynamic optimisation finished out-of-sample year %d" % out_sample_year, flush=True)
         in_sample_year += 1
     stitched_returns = pd.concat(stitched).sort_index()
     stitched_returns = stitched_returns[~stitched_returns.index.duplicated(keep="last")]
@@ -901,12 +901,12 @@ def write_later_run(book, windows, stitched, stitched_precost, warmup_end, first
         "Capital %s, risk target %.0f%%, IDM capped at %.1f."
         % (f"{base.CAPITAL:,.0f}", base.RISK_TARGET * 100, base.IDM_CAP),
         "The handcrafted weights are kept. When the volatility class is active, its weight is the sum of the handcrafted weights of the volatility instruments.",
-        "Weights come from the in-sample correlation of Strategy 4 unit returns. That correlation is clustered into two groups, each group gets equal risk, and the split repeats until every group has one or two instruments.",
+        "Weights come from the in-sample correlation of Portfolio risk unit returns. That correlation is clustered into two groups, each group gets equal risk, and the split repeats until every group has one or two instruments.",
         spec["rule_line"],
         "First in-sample year: %d. Out-of-sample years: %d through %d. Windows: %d."
         % (first_year, windows[0]["out_sample_year"], last_year, len(windows)),
         "Risk, FX, and each rule used on a date are measured before that date.",
-        "Weights, correlation, and IDM use in-sample Strategy 4 returns only.",
+        "Weights, correlation, and IDM use in-sample Portfolio risk returns only.",
         "Stitched out-of-sample returns: %d, %s -> %s."
         % (stitched.shape[0], stitched.index.min().date(), stitched.index.max().date()),
         "The figures below are the after-cost stats of the stitched out-of-sample returns.",
