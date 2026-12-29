@@ -1,9 +1,0 @@
-Strategy 30, VIX calendar spread and butterfly
-==============================================
-Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
-Calendar VIX12, rule ewmac16. Both legs are VIX, so the 5.4% volatility weight is not applied. IDM 1.
-VIX12 with ewmac16, cap +/-20, then a 10% buffer. Both legs are VIX, so the 5.4% volatility weight is not applied. Costs included, rolls excluded. Ran 1 instrument.
-Returns: 3836, 2006-12-14 -> 2021-12-31. Capital 2,000,000.
-With costs daily: Sharpe=0.4760, ann_mean=0.0450, ann_std=0.0944, skew=-0.3342, avg_drawdown=0.0757, max_drawdown=0.2481
-With costs monthly: Sharpe=0.5111, ann_mean=0.0447, ann_std=0.0874, avg_drawdown=0.0519, max_drawdown=0.1567
-Before costs daily: Sharpe=0.4868, ann_mean=0.0460, ann_std=0.0944

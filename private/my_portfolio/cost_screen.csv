@@ -1,4 +1,4 @@
-instrument,symbol,name,asof,price,ann_vol,multiplier,currency,spread_cost,commission,cash_cost,rolls_per_year,sr_cost,strategy3_annual_cost,strategy3_pass,strategy11_max_turnover,strategy11_ewmac,strategy11_carry,strategy11_pass,cost_missing
+instrument,symbol,name,asof,price,ann_vol,multiplier,currency,spread_cost,commission,cash_cost,rolls_per_year,sr_cost,variable_risk_annual_cost,variable_risk_pass,combined_max_turnover,combined_ewmac,combined_carry,combined_pass,cost_missing
 sofr,SR3,Secured Overnight Financing Rate 3-month average of rates,2026-12-16,95.705,0.010140657007484271,2500.0,USD,0.003,2.12,9.620000000000001,4,0.003964919207204439,0.04361411127924883,True,29.83179231683792,"[8, 16, 32, 64]","[5, 20, 60, 120]",True,False
 euribor,FEI,Three Month EURIBOR,2026-12-23,96.88,0.007719430542443047,2500.0,EUR,0.0072,2.0,20.0,4,0.010697211756799363,0.11766932932479299,False,6.022345580347793,[64],"[5, 20, 60, 120]",True,False
 sonia3,SON,Three Month SONIA,2026-12-16,95.72,0.008481411278868168,2500.0,GBP,0.0025,0.0,6.25,4,0.003079421908933607,0.03387364099826968,True,40.710441256795654,"[8, 16, 32, 64]","[5, 20, 60, 120]",True,False

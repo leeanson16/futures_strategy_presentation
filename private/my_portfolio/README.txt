@@ -15,4 +15,4 @@ develop f387a18e:
 Cash cost per contract = spread_cost * multiplier + commission.
 MSCIEM spread is 0.18 and PerBlock commission is 2.07.
 
-cost_screen.csv is the strategy 3 and strategy 11 cost screen for those 13 markets.
+cost_screen.csv is the variable risk and combined cost screen for those 13 markets.

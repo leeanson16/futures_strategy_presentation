@@ -1,0 +1,45 @@
+Calendar spreads, VIX calendar spread and butterfly
+==============================================
+Requested sample: 2000-01-01 through 2021-12-31.
+The three VIX tenors start on 2006-11-13, so there is no 2000-2006 history.
+VIX123: short 1 second month, long 0.5 front month, long 0.5 third month, from 2008-01-01.
+VIX12: short 1 second month and long 1 front month.
+Four separate books: VIX123 and VIX12, each with EWMAC 16 alone and Carry 60 alone.
+Each forecast has a diversification multiplier of 1. Both calendars are VIX, so the 5.4% volatility weight is not applied.
+Capital 2,000,000, risk target 10%, IDM 1. VIX cash cost 2.38 per contract.
+
+VIX123_ewmac16
+Cash cost of one calendar unit: 4.7600.
+With costs: Sharpe=0.6197, ann_mean=0.0484, ann_std=0.0781, max_drawdown=0.0949
+Before costs: Sharpe=0.6363, ann_mean=0.0497, ann_std=0.0782, max_drawdown=0.0922
+Long calendar with costs: Sharpe=-0.1934, ann_mean=-0.0269, ann_std=0.1390, max_drawdown=0.6863
+Regression versus the long calendar: beta=0.0385, annual alpha=4.33%.
+Return rows: 3572, 2008-01-04 -> 2021-12-31. Average absolute position 57.8.
+From 2010 Sharpe=0.6777. From 2015 Sharpe=0.1829.
+
+VIX123_carry60
+Cash cost of one calendar unit: 4.7600.
+With costs: Sharpe=0.2772, ann_mean=0.0411, ann_std=0.1485, max_drawdown=0.3520
+Before costs: Sharpe=0.3005, ann_mean=0.0446, ann_std=0.1483, max_drawdown=0.3330
+Long calendar with costs: Sharpe=-0.1934, ann_mean=-0.0269, ann_std=0.1390, max_drawdown=0.6863
+Regression versus the long calendar: beta=-0.4761, annual alpha=2.58%.
+Return rows: 3572, 2008-01-04 -> 2021-12-31. Average absolute position 118.7.
+From 2010 Sharpe=0.3331. From 2015 Sharpe=-0.0524.
+
+VIX12_ewmac16
+Cash cost of one calendar unit: 4.7600.
+With costs: Sharpe=0.4706, ann_mean=0.0444, ann_std=0.0942, max_drawdown=0.2481
+Before costs: Sharpe=0.4812, ann_mean=0.0453, ann_std=0.0942, max_drawdown=0.2467
+Long calendar with costs: Sharpe=-0.2161, ann_mean=-0.0289, ann_std=0.1339, max_drawdown=0.7763
+Regression versus the long calendar: beta=-0.1404, annual alpha=3.92%.
+Return rows: 3856, 2006-11-15 -> 2021-12-31. Average absolute position 41.3.
+From 2010 Sharpe=0.5494. From 2015 Sharpe=0.0047.
+
+VIX12_carry60
+Cash cost of one calendar unit: 4.7600.
+With costs: Sharpe=0.1672, ann_mean=0.0394, ann_std=0.2356, max_drawdown=1.1105
+Before costs: Sharpe=0.1731, ann_mean=0.0407, ann_std=0.2352, max_drawdown=1.1032
+Long calendar with costs: Sharpe=-0.2161, ann_mean=-0.0289, ann_std=0.1339, max_drawdown=0.7763
+Regression versus the long calendar: beta=-1.5183, annual alpha=-0.58%.
+Return rows: 3856, 2006-11-15 -> 2021-12-31. Average absolute position 94.3.
+From 2010 Sharpe=0.0917. From 2015 Sharpe=-0.3229.

@@ -1,9 +1,0 @@
-Strategy 29, US 2-year, 5-year, and 10-year butterfly
-=====================================================
-Window 2000-01-01 through 2021-12-31. Position starts when the volatility estimate exists.
-One bond butterfly, so the 5.4% volatility weight is not applied. IDM 1. Rule carry60.
-Short 1 US 5-year, long 1.5 US 2-years, and long 0.25 US 10-years. Forecast carry60, cap +/-20, then a 10% buffer. One bond butterfly, so the 5.4% volatility weight is not applied. Costs included, rolls excluded. Ran 1 instrument.
-Returns: 5493, 2000-03-06 -> 2021-12-31. Capital 2,000,000.
-With costs daily: Sharpe=0.3917, ann_mean=0.0528, ann_std=0.1347, skew=0.3174, avg_drawdown=0.1026, max_drawdown=0.3240
-With costs monthly: Sharpe=0.3997, ann_mean=0.0518, ann_std=0.1297, avg_drawdown=0.0901, max_drawdown=0.2928
-Before costs daily: Sharpe=0.4046, ann_mean=0.0545, ann_std=0.1347

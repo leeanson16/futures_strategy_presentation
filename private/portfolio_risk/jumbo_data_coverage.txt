@@ -1,0 +1,9 @@
+Portfolio risk Jumbo portfolio (Appendix C) — data check
+=================================================
+
+Appendix C Jumbo instruments: 102
+Copied into private/jumbo_data/prices: 102
+Still missing: 0
+
+Source: https://github.com/leeanson16/futures_trading_strategies (data/futures/)
+See private/jumbo_data/README.txt and meta/mapping_appendix_c_to_pst.csv

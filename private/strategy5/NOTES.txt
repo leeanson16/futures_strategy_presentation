@@ -1,3 +1,0 @@
-Strategy 5 = chapter5.py (EWMAC trend filter on Strat 4-style positions, with costs).
-Data: sp500.csv + us10.csv at repo root.
-Root chapter5.py left unchanged.

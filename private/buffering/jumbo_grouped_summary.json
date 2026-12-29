@@ -1,0 +1,95 @@
+{
+  "strategy": "Buffering, jumbo portfolio, grouped handcrafted weights",
+  "method": "Portfolio risk grouped weights with volatility instruments fixed at 5.4%, then a capped EWMAC(16, 64) forecast (forecast * position / 10) with a 10% no-trade buffer. Costs included, rolls excluded.",
+  "enough_data_for_full_appendix_c": false,
+  "appendix_c_instruments": 102,
+  "instruments_run": 97,
+  "skipped": [
+    {
+      "market_code": "LIW",
+      "name": "5-year US ERIS Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "N1U",
+      "name": "10-year US Swap",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "NIFTY",
+      "name": "Indian NIFTY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "RY",
+      "name": "EUR/JPY",
+      "reason": "no price file in the source dataset"
+    },
+    {
+      "market_code": "HH",
+      "name": "Gas last day",
+      "reason": "jumbo gas_last was removed and there is no separate shipped last-day gas series"
+    }
+  ],
+  "parameters": {
+    "capital": 50000000,
+    "risk_target_tau": 0.2,
+    "idm_raw": 3.553020374329063,
+    "idm_used": 2.5,
+    "idm_cap": 2.5,
+    "volatility_weight": 0.054,
+    "sample_start": "2000-01-01",
+    "sample_end": "2021-12-31",
+    "costs": "instrument config cash cost, deflated with volatility; no roll costs"
+  },
+  "aggregate_with_costs": {
+    "ann_mean": 0.10221464086023249,
+    "ann_std": 0.12429809804734016,
+    "sharpe_ratio": 0.8223347136116519,
+    "skew": 0.3083468026695105,
+    "avg_drawdown": 0.07610957355521894,
+    "max_drawdown": 0.29483035898119025,
+    "quant_ratio_lower": 1.8685111131661643,
+    "quant_ratio_upper": 1.8685111131661643
+  },
+  "aggregate_precost": {
+    "ann_mean": 0.10385427180119741,
+    "ann_std": 0.1242869730140626,
+    "sharpe_ratio": 0.8356006207460431,
+    "skew": 0.3107702372399426,
+    "avg_drawdown": 0.07451528318098702,
+    "max_drawdown": 0.2876250494193777,
+    "quant_ratio_lower": 1.865209234472628,
+    "quant_ratio_upper": 1.865209234472628
+  },
+  "long_only_with_costs": {
+    "ann_mean": 0.08310065202278437,
+    "ann_std": 0.10749197866613842,
+    "sharpe_ratio": 0.7730870066211025,
+    "skew": -0.15938780927784432,
+    "avg_drawdown": 0.13507435129647388,
+    "max_drawdown": 0.5465927127175456,
+    "quant_ratio_lower": 1.3117715808964339,
+    "quant_ratio_upper": 1.3117715808964339
+  },
+  "regression_vs_long_only": {
+    "beta": 0.049748006103300955,
+    "annual_alpha": 0.09821781901271037
+  },
+  "aggregate_windows": {
+    "from_2010": {
+      "sharpe_ratio": 0.6710332642660723,
+      "ann_mean": 0.08339973661899015,
+      "ann_std": 0.12428554746865902,
+      "max_drawdown": 0.2948303589811869,
+      "rows": 3798
+    },
+    "from_2015": {
+      "sharpe_ratio": 0.4657794250241381,
+      "ann_mean": 0.06305443533598165,
+      "ann_std": 0.13537402458838532,
+      "max_drawdown": 0.29483035898118715,
+      "rows": 2235
+    }
+  }
+}

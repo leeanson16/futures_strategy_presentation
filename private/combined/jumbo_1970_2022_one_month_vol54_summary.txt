@@ -1,0 +1,10 @@
+Combined, jumbo portfolio, grouped handcraft
+===============================================
+Window 1970-01-01 through 2022-09-30. Position starts after one calendar month.
+Volatility class weight 5.4000%, fixed. IDM 2.500 (raw 3.426, cap 2.5).
+Rules whose turnover exceeds [0.15 - cost x rolls x 2] / cost are dropped. Trend 60%, carry 40% when both remain. Costs included, rolls excluded from the backtest. Ran 102 instruments.
+Rule sets: EWMAC 2,4,8,16,32,64; carry 5,20,60,120 (98); EWMAC 4,8,16,32,64; carry 5,20,60,120 (3); EWMAC 8,16,32,64; carry 5,20,60,120 (1)
+Returns: 14274, 1970-03-04 -> 2022-09-30. Capital 50,000,000.
+With costs daily: Sharpe=1.0640, ann_mean=0.0820, ann_std=0.0771, skew=-0.1921, avg_drawdown=0.0371, max_drawdown=0.2490
+With costs monthly: Sharpe=1.0497, ann_mean=0.0870, ann_std=0.0829, avg_drawdown=0.0209, max_drawdown=0.1986
+Before costs daily: Sharpe=1.0878, ann_mean=0.0843, ann_std=0.0775

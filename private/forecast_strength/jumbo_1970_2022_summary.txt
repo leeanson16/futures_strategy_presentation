@@ -1,0 +1,18 @@
+Forecast strength jumbo portfolio, grouped handcrafted weights
+=======================================================
+Sample: 1970-01-01 through 2022-12-31.
+A market is added after one calendar month of prices.
+Volatility weight 5.4%. The other asset classes share the rest equally.
+EWMAC(16, 64) forecast, capped at +/-20, times the portfolio risk position divided by 10. Costs included, rolls excluded.
+Enough for the full 102-market Appendix C book test: yes.
+Ran 102 instruments. Skipped 0.
+Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.358, cap 2.5).
+
+With costs: Sharpe=0.8199, ann_mean=0.0768, ann_std=0.0937, skew=0.0333, quant_ratio_lower=2.4971, quant_ratio_upper=2.4971, avg_drawdown=0.0490, max_drawdown=0.2850
+Before costs: Sharpe=0.8347, ann_mean=0.0782, ann_std=0.0937, skew=0.0387, avg_drawdown=0.0478, max_drawdown=0.2784
+Long-only with costs: Sharpe=0.5190, ann_mean=0.0429, ann_std=0.0827, max_drawdown=0.5613
+Regression versus long-only: beta=-0.0240, annual alpha=7.79%.
+Return rows: 14366, 1970-03-04 -> 2022-12-31
+From 2000 Sharpe=0.7786. From 2010 Sharpe=0.6192. From 2015 Sharpe=0.4877.
+
+Skipped:

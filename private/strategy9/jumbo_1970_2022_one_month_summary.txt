@@ -1,9 +1,0 @@
-Strategy 9, jumbo portfolio, grouped handcraft
-==============================================
-Window 1970-01-01 through 2022-09-30. Position starts after one calendar month.
-Volatility class weight 5.4000%. IDM 2.500 (raw 3.426, cap 2.5).
-Cost-filtered EWMAC speeds 2, 4, 8, 16, 32, and 64. Speed 16 is EWMAC(16, 64). 10% buffer. Costs included, rolls excluded. Ran 102 instruments.
-Returns: 14274, 1970-03-04 -> 2022-09-30. Capital 50,000,000.
-With costs daily: Sharpe=0.9222, ann_mean=0.0811, ann_std=0.0880, skew=0.2482, avg_drawdown=0.0518, max_drawdown=0.2661
-With costs monthly: Sharpe=0.8459, ann_mean=0.0860, ann_std=0.1017, avg_drawdown=0.0309, max_drawdown=0.2121
-Before costs daily: Sharpe=0.9511, ann_mean=0.0840, ann_std=0.0883

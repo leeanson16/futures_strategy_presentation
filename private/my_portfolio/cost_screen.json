@@ -1,8 +1,8 @@
 {
-  "strategy3_limit": 0.1,
-  "strategy3_turnover": 3.0,
-  "strategy11_limit": 0.15,
-  "strategy3_pass": [
+  "variable_risk_limit": 0.1,
+  "variable_risk_turnover": 3.0,
+  "combined_limit": 0.15,
+  "variable_risk_pass": [
     "sofr",
     "sonia3",
     "gilt",
@@ -16,10 +16,10 @@
     "msciem",
     "gas_nl"
   ],
-  "strategy3_fail": [
+  "variable_risk_fail": [
     "euribor"
   ],
-  "strategy11_pass": [
+  "combined_pass": [
     "sofr",
     "euribor",
     "sonia3",
@@ -34,7 +34,7 @@
     "msciem",
     "gas_nl"
   ],
-  "strategy11_fail": [],
+  "combined_fail": [],
   "cost_missing": [],
   "rows": [
     {
@@ -51,22 +51,22 @@
       "cash_cost": 9.620000000000001,
       "rolls_per_year": 4,
       "sr_cost": 0.003964919207204439,
-      "strategy3_annual_cost": 0.04361411127924883,
-      "strategy3_pass": true,
-      "strategy11_max_turnover": 29.83179231683792,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.04361411127924883,
+      "variable_risk_pass": true,
+      "combined_max_turnover": 29.83179231683792,
+      "combined_ewmac": [
         8,
         16,
         32,
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     },
     {
@@ -83,19 +83,19 @@
       "cash_cost": 20.0,
       "rolls_per_year": 4,
       "sr_cost": 0.010697211756799363,
-      "strategy3_annual_cost": 0.11766932932479299,
-      "strategy3_pass": false,
-      "strategy11_max_turnover": 6.022345580347793,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.11766932932479299,
+      "variable_risk_pass": false,
+      "combined_max_turnover": 6.022345580347793,
+      "combined_ewmac": [
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     },
     {
@@ -112,22 +112,22 @@
       "cash_cost": 6.25,
       "rolls_per_year": 4,
       "sr_cost": 0.003079421908933607,
-      "strategy3_annual_cost": 0.03387364099826968,
-      "strategy3_pass": true,
-      "strategy11_max_turnover": 40.710441256795654,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.03387364099826968,
+      "variable_risk_pass": true,
+      "combined_max_turnover": 40.710441256795654,
+      "combined_ewmac": [
         8,
         16,
         32,
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     },
     {
@@ -144,10 +144,10 @@
       "cash_cost": 5.0,
       "rolls_per_year": 4,
       "sr_cost": 0.0007897998403098501,
-      "strategy3_annual_cost": 0.00868779824340835,
-      "strategy3_pass": true,
-      "strategy11_max_turnover": 181.92153751405266,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.00868779824340835,
+      "variable_risk_pass": true,
+      "combined_max_turnover": 181.92153751405266,
+      "combined_ewmac": [
         2,
         4,
         8,
@@ -155,13 +155,13 @@
         32,
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     },
     {
@@ -178,10 +178,10 @@
       "cash_cost": 8.0,
       "rolls_per_year": 4,
       "sr_cost": 0.0011739777585427903,
-      "strategy3_annual_cost": 0.012913755343970693,
-      "strategy3_pass": true,
-      "strategy11_max_turnover": 119.77073407778077,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.012913755343970693,
+      "variable_risk_pass": true,
+      "combined_max_turnover": 119.77073407778077,
+      "combined_ewmac": [
         2,
         4,
         8,
@@ -189,13 +189,13 @@
         32,
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     },
     {
@@ -212,21 +212,21 @@
       "cash_cost": 26.605,
       "rolls_per_year": 4,
       "sr_cost": 0.004574679982330631,
-      "strategy3_annual_cost": 0.05032147980563694,
-      "strategy3_pass": true,
-      "strategy11_max_turnover": 24.789178823297824,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.05032147980563694,
+      "variable_risk_pass": true,
+      "combined_max_turnover": 24.789178823297824,
+      "combined_ewmac": [
         16,
         32,
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     },
     {
@@ -243,10 +243,10 @@
       "cash_cost": 6.3999999999999995,
       "rolls_per_year": 4,
       "sr_cost": 0.0004354668215748371,
-      "strategy3_annual_cost": 0.004790135037323208,
-      "strategy3_pass": true,
-      "strategy11_max_turnover": 336.45793013009546,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.004790135037323208,
+      "variable_risk_pass": true,
+      "combined_max_turnover": 336.45793013009546,
+      "combined_ewmac": [
         2,
         4,
         8,
@@ -254,13 +254,13 @@
         32,
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     },
     {
@@ -277,10 +277,10 @@
       "cash_cost": 105.0,
       "rolls_per_year": 12,
       "sr_cost": 0.000529380747421726,
-      "strategy3_annual_cost": 0.014293280180386603,
-      "strategy3_pass": true,
-      "strategy11_max_turnover": 259.3499342969191,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.014293280180386603,
+      "variable_risk_pass": true,
+      "combined_max_turnover": 259.3499342969191,
+      "combined_ewmac": [
         2,
         4,
         8,
@@ -288,13 +288,13 @@
         32,
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     },
     {
@@ -311,10 +311,10 @@
       "cash_cost": 19.25,
       "rolls_per_year": 4,
       "sr_cost": 0.0005720401662534637,
-      "strategy3_annual_cost": 0.006292441828788101,
-      "strategy3_pass": true,
-      "strategy11_max_turnover": 254.21934900553276,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.006292441828788101,
+      "variable_risk_pass": true,
+      "combined_max_turnover": 254.21934900553276,
+      "combined_ewmac": [
         2,
         4,
         8,
@@ -322,13 +322,13 @@
         32,
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     },
     {
@@ -345,23 +345,23 @@
       "cash_cost": 8.57,
       "rolls_per_year": 4,
       "sr_cost": 0.0016473458314979251,
-      "strategy3_annual_cost": 0.018120804146477175,
-      "strategy3_pass": true,
-      "strategy11_max_turnover": 83.0555616992733,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.018120804146477175,
+      "variable_risk_pass": true,
+      "combined_max_turnover": 83.0555616992733,
+      "combined_ewmac": [
         4,
         8,
         16,
         32,
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     },
     {
@@ -378,23 +378,23 @@
       "cash_cost": 24.97,
       "rolls_per_year": 4,
       "sr_cost": 0.002552515923529297,
-      "strategy3_annual_cost": 0.028077675158822264,
-      "strategy3_pass": true,
-      "strategy11_max_turnover": 50.76554916554602,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.028077675158822264,
+      "variable_risk_pass": true,
+      "combined_max_turnover": 50.76554916554602,
+      "combined_ewmac": [
         4,
         8,
         16,
         32,
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     },
     {
@@ -411,10 +411,10 @@
       "cash_cost": 20.07,
       "rolls_per_year": 4,
       "sr_cost": 0.0008512528385915904,
-      "strategy3_annual_cost": 0.009363781224507494,
-      "strategy3_pass": true,
-      "strategy11_max_turnover": 168.21086614897763,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.009363781224507494,
+      "variable_risk_pass": true,
+      "combined_max_turnover": 168.21086614897763,
+      "combined_ewmac": [
         2,
         4,
         8,
@@ -422,13 +422,13 @@
         32,
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     },
     {
@@ -445,10 +445,10 @@
       "cash_cost": 28.428,
       "rolls_per_year": 4,
       "sr_cost": 0.0009432735335817238,
-      "strategy3_annual_cost": 0.010376008869398962,
-      "strategy3_pass": true,
-      "strategy11_max_turnover": 151.02068133983556,
-      "strategy11_ewmac": [
+      "variable_risk_annual_cost": 0.010376008869398962,
+      "variable_risk_pass": true,
+      "combined_max_turnover": 151.02068133983556,
+      "combined_ewmac": [
         2,
         4,
         8,
@@ -456,13 +456,13 @@
         32,
         64
       ],
-      "strategy11_carry": [
+      "combined_carry": [
         5,
         20,
         60,
         120
       ],
-      "strategy11_pass": true,
+      "combined_pass": true,
       "cost_missing": false
     }
   ]

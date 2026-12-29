@@ -11,15 +11,15 @@ import os
 import numpy as np
 import pandas as pd
 
-from chapter1 import MONTH, calculate_stats
-from chapter3 import (
+from book_stats import MONTH, calculate_stats
+from variable_risk import (
     calculate_perc_returns,
     calculate_position_series_given_variable_risk,
 )
-from chapter4_static_instrument_selection import div_multiplier_from_np
-from chapter5 import calculate_perc_returns_with_costs
-from chapter8 import apply_buffer_single_period
-import chapter5
+from static_instrument_selection import div_multiplier_from_np
+from trading_costs import calculate_perc_returns_with_costs
+from buffering import apply_buffer_single_period
+import trading_costs
 import run_jumbo_grouped_handcraft as grouped
 import run_jumbo_handcraft as base
 
@@ -32,7 +32,7 @@ def _deflated_costs(stddev_series, cost_per_contract):
     return cost_per_contract * cost_deflator
 
 
-chapter5.calculate_deflated_costs = _deflated_costs
+trading_costs.calculate_deflated_costs = _deflated_costs
 
 base.SAMPLE_END = pd.Timestamp("2022-09-30")
 base.SAMPLE_START = pd.Timestamp("1970-01-01")
@@ -106,7 +106,7 @@ def read_carry(path):
 
 
 def buffer_position(optimal_position, average_position, buffer_size=0.10):
-    # Chapter 8 looks up the buffer by row. These series are indexed by date.
+    # Buffering looks up the buffer by row. These series are indexed by date.
     buffer = average_position.abs() * buffer_size
     upper = (optimal_position + buffer).ffill().round()
     lower = (optimal_position - buffer).ffill().round()

@@ -1,0 +1,10 @@
+Normalised price, jumbo portfolio, grouped handcraft
+===============================================
+Window 2000-01-01 through 2021-12-31. Position starts when the volatility estimate exists.
+Volatility class weight 14.2857%, equal with the other asset classes. IDM 2.500 (raw 4.148, cap 2.5).
+Asset classes: Agricultural 14.3%, Bonds and interest rates 14.3%, Energies 14.3%, Equity 14.3%, FX 14.3%, Metals 14.3%, Volatility 14.3%.
+Equal mix of carry spans 5, 20, 60, and 120 and EWMAC 16, 32, and 64 on the normalised price. FDM 1.29, cap +/-20, then a 10% buffer. Profits use the adjusted price. Costs included, rolls excluded. Ran 102 instruments.
+Returns: 6468, 2000-01-03 -> 2021-12-31. Capital 50,000,000.
+With costs daily: Sharpe=0.8874, ann_mean=0.1196, ann_std=0.1348, skew=-0.8187, avg_drawdown=0.0975, max_drawdown=0.4779
+With costs monthly: Sharpe=0.9435, ann_mean=0.1374, ann_std=0.1456, avg_drawdown=0.0690, max_drawdown=0.4136
+Before costs daily: Sharpe=0.9075, ann_mean=0.1228, ann_std=0.1354

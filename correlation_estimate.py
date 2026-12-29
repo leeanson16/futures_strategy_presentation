@@ -1,4 +1,4 @@
-## This code is required for: Chapter 25
+## This code is required for: Dynamic optimisation
 from dataclasses import dataclass
 from datetime import datetime
 

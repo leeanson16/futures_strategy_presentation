@@ -1,9 +1,0 @@
-Strategy 28, US 5-year versus US 10-year spread
-===============================================
-Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
-One bond spread, so the 5.4% volatility weight is not applied. IDM 1.
-Short 1 US 10-year and long 1.5 US 5-years. Carry 60, cap +/-20, then a 10% buffer. One bond spread, so the 5.4% volatility weight is not applied. Costs included, rolls excluded. Ran 1 instrument.
-Returns: 5535, 2000-01-03 -> 2021-12-31. Capital 2,000,000.
-With costs daily: Sharpe=-0.4694, ann_mean=-0.0746, ann_std=0.1589, skew=0.3144, avg_drawdown=0.9416, max_drawdown=1.9228
-With costs monthly: Sharpe=-0.4772, ann_mean=-0.0733, ann_std=0.1537, avg_drawdown=0.9156, max_drawdown=1.9155
-Before costs daily: Sharpe=-0.4652, ann_mean=-0.0739, ann_std=0.1589
