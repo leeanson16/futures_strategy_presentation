@@ -1,0 +1,14 @@
+instrument,pst_instrument,symbol,multiplier,currency,asset_class,spread_cost,per_block_cost,percentage_cost,per_trade_cost,region,description
+sofr,SOFR,SR3,2500,USD,Bond,0.003,2.12,0,0,US,Secured Overnight Financing Rate 3-month average of rates
+euribor,EURIBOR,FEI,2500,EUR,Bond,0.0072,2,0,0,EMEA,Three Month EURIBOR
+sonia3,SONIA3,SON,2500,GBP,Bond,0.0025,0,0,0,EMEA,Three Month SONIA
+gilt,GILT,R,1000,GBP,Bond,0.005,0,0,0,EMEA,UK 10 year bonds Long Gilt
+cad10,CAD10,CGB,1000,CAD,Bond,0.0056,2.4,0,0,US,Canadian 10 year bond
+aus10,AUS10,XT,8826,AUD,Bond,0.0025,4.54,0,0,ASIA,ASX 10 Year Treasury Bond Futures
+ftse100,FTSE100,Z,10,GBP,Equity,0.47,1.7,0,0,EMEA,FTSE100 Index
+hang,HANG,HSI,50,HKD,Equity,1.5,30,0,0,ASIA,Hong Kong equity index Hang Seng
+spi200,SPI200,AP,25,AUD,Equity,0.57,5,0,0,ASIA,ASX SPI200 Index
+sugar11,SUGAR11,SB,1120,USD,Ags,0.005,2.97,0,0,US,Sugar #11
+cotton2,COTTON2,CT,500,USD,Ags,0.044,2.97,0,0,US,Cotton #2
+msciem,MSCIEM,MFS,100,USD,Equity,0.18,2.07,0,0,EMEA,MSCI EM Net Total Return Index
+gas_nl,GAS_NL,TFM,744,EUR,OilGas,0.033,3.876,0,0,EMEA,Dutch TTF Natural Gas Futures

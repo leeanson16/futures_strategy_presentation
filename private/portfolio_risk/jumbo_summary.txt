@@ -1,0 +1,31 @@
+Portfolio risk jumbo portfolio
+==========================
+Enough for the full 102-market jumbo test: no.
+Ran 97 instruments. Skipped 5.
+Capital 50,000,000, risk target 20%, equal weights, IDM 2.500 (raw 2.914, cap 2.5).
+Pre-cost.
+
+Aggregate Sharpe=0.4742, ann_mean=0.0437, ann_std=0.0922, max_drawdown=0.5202
+Return rows: 14808, 1970-02-06 -> 2024-03-29
+
+Skipped:
+  LIW 5-year US ERIS Swap: no price file in the source dataset
+  N1U 10-year US Swap: no price file in the source dataset
+  NIFTY Indian NIFTY: no price file in the source dataset
+  RY EUR/JPY: no price file in the source dataset
+  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series
+
+Shipped substitutes:
+  us2 from shipped, 2000-03-02 -> 2022-11-03
+  us5 from shipped, 1989-05-31 -> 2022-11-03
+  us10 from shipped, 1982-08-30 -> 2022-09-30
+  sp500_micro from shipped, 1982-09-14 -> 2022-09-30
+  eurostx from shipped, 2014-03-13 -> 2022-11-03
+  vix from shipped, 2006-11-13 -> 2022-11-03
+  gas_us_mini from shipped, 1990-07-26 -> 2022-09-09
+
+Later windows (same fixed weights, so newer markets are missing early on):
+  from 2000: Sharpe=0.7446, ann_mean=0.0833, ann_std=0.1119, max_drawdown=0.5202
+  from 2010: Sharpe=0.5490, ann_mean=0.0686, ann_std=0.1249, max_drawdown=0.5202
+  from 2015: Sharpe=0.4016, ann_mean=0.0541, ann_std=0.1348, max_drawdown=0.5202
+Realised volatility stays under the 20% target because each market keeps a 1/97 weight even on days it does not exist yet.

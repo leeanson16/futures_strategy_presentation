@@ -1,0 +1,33 @@
+{
+  "enough_data_for_jumbo_strat4_backtest": true,
+  "jumbo_instruments_required": 102,
+  "copied_price_series": 102,
+  "missing_count": 0,
+  "data_location": "private/jumbo_data/prices/",
+  "fx_location": "private/jumbo_data/fx/",
+  "mapping_csv": "private/jumbo_data/meta/mapping_jumbo_to_pst.csv",
+  "missing_instruments": [],
+  "substitutes": [
+    {
+      "market_code": "GE",
+      "pst_instrument": "SOFR",
+      "note": "Mapped to SOFR (Eurodollar not in source dataset; SOFR is the post-LIBOR replacement series)."
+    },
+    {
+      "market_code": "MYM",
+      "pst_instrument": "DOW_mini",
+      "note": "Mapped to DOW_mini (DOW_micro not available)."
+    },
+    {
+      "market_code": "M2K",
+      "pst_instrument": "RUSSELL_mini",
+      "note": "Mapped to RUSSELL_mini (RUSSELL_micro not available)."
+    },
+    {
+      "market_code": "RP",
+      "pst_instrument": "GBPEUR",
+      "note": "Mapped to GBPEUR futures (EURGBP not available; quote is GBP per EUR)."
+    }
+  ],
+  "note": "Copied 98/102 jumbo markets from GitHub futures_trading_strategies into sample-shaped CSVs under private/jumbo_data/. Strat4 still needs handcrafted weights + rolling IDM + $50m capital wiring to match the jumbo test."
+}

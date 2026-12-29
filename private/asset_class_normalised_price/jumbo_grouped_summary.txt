@@ -1,0 +1,18 @@
+Asset-class normalised price jumbo portfolio, grouped handcrafted weights
+========================================================
+Sample: 1970-01-01 through 2022-12-31.
+Volatility instruments weight 5.4%. The other asset classes share the rest equally.
+Asset-class trend. Equal mix of EWMAC speeds 2, 4, 8, 16, 32, and 64 on the cumulative average normalised price of the handcraft asset class. Each forecast is divided by that instrument's own daily price volatility. FDM 1.26, cap +/-20, times the portfolio risk position divided by 10, then a 10% no-trade buffer. Profits use the adjusted price. Costs included, roll costs excluded.
+Enough for the full 102-market jumbo test: yes.
+Ran 102 instruments. Skipped 0.
+Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.384, cap 2.5).
+
+With costs: Sharpe=1.0488, ann_mean=0.1578, ann_std=0.1504, max_drawdown=0.3368
+Before costs: Sharpe=1.0689, ann_mean=0.1609, ann_std=0.1505, max_drawdown=0.3299
+Long-only with costs: Sharpe=0.3823, ann_mean=0.0364, ann_std=0.0953, max_drawdown=0.5650
+Regression versus long-only: beta=-0.4580, annual alpha=17.47%.
+Return rows: 14388, 1970-02-05 -> 2022-12-31
+From 2000, with costs: Sharpe=1.3467, ann_mean=0.2133, ann_std=0.1584, skew=0.2901, quant_ratio_lower=1.8653, quant_ratio_upper=1.8653, avg_drawdown=0.0658, max_drawdown=0.3368, rows=6823, 2000-01-03 -> 2022-12-31.
+From 2010 Sharpe=1.3350. From 2015 Sharpe=1.2119.
+
+Skipped:

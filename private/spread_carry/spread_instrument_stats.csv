@@ -1,0 +1,2 @@
+spread,legs,weight,cost_per_spread,rows,start,end,ann_mean,ann_std,sharpe_ratio,max_drawdown,average_abs_position
+1.5us5_minus_us10,-1.0*us10 1.5*us5,1.0,3.935,5535,2000-01-03,2021-12-31,-0.07529956338498424,0.15892923331836184,-0.4737930323626907,1.9351359511187565,167.8578652700018

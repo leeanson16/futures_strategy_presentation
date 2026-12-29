@@ -1,0 +1,23 @@
+Dynamic optimisation jumbo portfolio, grouped handcrafted weights
+========================================================
+Sample: 2000-01-01 through 2021-12-31.
+Volatility instruments weight 5.4%. The other asset classes share the rest equally.
+Dynamic optimisation of EWMAC 16, 32, and 64. Equal weights, diversification multiplier 1.03, cap +/-20. Greedy one-contract search, cost penalty 50, then a 1% tracking-error buffer. Costs included, rolls excluded.
+Enough for the full 102-market jumbo test: no.
+Ran 97 instruments. Skipped 5.
+Capital 50,000,000, risk target 20%, volatility weight 5.4%, IDM 2.500 (raw 3.553, cap 2.5).
+
+With costs: Sharpe=0.5587, ann_mean=0.0570, ann_std=0.1021, max_drawdown=0.3843
+Before costs: Sharpe=0.5937, ann_mean=0.0606, ann_std=0.1020, max_drawdown=0.3766
+Unrounded book with costs: Sharpe=0.6311, ann_mean=0.0672, ann_std=0.1066, max_drawdown=0.3131
+Long-only with costs: Sharpe=0.7731, ann_mean=0.0831, ann_std=0.1075, max_drawdown=0.5466
+Regression versus long-only: beta=0.0967, annual alpha=5.51%.
+Return rows: 6467, 2000-01-04 -> 2021-12-31
+From 2010 Sharpe=0.2810. From 2015 Sharpe=0.1943.
+
+Skipped:
+  LIW 5-year US ERIS Swap: no price file in the source dataset
+  N1U 10-year US Swap: no price file in the source dataset
+  NIFTY Indian NIFTY: no price file in the source dataset
+  RY EUR/JPY: no price file in the source dataset
+  HH Gas last day: jumbo gas_last was removed and there is no separate shipped last-day gas series

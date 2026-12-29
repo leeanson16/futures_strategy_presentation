@@ -1,0 +1,9 @@
+Carry, jumbo portfolio, grouped handcraft
+===============================================
+Window 1970-01-01 through 2022-09-30. Position starts after one calendar month.
+Volatility class weight 5.4000%. IDM 2.500 (raw 3.426, cap 2.5).
+Carry smoothed over 5, 20, 60, and 120 days, FDM 1.04, then a 10% buffer. Costs included, rolls excluded. Ran 102 instruments.
+Returns: 14274, 1970-03-04 -> 2022-09-30. Capital 50,000,000.
+With costs daily: Sharpe=0.8642, ann_mean=0.0595, ann_std=0.0689, skew=-0.4293, avg_drawdown=0.0482, max_drawdown=0.2959
+With costs monthly: Sharpe=0.8664, ann_mean=0.0631, ann_std=0.0729, avg_drawdown=0.0366, max_drawdown=0.2578
+Before costs daily: Sharpe=0.8781, ann_mean=0.0609, ann_std=0.0694

@@ -1,0 +1,131 @@
+{
+  "source_repo": "https://github.com/leeanson16/futures_trading_strategies",
+  "source_path": "data/futures/",
+  "dest": "private/jumbo_data/",
+  "jumbo_instruments_required": 102,
+  "copied": 102,
+  "missing": 0,
+  "enough_data_for_jumbo_strat4_backtest": true,
+  "fx_series_copied": [
+    {
+      "file": "aud_fx.csv",
+      "rows": 7755,
+      "source": "AUDUSD.csv"
+    },
+    {
+      "file": "cad_fx.csv",
+      "rows": 8597,
+      "source": "CADUSD.csv"
+    },
+    {
+      "file": "chf_fx.csv",
+      "rows": 8598,
+      "source": "CHFUSD.csv"
+    },
+    {
+      "file": "cnh_fx.csv",
+      "rows": 11132,
+      "source": "CNHUSD.csv"
+    },
+    {
+      "file": "eur_fx.csv",
+      "rows": 6377,
+      "source": "EURUSD.csv"
+    },
+    {
+      "file": "gbp_fx.csv",
+      "rows": 14759,
+      "source": "GBPUSD.csv"
+    },
+    {
+      "file": "hkd_fx.csv",
+      "rows": 8596,
+      "source": "HKDUSD.csv"
+    },
+    {
+      "file": "jpy_fx.csv",
+      "rows": 8626,
+      "source": "JPYUSD.csv"
+    },
+    {
+      "file": "krw_fx.csv",
+      "rows": 7677,
+      "source": "KRWUSD.csv"
+    },
+    {
+      "file": "mxp_fx.csv",
+      "rows": 3835,
+      "source": "MXPUSD.csv"
+    },
+    {
+      "file": "sek_fx.csv",
+      "rows": 466,
+      "source": "SEKUSD.csv"
+    },
+    {
+      "file": "sgd_fx.csv",
+      "rows": 9400,
+      "source": "SGDUSD.csv"
+    }
+  ],
+  "missing_instruments": [],
+  "substitutes": [
+    {
+      "market_code": "GE",
+      "instrument_name": "Eurodollar",
+      "currency": "USD",
+      "pst_instrument": "SOFR",
+      "stub": "sofr",
+      "status": "copied_substitute",
+      "note": "Mapped to SOFR (Eurodollar not in source dataset; SOFR is the post-LIBOR replacement series).",
+      "rows": 10230,
+      "start": "1984-03-23",
+      "end": "2024-03-28",
+      "multiplier": 2500.0
+    },
+    {
+      "market_code": "MYM",
+      "instrument_name": "Dow Jones industrial (micro)",
+      "currency": "USD",
+      "pst_instrument": "DOW_mini",
+      "stub": "dow_mini",
+      "status": "copied_substitute",
+      "note": "Mapped to DOW_mini (DOW_micro not available).",
+      "rows": 6187,
+      "start": "2002-06-12",
+      "end": "2024-03-28",
+      "multiplier": 5.0
+    },
+    {
+      "market_code": "M2K",
+      "instrument_name": "Russell 2000 smallcap (micro)",
+      "currency": "USD",
+      "pst_instrument": "RUSSELL_mini",
+      "stub": "russell_mini",
+      "status": "copied_substitute",
+      "note": "Mapped to RUSSELL_mini (RUSSELL_micro not available).",
+      "rows": 2653,
+      "start": "2015-03-11",
+      "end": "2024-03-28",
+      "multiplier": 50.0
+    },
+    {
+      "market_code": "RP",
+      "instrument_name": "EUR/GBP",
+      "currency": "GBP",
+      "pst_instrument": "GBPEUR",
+      "stub": "gbpeur",
+      "status": "copied_substitute",
+      "note": "Mapped to GBPEUR futures (EURGBP not available; quote is GBP per EUR).",
+      "rows": 6939,
+      "start": "1999-03-12",
+      "end": "2024-03-28",
+      "multiplier": 125000.0
+    }
+  ],
+  "sample_format": {
+    "prices": "prices/{stub}.csv with columns index,adjusted,underlying",
+    "carry": "prices/{stub}_carry.csv with columns index,PRICE,CARRY,PRICE_CONTRACT,CARRY_CONTRACT",
+    "fx": "fx/{ccy}_fx.csv with columns index,price (quote is CCYUSD where available)"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "book": "jumbo",
+  "fix_volatility_weight": true,
+  "volatility_class_weight": 0.054,
+  "asset_class_weights": {
+    "Bonds and interest rates": 0.15766666666666665,
+    "Equity": 0.15766666666666665,
+    "FX": 0.15766666666666665,
+    "Metals": 0.15766666666666665,
+    "Energies": 0.15766666666666665,
+    "Agricultural": 0.15766666666666665,
+    "Volatility": 0.054
+  },
+  "wait_one_month": false,
+  "instruments": 102,
+  "idm_raw": 3.5765462877094145,
+  "idm_used": 2.5,
+  "sample_start": "2000-01-01",
+  "sample_end": "2021-12-31",
+  "return_start": "2000-01-03",
+  "return_end": "2021-12-31",
+  "return_rows": 6468,
+  "stats_daily_with_costs": {
+    "ann_mean": 0.013697861361711257,
+    "ann_std": 0.06267239232683924,
+    "sharpe_ratio": 0.21856292464912327,
+    "skew": -1.229666085848272,
+    "avg_drawdown": 0.07496809011921521,
+    "max_drawdown": 0.4150090529452014,
+    "quant_ratio_lower": 2.0708618713414055,
+    "quant_ratio_upper": 2.0708618713414055
+  },
+  "stats_monthly_with_costs": {
+    "ann_mean": 0.015731137657590266,
+    "ann_std": 0.07048585966742356,
+    "sharpe_ratio": 0.22318146833726885,
+    "skew": -1.5230509836985366,
+    "avg_drawdown": 0.06285600674351553,
+    "max_drawdown": 0.38449381515940506,
+    "quant_ratio_lower": 0.7692621297679254,
+    "quant_ratio_upper": 0.7692621297679254
+  },
+  "stats_daily_precost": {
+    "ann_mean": 0.01964007899010378,
+    "ann_std": 0.06288148597900718,
+    "sharpe_ratio": 0.31233484203379935,
+    "skew": -1.1956019315150428,
+    "avg_drawdown": 0.06627688634111858,
+    "max_drawdown": 0.3834859860903566,
+    "quant_ratio_lower": 2.024982840387785,
+    "quant_ratio_upper": 2.024982840387785
+  }
+}

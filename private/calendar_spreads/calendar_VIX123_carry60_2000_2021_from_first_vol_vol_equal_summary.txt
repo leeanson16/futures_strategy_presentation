@@ -1,0 +1,9 @@
+Calendar spreads, VIX calendar spread and butterfly
+==============================================
+Window 2000-01-01 through 2021-12-31. Position starts when the volatility estimate exists.
+Calendar VIX123, rule carry60. Both legs are VIX, so the 5.4% volatility weight is not applied. IDM 1.
+VIX123 with carry60, cap +/-20, then a 10% buffer. Both legs are VIX, so the 5.4% volatility weight is not applied. Costs included, rolls excluded. Ran 1 instrument.
+Returns: 3572, 2008-01-04 -> 2021-12-31. Capital 2,000,000.
+With costs daily: Sharpe=0.2803, ann_mean=0.0416, ann_std=0.1484, skew=-1.9057, avg_drawdown=0.0970, max_drawdown=0.3495
+With costs monthly: Sharpe=0.3975, ann_mean=0.0415, ann_std=0.1043, avg_drawdown=0.0858, max_drawdown=0.3201
+Before costs daily: Sharpe=0.3005, ann_mean=0.0446, ann_std=0.1483

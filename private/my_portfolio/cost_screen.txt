@@ -1,0 +1,18 @@
+Cost screen for the new markets
+Cash cost is spread times multiplier, plus commission.
+Variable risk passes below 0.10 SR a year, using turnover 3 and two trades per roll.
+Combined passes when at least one rule stays inside the 0.15 SR speed limit.
+
+sofr (SR3): SR cost 0.0040, rolls 4, variable risk annual cost 0.0436 pass, combined max turnover 29.83 pass
+euribor (FEI): SR cost 0.0107, rolls 4, variable risk annual cost 0.1177 fail, combined max turnover 6.02 pass
+sonia3 (SON): SR cost 0.0031, rolls 4, variable risk annual cost 0.0339 pass, combined max turnover 40.71 pass
+gilt (R): SR cost 0.0008, rolls 4, variable risk annual cost 0.0087 pass, combined max turnover 181.92 pass
+cad10 (CGB): SR cost 0.0012, rolls 4, variable risk annual cost 0.0129 pass, combined max turnover 119.77 pass
+aus10 (XT): SR cost 0.0046, rolls 4, variable risk annual cost 0.0503 pass, combined max turnover 24.79 pass
+ftse100 (Z): SR cost 0.0004, rolls 4, variable risk annual cost 0.0048 pass, combined max turnover 336.46 pass
+hang (HSI): SR cost 0.0005, rolls 12, variable risk annual cost 0.0143 pass, combined max turnover 259.35 pass
+spi200 (AP): SR cost 0.0006, rolls 4, variable risk annual cost 0.0063 pass, combined max turnover 254.22 pass
+sugar11 (SB): SR cost 0.0016, rolls 4, variable risk annual cost 0.0181 pass, combined max turnover 83.06 pass
+cotton2 (CT): SR cost 0.0026, rolls 4, variable risk annual cost 0.0281 pass, combined max turnover 50.77 pass
+msciem (MFS): SR cost 0.0009, rolls 4, variable risk annual cost 0.0094 pass, combined max turnover 168.21 pass
+gas_nl (TFM): SR cost 0.0009, rolls 4, variable risk annual cost 0.0104 pass, combined max turnover 151.02 pass

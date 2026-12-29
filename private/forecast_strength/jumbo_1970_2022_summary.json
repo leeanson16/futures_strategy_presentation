@@ -1,0 +1,78 @@
+{
+  "strategy": "Forecast strength, jumbo portfolio, grouped handcrafted weights",
+  "method": "Portfolio risk grouped weights with volatility fixed at 5.4%, then scaled by a capped EWMAC(16, 64) forecast (forecast * position / 10). A market is added after one calendar month of prices. Costs included, rolls excluded.",
+  "enough_data_for_full_jumbo": true,
+  "jumbo_instruments": 102,
+  "instruments_run": 102,
+  "skipped": [],
+  "parameters": {
+    "capital": 50000000,
+    "risk_target_tau": 0.2,
+    "idm_raw": 3.357956446439873,
+    "idm_used": 2.5,
+    "idm_cap": 2.5,
+    "volatility_weight": 0.054,
+    "ewmac_fast": 16,
+    "ewmac_slow": 64,
+    "sample_start": "1970-01-01",
+    "sample_end": "2022-12-31",
+    "costs": "instrument config cash cost, deflated with volatility; no roll costs"
+  },
+  "aggregate_with_costs": {
+    "ann_mean": 0.07680329071912798,
+    "ann_std": 0.09367305571782082,
+    "sharpe_ratio": 0.8199080315100316,
+    "skew": 0.033332723629373714,
+    "avg_drawdown": 0.048992641042844655,
+    "max_drawdown": 0.28500910906360266,
+    "quant_ratio_lower": 2.49710963616705,
+    "quant_ratio_upper": 2.49710963616705
+  },
+  "aggregate_precost": {
+    "ann_mean": 0.0781740292304966,
+    "ann_std": 0.09366042207930388,
+    "sharpe_ratio": 0.8346538216996857,
+    "skew": 0.03874296476990412,
+    "avg_drawdown": 0.047838095839661594,
+    "max_drawdown": 0.2784082841649873,
+    "quant_ratio_lower": 2.4960859061123966,
+    "quant_ratio_upper": 2.4960859061123966
+  },
+  "long_only_with_costs": {
+    "ann_mean": 0.04293580676734306,
+    "ann_std": 0.08272149507735864,
+    "sharpe_ratio": 0.5190405072731191,
+    "skew": -0.21626782055091742,
+    "avg_drawdown": 0.11376778091827197,
+    "max_drawdown": 0.5613238838172909,
+    "quant_ratio_lower": 1.8055751061011818,
+    "quant_ratio_upper": 1.8055751061011818
+  },
+  "regression_vs_long_only": {
+    "beta": -0.023959728995962607,
+    "annual_alpha": 0.07785912234904956
+  },
+  "aggregate_windows": {
+    "from_2000": {
+      "sharpe_ratio": 0.77857255897307,
+      "ann_mean": 0.09631439182577016,
+      "ann_std": 0.12370637870002503,
+      "max_drawdown": 0.28500910906360755,
+      "rows": 6819
+    },
+    "from_2010": {
+      "sharpe_ratio": 0.6191888633886837,
+      "ann_mean": 0.07810581996402419,
+      "ann_std": 0.1261421588504811,
+      "max_drawdown": 0.28500910906360705,
+      "rows": 4149
+    },
+    "from_2015": {
+      "sharpe_ratio": 0.487676486316403,
+      "ann_mean": 0.0685418241727034,
+      "ann_std": 0.14054773214600647,
+      "max_drawdown": 0.2850091090636085,
+      "rows": 2586
+    }
+  }
+}

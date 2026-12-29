@@ -1,0 +1,95 @@
+market_code,name,stub,max_turnover,reason
+V2TX,VSTOXX,v2x,69.98481502068064,passes the turnover screen but this repository has no hourly price file
+VIX,VIX,vix,727.367563104442,passes the turnover screen but this repository has no hourly price file
+QG,Henry Hub Gas (mini),gas_us_mini,573.302806678286,passes the turnover screen but this repository has no hourly price file
+AIGCI,Bloomberg Commodity,bbcomm,122.62157213168594,passes the turnover screen but this repository has no hourly price file
+GE,Eurodollar,sofr,154.91565612550625,passes the turnover screen but this repository has no hourly price file
+HO,Heating Oil,heatoil,1983.42655951781,passes the turnover screen but this repository has no hourly price file
+RB,Gasoline,gasoiline,1996.0486047569748,passes the turnover screen but this repository has no hourly price file
+MBT,Bitcoin (micro),bitcoin,110.98751864060003,passes the turnover screen but this repository has no hourly price file
+ETHUSDRR,Ethereum,ethereum,1787.0740993093552,passes the turnover screen but this repository has no hourly price file
+BZ,Brent Crude last day,brent_last,1817.5020440977817,passes the turnover screen but this repository has no hourly price file
+QM,WTI Crude (mini),crude_w_mini,1028.7741710017824,passes the turnover screen but this repository has no hourly price file
+HG,Copper,copper,1512.9229317328175,passes the turnover screen but this repository has no hourly price file
+ALI,Aluminium,aluminium,817.4190179688388,passes the turnover screen but this repository has no hourly price file
+SCI,Iron,iron,224.0060901631728,passes the turnover screen but this repository has no hourly price file
+3KTB,3-year Korea,kr3,54.7321371686163,passes the turnover screen but this repository has no hourly price file
+FLKTB,10-year Korea,kr10,158.94969214073475,passes the turnover screen but this repository has no hourly price file
+JGB,10-year Japanese (JGB),jgb,554.2348069989174,passes the turnover screen but this repository has no hourly price file
+MGC,Gold (micro),gold_micro,454.66942857942985,passes the turnover screen but this repository has no hourly price file
+BRE,BRE/USD,bre,126.75683966727378,passes the turnover screen but this repository has no hourly price file
+RUR,RUR/USD,rur,204.29442163853463,passes the turnover screen but this repository has no hourly price file
+SIR,INR/USD,inr,176.70672995163753,passes the turnover screen but this repository has no hourly price file
+CSC,Cheese,cheese,397.89086309547594,passes the turnover screen but this repository has no hourly price file
+GF,Feeder Cattle,feedcow,585.8065045237018,passes the turnover screen but this repository has no hourly price file
+HE,Lean Hogs,leanhog,393.14463594791295,passes the turnover screen but this repository has no hourly price file
+LE,Live Cattle,livecow,336.44446621964244,passes the turnover screen but this repository has no hourly price file
+PL,Platinum,plat,802.1281061867674,passes the turnover screen but this repository has no hourly price file
+PA,Palladium,pallad,6410.524325953806,passes the turnover screen but this repository has no hourly price file
+SI,Silver,silver,655.9547693514137,passes the turnover screen but this repository has no hourly price file
+UC,USD/Offshore CNH,cnh,217.7482293687398,passes the turnover screen but this repository has no hourly price file
+MXP,MXP/USD,mxp,163.65453480265916,passes the turnover screen but this repository has no hourly price file
+SND,USD/SGD,sgd,226.57237624431056,passes the turnover screen but this repository has no hourly price file
+CAD,CAD/USD,cad,331.11492611901815,passes the turnover screen but this repository has no hourly price file
+GBP,GBP/USD,gbp,323.4386027822214,passes the turnover screen but this repository has no hourly price file
+CHF,CHF/USD,chf,802.8311714592363,passes the turnover screen but this repository has no hourly price file
+NZD,NZD/USD,nzd,346.40599779843967,passes the turnover screen but this repository has no hourly price file
+SEK,SEK/USD,sek,1172.0319949871698,passes the turnover screen but this repository has no hourly price file
+NOK,NOK/USD,nok,1455.3970436298503,passes the turnover screen but this repository has no hourly price file
+AUD,AUD/USD,aud,350.0731445362337,passes the turnover screen but this repository has no hourly price file
+EUR,EUR/USD,eur,501.1757829130144,passes the turnover screen but this repository has no hourly price file
+JPY,JPY/USD,jpy,404.4235341650909,passes the turnover screen but this repository has no hourly price file
+RP,EUR/GBP,gbpeur,486.76777957756224,passes the turnover screen but this repository has no hourly price file
+ZS,Soybeans,soybean,379.5842412117839,passes the turnover screen but this repository has no hourly price file
+ZM,Soybean Meal,soymeal,472.2996417164554,passes the turnover screen but this repository has no hourly price file
+ZL,Soybean Oil,soyoil,489.6384060470393,passes the turnover screen but this repository has no hourly price file
+ZR,Rice,rice,269.64387581133116,passes the turnover screen but this repository has no hourly price file
+ZW,Wheat,wheat,401.5203911469757,passes the turnover screen but this repository has no hourly price file
+ZC,Corn,corn,210.58697530480418,passes the turnover screen but this repository has no hourly price file
+KE,Red Wheat,redwheat,541.2919042547459,passes the turnover screen but this repository has no hourly price file
+ZO,Oats,oaties,537.8125122068091,passes the turnover screen but this repository has no hourly price file
+EMD,S&P 400 midcap (e-mini),sp400,3450.1216053413036,passes the turnover screen but this repository has no hourly price file
+MYM,Dow Jones industrial (micro),dow_mini,1716.3341121554247,passes the turnover screen but this repository has no hourly price file
+MNQ,Nasdaq (micro),nasdaq_micro,1515.9007137378237,passes the turnover screen but this repository has no hourly price file
+RSV,Russell 1000 Value,r1000,843.135871456079,passes the turnover screen but this repository has no hourly price file
+M2K,Russell 2000 smallcap (micro),russell_mini,1715.3754718535445,passes the turnover screen but this repository has no hourly price file
+UB,30-year US,us30,2092.4192570231894,passes the turnover screen but this repository has no hourly price file
+ZF,5-year US,us5,306.0858803813101,passes the turnover screen but this repository has no hourly price file
+ZB,20-year US,us20,1197.4833882723703,passes the turnover screen but this repository has no hourly price file
+TN,10-year Ultra US,us10u,787.1428980715439,passes the turnover screen but this repository has no hourly price file
+Z3N,3-year US,us3,378.8661472129637,passes the turnover screen but this repository has no hourly price file
+GBL,10-year German (Bund),bund,603.4768275998783,passes the turnover screen but this repository has no hourly price file
+BTP,10-year Italian (BTP),btp,770.9738455083814,passes the turnover screen but this repository has no hourly price file
+BTS,3-year Italian (BTP),btp3,139.10779158609623,passes the turnover screen but this repository has no hourly price file
+ESTX50,EUROSTOXX 50,eurostx,546.7081728882756,passes the turnover screen but this repository has no hourly price file
+DJ600,EU STOXX 600,euro600,270.77428743742945,passes the turnover screen but this repository has no hourly price file
+DJSD,EU STOXX select dividend 30,eu_div30,209.94495346936492,passes the turnover screen but this repository has no hourly price file
+DJ200S,EU DJ Small cap 200,djstx_small,234.88405207615372,passes the turnover screen but this repository has no hourly price file
+SMI,Swiss SMI,smi,677.5257753158025,passes the turnover screen but this repository has no hourly price file
+DAX,German DAX 30,dax,891.245744749715,passes the turnover screen but this repository has no hourly price file
+CAC40,French CAC 40,cac,981.9703521379307,passes the turnover screen but this repository has no hourly price file
+EOE,Dutch AEX,aex,1501.1273858350248,passes the turnover screen but this repository has no hourly price file
+FBON,10-year Spanish (Bono),bono,603.4696942591873,passes the turnover screen but this repository has no hourly price file
+OAT,10-year French (OAT),oat,624.6751370485008,passes the turnover screen but this repository has no hourly price file
+GBS,2-year German (Schatz),shatz,44.82522442115894,maximum turnover 44.83 is below 45
+GBM,5-year German (Bobl),bobl,206.08059953969013,passes the turnover screen but this repository has no hourly price file
+GBX,20-year German (Buxl),buxl,1848.8048659227934,passes the turnover screen but this repository has no hourly price file
+SXPP,EU Basic materials,eu_basic,558.055585246503,passes the turnover screen but this repository has no hourly price file
+SXAP,EU Auto,eu_auto,761.8349938152677,passes the turnover screen but this repository has no hourly price file
+SXDP,EU Health,eu_health,597.0378999064583,passes the turnover screen but this repository has no hourly price file
+SXEP,EU Oil,eu_oil,267.9010083786873,passes the turnover screen but this repository has no hourly price file
+SX8P,EU Technology,eu_tech,746.2331637038325,passes the turnover screen but this repository has no hourly price file
+SXTP,EU Travel,eu_travel,241.6915320872568,passes the turnover screen but this repository has no hourly price file
+SXIP,EU Insurance,eu_insure,230.7847604821518,passes the turnover screen but this repository has no hourly price file
+SX6P,EU Utilities,eu_utils,228.21806331320872,passes the turnover screen but this repository has no hourly price file
+K200,Korea KOSPI,kospi,47.012461172890006,passes the turnover screen but this repository has no hourly price file
+SSG,MSCI Singapore,mscising,150.8022423814123,passes the turnover screen but this repository has no hourly price file
+TWN,FTSE Taiwan,ftsetaiwan,1014.0461947943608,passes the turnover screen but this repository has no hourly price file
+M1MS,MSCI Asia,msciasia,692.2477924253301,passes the turnover screen but this repository has no hourly price file
+XINA50,FTSE China A,ftsechinaa,145.00834377860525,passes the turnover screen but this repository has no hourly price file
+XIN01,FTSE China H,ftsechinah,1040.9972450199311,passes the turnover screen but this repository has no hourly price file
+N225M,Japan NIKKEI,nikkei,1657.1659423553294,passes the turnover screen but this repository has no hourly price file
+JPNK400,Japan NIKKEI 400,nikkei400,738.5717956355608,passes the turnover screen but this repository has no hourly price file
+TSEMOTHR,Japan Mothers index,mummy,726.2404169221135,passes the turnover screen but this repository has no hourly price file
+MNTPX,Japan TOPIX,topix,819.9872684656282,passes the turnover screen but this repository has no hourly price file
+KOSDQ150,Korea KOSDAQ,kosdaq,210.05896325293241,passes the turnover screen but this repository has no hourly price file

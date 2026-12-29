@@ -1,0 +1,754 @@
+{
+  "strategy": "Safer mean reversion, hourly limit orders, turnover screen",
+  "method": "Markets with maximum turnover below 45 are dropped. Maximum turnover is [0.15 - (cost per trade x rolls per year)] / cost per trade. The remaining markets are traded only where an hourly price file exists. Execution follows safer mean reversion: equilibrium is the daily adjusted price exponentially weighted with centre of mass 5, forecast scalar 9.3. The forecast is zeroed when it fights daily EWMAC 16, then multiplied by the risk regime volatility attenuation. A position that fights EWMAC 16 is closed. A gap of more than one contract is a market order that pays the full bid-ask spread. Smaller gaps rest one-contract limits. When the tick is wider than that one-contract gap, both limits round to the same price and a print there is left unfilled. Commission is the example cash commission. Rolls are not charged. Grouped handcraft weights are rebuilt on the markets that trade. No volatility market has hourly data, so the 5.4% volatility weight is not used.",
+  "enough_data_for_full_jumbo": false,
+  "jumbo_instruments": 102,
+  "screened_instruments": 97,
+  "passed_turnover_screen": 96,
+  "instruments_run": 3,
+  "hourly_files_in_repository": [
+    "sp500_micro",
+    "us10",
+    "us2"
+  ],
+  "skipped": [
+    {
+      "market_code": "V2TX",
+      "name": "VSTOXX",
+      "stub": "v2x",
+      "max_turnover": 69.98481502068064,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "VIX",
+      "name": "VIX",
+      "stub": "vix",
+      "max_turnover": 727.367563104442,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "QG",
+      "name": "Henry Hub Gas (mini)",
+      "stub": "gas_us_mini",
+      "max_turnover": 573.302806678286,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "AIGCI",
+      "name": "Bloomberg Commodity",
+      "stub": "bbcomm",
+      "max_turnover": 122.62157213168594,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "GE",
+      "name": "Eurodollar",
+      "stub": "sofr",
+      "max_turnover": 154.91565612550625,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "HO",
+      "name": "Heating Oil",
+      "stub": "heatoil",
+      "max_turnover": 1983.42655951781,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "RB",
+      "name": "Gasoline",
+      "stub": "gasoiline",
+      "max_turnover": 1996.0486047569748,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "MBT",
+      "name": "Bitcoin (micro)",
+      "stub": "bitcoin",
+      "max_turnover": 110.98751864060003,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "ETHUSDRR",
+      "name": "Ethereum",
+      "stub": "ethereum",
+      "max_turnover": 1787.0740993093552,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "BZ",
+      "name": "Brent Crude last day",
+      "stub": "brent_last",
+      "max_turnover": 1817.5020440977817,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "QM",
+      "name": "WTI Crude (mini)",
+      "stub": "crude_w_mini",
+      "max_turnover": 1028.7741710017824,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "HG",
+      "name": "Copper",
+      "stub": "copper",
+      "max_turnover": 1512.9229317328175,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "ALI",
+      "name": "Aluminium",
+      "stub": "aluminium",
+      "max_turnover": 817.4190179688388,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SCI",
+      "name": "Iron",
+      "stub": "iron",
+      "max_turnover": 224.0060901631728,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "3KTB",
+      "name": "3-year Korea",
+      "stub": "kr3",
+      "max_turnover": 54.7321371686163,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "FLKTB",
+      "name": "10-year Korea",
+      "stub": "kr10",
+      "max_turnover": 158.94969214073475,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "JGB",
+      "name": "10-year Japanese (JGB)",
+      "stub": "jgb",
+      "max_turnover": 554.2348069989174,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "MGC",
+      "name": "Gold (micro)",
+      "stub": "gold_micro",
+      "max_turnover": 454.66942857942985,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "BRE",
+      "name": "BRE/USD",
+      "stub": "bre",
+      "max_turnover": 126.75683966727378,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "RUR",
+      "name": "RUR/USD",
+      "stub": "rur",
+      "max_turnover": 204.29442163853463,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SIR",
+      "name": "INR/USD",
+      "stub": "inr",
+      "max_turnover": 176.70672995163753,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "CSC",
+      "name": "Cheese",
+      "stub": "cheese",
+      "max_turnover": 397.89086309547594,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "GF",
+      "name": "Feeder Cattle",
+      "stub": "feedcow",
+      "max_turnover": 585.8065045237018,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "HE",
+      "name": "Lean Hogs",
+      "stub": "leanhog",
+      "max_turnover": 393.14463594791295,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "LE",
+      "name": "Live Cattle",
+      "stub": "livecow",
+      "max_turnover": 336.44446621964244,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "PL",
+      "name": "Platinum",
+      "stub": "plat",
+      "max_turnover": 802.1281061867674,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "PA",
+      "name": "Palladium",
+      "stub": "pallad",
+      "max_turnover": 6410.524325953806,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SI",
+      "name": "Silver",
+      "stub": "silver",
+      "max_turnover": 655.9547693514137,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "UC",
+      "name": "USD/Offshore CNH",
+      "stub": "cnh",
+      "max_turnover": 217.7482293687398,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "MXP",
+      "name": "MXP/USD",
+      "stub": "mxp",
+      "max_turnover": 163.65453480265916,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SND",
+      "name": "USD/SGD",
+      "stub": "sgd",
+      "max_turnover": 226.57237624431056,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "CAD",
+      "name": "CAD/USD",
+      "stub": "cad",
+      "max_turnover": 331.11492611901815,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "GBP",
+      "name": "GBP/USD",
+      "stub": "gbp",
+      "max_turnover": 323.4386027822214,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "CHF",
+      "name": "CHF/USD",
+      "stub": "chf",
+      "max_turnover": 802.8311714592363,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "NZD",
+      "name": "NZD/USD",
+      "stub": "nzd",
+      "max_turnover": 346.40599779843967,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SEK",
+      "name": "SEK/USD",
+      "stub": "sek",
+      "max_turnover": 1172.0319949871698,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "NOK",
+      "name": "NOK/USD",
+      "stub": "nok",
+      "max_turnover": 1455.3970436298503,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "AUD",
+      "name": "AUD/USD",
+      "stub": "aud",
+      "max_turnover": 350.0731445362337,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "EUR",
+      "name": "EUR/USD",
+      "stub": "eur",
+      "max_turnover": 501.1757829130144,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "JPY",
+      "name": "JPY/USD",
+      "stub": "jpy",
+      "max_turnover": 404.4235341650909,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "RP",
+      "name": "EUR/GBP",
+      "stub": "gbpeur",
+      "max_turnover": 486.76777957756224,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "ZS",
+      "name": "Soybeans",
+      "stub": "soybean",
+      "max_turnover": 379.5842412117839,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "ZM",
+      "name": "Soybean Meal",
+      "stub": "soymeal",
+      "max_turnover": 472.2996417164554,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "ZL",
+      "name": "Soybean Oil",
+      "stub": "soyoil",
+      "max_turnover": 489.6384060470393,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "ZR",
+      "name": "Rice",
+      "stub": "rice",
+      "max_turnover": 269.64387581133116,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "ZW",
+      "name": "Wheat",
+      "stub": "wheat",
+      "max_turnover": 401.5203911469757,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "ZC",
+      "name": "Corn",
+      "stub": "corn",
+      "max_turnover": 210.58697530480418,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "KE",
+      "name": "Red Wheat",
+      "stub": "redwheat",
+      "max_turnover": 541.2919042547459,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "ZO",
+      "name": "Oats",
+      "stub": "oaties",
+      "max_turnover": 537.8125122068091,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "EMD",
+      "name": "S&P 400 midcap (e-mini)",
+      "stub": "sp400",
+      "max_turnover": 3450.1216053413036,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "MYM",
+      "name": "Dow Jones industrial (micro)",
+      "stub": "dow_mini",
+      "max_turnover": 1716.3341121554247,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "MNQ",
+      "name": "Nasdaq (micro)",
+      "stub": "nasdaq_micro",
+      "max_turnover": 1515.9007137378237,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "RSV",
+      "name": "Russell 1000 Value",
+      "stub": "r1000",
+      "max_turnover": 843.135871456079,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "M2K",
+      "name": "Russell 2000 smallcap (micro)",
+      "stub": "russell_mini",
+      "max_turnover": 1715.3754718535445,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "UB",
+      "name": "30-year US",
+      "stub": "us30",
+      "max_turnover": 2092.4192570231894,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "ZF",
+      "name": "5-year US",
+      "stub": "us5",
+      "max_turnover": 306.0858803813101,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "ZB",
+      "name": "20-year US",
+      "stub": "us20",
+      "max_turnover": 1197.4833882723703,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "TN",
+      "name": "10-year Ultra US",
+      "stub": "us10u",
+      "max_turnover": 787.1428980715439,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "Z3N",
+      "name": "3-year US",
+      "stub": "us3",
+      "max_turnover": 378.8661472129637,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "GBL",
+      "name": "10-year German (Bund)",
+      "stub": "bund",
+      "max_turnover": 603.4768275998783,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "BTP",
+      "name": "10-year Italian (BTP)",
+      "stub": "btp",
+      "max_turnover": 770.9738455083814,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "BTS",
+      "name": "3-year Italian (BTP)",
+      "stub": "btp3",
+      "max_turnover": 139.10779158609623,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "ESTX50",
+      "name": "EUROSTOXX 50",
+      "stub": "eurostx",
+      "max_turnover": 546.7081728882756,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "DJ600",
+      "name": "EU STOXX 600",
+      "stub": "euro600",
+      "max_turnover": 270.77428743742945,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "DJSD",
+      "name": "EU STOXX select dividend 30",
+      "stub": "eu_div30",
+      "max_turnover": 209.94495346936492,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "DJ200S",
+      "name": "EU DJ Small cap 200",
+      "stub": "djstx_small",
+      "max_turnover": 234.88405207615372,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SMI",
+      "name": "Swiss SMI",
+      "stub": "smi",
+      "max_turnover": 677.5257753158025,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "DAX",
+      "name": "German DAX 30",
+      "stub": "dax",
+      "max_turnover": 891.245744749715,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "CAC40",
+      "name": "French CAC 40",
+      "stub": "cac",
+      "max_turnover": 981.9703521379307,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "EOE",
+      "name": "Dutch AEX",
+      "stub": "aex",
+      "max_turnover": 1501.1273858350248,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "FBON",
+      "name": "10-year Spanish (Bono)",
+      "stub": "bono",
+      "max_turnover": 603.4696942591873,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "OAT",
+      "name": "10-year French (OAT)",
+      "stub": "oat",
+      "max_turnover": 624.6751370485008,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "GBS",
+      "name": "2-year German (Schatz)",
+      "stub": "shatz",
+      "max_turnover": 44.82522442115894,
+      "reason": "maximum turnover 44.83 is below 45"
+    },
+    {
+      "market_code": "GBM",
+      "name": "5-year German (Bobl)",
+      "stub": "bobl",
+      "max_turnover": 206.08059953969013,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "GBX",
+      "name": "20-year German (Buxl)",
+      "stub": "buxl",
+      "max_turnover": 1848.8048659227934,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SXPP",
+      "name": "EU Basic materials",
+      "stub": "eu_basic",
+      "max_turnover": 558.055585246503,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SXAP",
+      "name": "EU Auto",
+      "stub": "eu_auto",
+      "max_turnover": 761.8349938152677,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SXDP",
+      "name": "EU Health",
+      "stub": "eu_health",
+      "max_turnover": 597.0378999064583,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SXEP",
+      "name": "EU Oil",
+      "stub": "eu_oil",
+      "max_turnover": 267.9010083786873,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SX8P",
+      "name": "EU Technology",
+      "stub": "eu_tech",
+      "max_turnover": 746.2331637038325,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SXTP",
+      "name": "EU Travel",
+      "stub": "eu_travel",
+      "max_turnover": 241.6915320872568,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SXIP",
+      "name": "EU Insurance",
+      "stub": "eu_insure",
+      "max_turnover": 230.7847604821518,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SX6P",
+      "name": "EU Utilities",
+      "stub": "eu_utils",
+      "max_turnover": 228.21806331320872,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "K200",
+      "name": "Korea KOSPI",
+      "stub": "kospi",
+      "max_turnover": 47.012461172890006,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "SSG",
+      "name": "MSCI Singapore",
+      "stub": "mscising",
+      "max_turnover": 150.8022423814123,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "TWN",
+      "name": "FTSE Taiwan",
+      "stub": "ftsetaiwan",
+      "max_turnover": 1014.0461947943608,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "M1MS",
+      "name": "MSCI Asia",
+      "stub": "msciasia",
+      "max_turnover": 692.2477924253301,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "XINA50",
+      "name": "FTSE China A",
+      "stub": "ftsechinaa",
+      "max_turnover": 145.00834377860525,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "XIN01",
+      "name": "FTSE China H",
+      "stub": "ftsechinah",
+      "max_turnover": 1040.9972450199311,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "N225M",
+      "name": "Japan NIKKEI",
+      "stub": "nikkei",
+      "max_turnover": 1657.1659423553294,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "JPNK400",
+      "name": "Japan NIKKEI 400",
+      "stub": "nikkei400",
+      "max_turnover": 738.5717956355608,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "TSEMOTHR",
+      "name": "Japan Mothers index",
+      "stub": "mummy",
+      "max_turnover": 726.2404169221135,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "MNTPX",
+      "name": "Japan TOPIX",
+      "stub": "topix",
+      "max_turnover": 819.9872684656282,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    },
+    {
+      "market_code": "KOSDQ150",
+      "name": "Korea KOSDAQ",
+      "stub": "kosdaq",
+      "max_turnover": 210.05896325293241,
+      "reason": "passes the turnover screen but this repository has no hourly price file"
+    }
+  ],
+  "parameters": {
+    "capital": 50000000,
+    "risk_target_tau": 0.2,
+    "idm_raw": 1.5727285317142083,
+    "idm_used": 1.5727285317142083,
+    "idm_cap": 2.5,
+    "volatility_weight_applied": false,
+    "volatility_weight": 0.054,
+    "group_shares": {
+      "Equity": 0.5,
+      "Bonds and interest rates": 0.5
+    },
+    "instrument_weights": {
+      "sp500_micro": 0.5,
+      "us2": 0.25,
+      "us10": 0.25
+    },
+    "forecast_scalar": 9.3,
+    "ewmac_span": 16,
+    "equilibrium_com": 5,
+    "turnover_floor": 45.0,
+    "sample_start": "2013-01-01",
+    "sample_end": "2021-12-31",
+    "costs": "bid-ask spread inside the fill; cash commission; no roll costs",
+    "market_fills": 33390,
+    "limit_fills": 20299,
+    "market_contracts": 9466784,
+    "limit_contracts": 20299,
+    "market_fill_share": 0.6219151036525172
+  },
+  "aggregate_with_costs": {
+    "ann_mean": 0.06435263005972693,
+    "ann_std": 0.16100906427533196,
+    "sharpe_ratio": 0.39968327466136533,
+    "skew": -1.420248209965518,
+    "avg_drawdown": 0.11212888062688499,
+    "max_drawdown": 0.36955208078121826,
+    "quant_ratio_lower": 11.223544996988581,
+    "quant_ratio_upper": 11.223544996988581
+  },
+  "aggregate_precost": {
+    "ann_mean": 0.08102812685727251,
+    "ann_std": 0.16107633651833383,
+    "sharpe_ratio": 0.5030417788776183,
+    "skew": -1.386985896595125,
+    "avg_drawdown": 0.09562657591523552,
+    "max_drawdown": 0.3326185860459963,
+    "quant_ratio_lower": 10.761662503849871,
+    "quant_ratio_upper": 10.761662503849871
+  },
+  "long_only": {
+    "ann_mean": 0.17721259115551147,
+    "ann_std": 0.17044822986632133,
+    "sharpe_ratio": 1.0396857233102115,
+    "skew": -0.48812137623301555,
+    "avg_drawdown": 0.04570662346620934,
+    "max_drawdown": 0.22827007565060364,
+    "quant_ratio_lower": 1.3509764945535763,
+    "quant_ratio_upper": 1.3509764945535763
+  },
+  "regression_vs_long_only": {
+    "beta": 0.1426409652040753,
+    "annual_alpha": 0.04336937144424099
+  },
+  "aggregate_windows": {
+    "from_2015": {
+      "sharpe_ratio": 0.5774175182579202,
+      "ann_mean": 0.0968988166875337,
+      "ann_std": 0.16781412690747466,
+      "max_drawdown": 0.3695520807812184,
+      "rows": 1826
+    },
+    "from_2018": {
+      "sharpe_ratio": 0.22491573843640156,
+      "ann_mean": 0.042187663534584884,
+      "ann_std": 0.18757097136852477,
+      "max_drawdown": 0.3695520807812184,
+      "rows": 1044
+    }
+  }
+}

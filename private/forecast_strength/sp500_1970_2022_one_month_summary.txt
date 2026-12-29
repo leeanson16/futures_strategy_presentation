@@ -1,0 +1,9 @@
+Forecast strength, S&P 500 only
+========================
+Window 1970-01-01 through 2022-09-30. Position starts after one calendar month.
+Weight 100%. IDM 1. No volatility market, so the 5.4% class weight is not used.
+EWMAC(16, 64) forecast, capped at +/-20, times the position divided by 10. Cost $0.875 per contract, scaled with volatility. Rolls excluded.
+Returns: 10165, 1982-10-15 -> 2022-09-30. Capital 1,000,000.
+With costs daily: Sharpe=0.0088, ann_mean=0.0018, ann_std=0.2036, skew=-0.8283, avg_drawdown=0.3159, max_drawdown=0.7464
+With costs monthly: Sharpe=0.0107, ann_mean=0.0018, ann_std=0.1659, avg_drawdown=0.2647, max_drawdown=0.6856
+Before costs daily: Sharpe=0.0127, ann_mean=0.0026, ann_std=0.2036

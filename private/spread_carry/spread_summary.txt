@@ -1,0 +1,15 @@
+Spread carry, US 5-year versus US 10-year spread
+===============================================
+Sample: 2000-01-01 through 2021-12-31.
+Spread: short 1 US 10-year (ZN) and long 1.5 US 5-year (ZF).
+One bond spread, so the 5.4% volatility weight is not applied.
+Forecast: Carry 60 only.
+Capital 2,000,000, risk target 10%, IDM 1.
+Cash cost of one spread unit: 3.9350 (US10 1.6700, 1.5 x US5 2.2650).
+
+With costs: Sharpe=-0.4738, ann_mean=-0.0753, ann_std=0.1589, max_drawdown=1.9351
+Before costs: Sharpe=-0.4652, ann_mean=-0.0739, ann_std=0.1589, max_drawdown=1.9109
+Long spread with costs: Sharpe=0.0697, ann_mean=0.0072, ann_std=0.1027, max_drawdown=0.5441
+Regression versus the long spread: beta=0.1008, annual alpha=-7.67%.
+Return rows: 5535, 2000-01-03 -> 2021-12-31. Average absolute position 167.9.
+From 2010 Sharpe=-0.3887. From 2015 Sharpe=-0.4079.

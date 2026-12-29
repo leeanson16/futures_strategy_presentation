@@ -1,0 +1,380 @@
+{
+  "sp500__sp500_micro": [
+    {
+      "index": "2020-03-20",
+      "adjusted_shipped": 2134.75,
+      "adjusted_jumbo": 2575.25,
+      "underlying_shipped": 2190.75,
+      "underlying_jumbo": 2357.25,
+      "adj_diff": 440.5
+    },
+    {
+      "index": "2020-06-11",
+      "adjusted_shipped": 2954.375,
+      "adjusted_jumbo": 3392.0,
+      "underlying_shipped": 2999.375,
+      "underlying_jumbo": 3163.0,
+      "adj_diff": 437.625
+    },
+    {
+      "index": "2020-03-06",
+      "adjusted_shipped": 2772.5,
+      "adjusted_jumbo": 3204.75,
+      "underlying_shipped": 2840.25,
+      "underlying_jumbo": 2998.5,
+      "adj_diff": 432.25
+    },
+    {
+      "index": "2022-08-26",
+      "adjusted_shipped": 4058.5,
+      "adjusted_jumbo": 4490.0,
+      "underlying_shipped": 4042.75,
+      "underlying_jumbo": 4198.5,
+      "adj_diff": 431.5
+    },
+    {
+      "index": "2022-04-29",
+      "adjusted_shipped": 4154.5,
+      "adjusted_jumbo": 4556.5,
+      "underlying_shipped": 4137.0,
+      "underlying_jumbo": 4263.75,
+      "adj_diff": 402.0
+    }
+  ],
+  "us10__us10": [
+    {
+      "index": "2016-12-14",
+      "adjusted_shipped": 117.5625,
+      "adjusted_jumbo": 121.7890625,
+      "underlying_shipped": 123.0625,
+      "underlying_jumbo": 124.3359375,
+      "adj_diff": 4.2265625
+    },
+    {
+      "index": "2022-09-26",
+      "adjusted_shipped": 111.046875,
+      "adjusted_jumbo": 115.125,
+      "underlying_shipped": 111.046875,
+      "underlying_jumbo": 112.171875,
+      "adj_diff": 4.078125
+    },
+    {
+      "index": "2022-08-02",
+      "adjusted_shipped": 120.203125,
+      "adjusted_jumbo": 124.21875,
+      "underlying_shipped": 120.125,
+      "underlying_jumbo": 121.1875,
+      "adj_diff": 4.015625
+    },
+    {
+      "index": "2022-07-06",
+      "adjusted_shipped": 118.921875,
+      "adjusted_jumbo": 122.890625,
+      "underlying_shipped": 118.84375,
+      "underlying_jumbo": 119.859375,
+      "adj_diff": 3.96875
+    },
+    {
+      "index": "2022-06-14",
+      "adjusted_shipped": 114.515625,
+      "adjusted_jumbo": 118.46875,
+      "underlying_shipped": 114.4375,
+      "underlying_jumbo": 115.4375,
+      "adj_diff": 3.953125
+    }
+  ],
+  "us2__us2": [
+    {
+      "index": "2018-02-06",
+      "adjusted_shipped": 105.92781255,
+      "adjusted_jumbo": 108.72031255,
+      "underlying_shipped": 106.671875,
+      "underlying_jumbo": 106.98,
+      "adj_diff": 2.792500000000004
+    },
+    {
+      "index": "2022-06-23",
+      "adjusted_shipped": 104.65625,
+      "adjusted_jumbo": 107.4453125,
+      "underlying_shipped": 104.74609375,
+      "underlying_jumbo": 105.05078125,
+      "adj_diff": 2.7890625
+    },
+    {
+      "index": "2022-07-06",
+      "adjusted_shipped": 104.8203125,
+      "adjusted_jumbo": 107.60546875,
+      "underlying_shipped": 104.91015625,
+      "underlying_jumbo": 105.2109375,
+      "adj_diff": 2.78515625
+    },
+    {
+      "index": "2019-07-05",
+      "adjusted_shipped": 106.67921884999998,
+      "adjusted_jumbo": 109.43359384999998,
+      "underlying_shipped": 107.3,
+      "underlying_jumbo": 107.57,
+      "adj_diff": 2.754374999999996
+    },
+    {
+      "index": "2022-06-13",
+      "adjusted_shipped": 103.828125,
+      "adjusted_jumbo": 106.57421875,
+      "underlying_shipped": 103.91796875,
+      "underlying_jumbo": 104.1796875,
+      "adj_diff": 2.74609375
+    }
+  ],
+  "us5__us5": [
+    {
+      "index": "2016-12-14",
+      "adjusted_shipped": 113.9921875,
+      "adjusted_jumbo": 117.55859375,
+      "underlying_shipped": 116.96875,
+      "underlying_jumbo": 117.76171875,
+      "adj_diff": 3.56640625
+    },
+    {
+      "index": "2014-03-19",
+      "adjusted_shipped": 110.453125,
+      "adjusted_jumbo": 113.98046875,
+      "underlying_shipped": 118.9140625,
+      "underlying_jumbo": 119.66796875,
+      "adj_diff": 3.52734375
+    },
+    {
+      "index": "2022-07-06",
+      "adjusted_shipped": 112.4453125,
+      "adjusted_jumbo": 115.9609375,
+      "underlying_shipped": 112.3984375,
+      "underlying_jumbo": 113.140625,
+      "adj_diff": 3.515625
+    },
+    {
+      "index": "2022-08-02",
+      "adjusted_shipped": 112.9453125,
+      "adjusted_jumbo": 116.4296875,
+      "underlying_shipped": 112.8984375,
+      "underlying_jumbo": 113.609375,
+      "adj_diff": 3.484375
+    },
+    {
+      "index": "2022-09-26",
+      "adjusted_shipped": 106.671875,
+      "adjusted_jumbo": 110.1484375,
+      "underlying_shipped": 106.671875,
+      "underlying_jumbo": 107.375,
+      "adj_diff": 3.4765625
+    }
+  ],
+  "eurostx__eurostx": [
+    {
+      "index": "2022-03-09",
+      "adjusted_shipped": 3652.5,
+      "adjusted_jumbo": 3454.0,
+      "underlying_shipped": 3673.5,
+      "underlying_jumbo": 3487.0,
+      "adj_diff": 198.5
+    },
+    {
+      "index": "2021-11-26",
+      "adjusted_shipped": 3943.5,
+      "adjusted_jumbo": 4119.0,
+      "underlying_shipped": 4063.5,
+      "underlying_jumbo": 4251.0,
+      "adj_diff": 175.5
+    },
+    {
+      "index": "2022-03-16",
+      "adjusted_shipped": 3798.0,
+      "adjusted_jumbo": 3629.5,
+      "underlying_shipped": 3819.0,
+      "underlying_jumbo": 3662.5,
+      "adj_diff": 168.5
+    },
+    {
+      "index": "2015-12-03",
+      "adjusted_shipped": 2462.5,
+      "adjusted_jumbo": 2626.0,
+      "underlying_shipped": 3306.0,
+      "underlying_jumbo": 3481.5,
+      "adj_diff": 163.5
+    },
+    {
+      "index": "2020-06-11",
+      "adjusted_shipped": 2816.5,
+      "adjusted_jumbo": 2978.5,
+      "underlying_shipped": 3094.0,
+      "underlying_jumbo": 3268.0,
+      "adj_diff": 162.0
+    }
+  ],
+  "gas__gas_last": [
+    {
+      "index": "2022-06-30",
+      "adjusted_shipped": 5.719999999999999,
+      "adjusted_jumbo": 7.6309999999999985,
+      "underlying_shipped": 5.49,
+      "underlying_jumbo": 6.49,
+      "adj_diff": 1.9109999999999996
+    },
+    {
+      "index": "2022-06-08",
+      "adjusted_shipped": 8.802999999999997,
+      "adjusted_jumbo": 10.537,
+      "underlying_shipped": 8.6,
+      "underlying_jumbo": 9.425,
+      "adj_diff": 1.7340000000000035
+    },
+    {
+      "index": "2022-05-06",
+      "adjusted_shipped": 8.237999999999998,
+      "adjusted_jumbo": 9.862999999999998,
+      "underlying_shipped": 8.044,
+      "underlying_jumbo": 8.581,
+      "adj_diff": 1.625
+    },
+    {
+      "index": "2022-05-09",
+      "adjusted_shipped": 7.313999999999998,
+      "adjusted_jumbo": 8.912999999999998,
+      "underlying_shipped": 7.12,
+      "underlying_jumbo": 7.631,
+      "adj_diff": 1.5990000000000002
+    },
+    {
+      "index": "2022-04-22",
+      "adjusted_shipped": 6.868999999999998,
+      "adjusted_jumbo": 8.368999999999998,
+      "underlying_shipped": 6.675,
+      "underlying_jumbo": 7.087,
+      "adj_diff": 1.5
+    }
+  ],
+  "vix1__vix": [
+    {
+      "index": "2008-12-01",
+      "adjusted_shipped": 157.51999999999998,
+      "adjusted_jumbo": 143.77,
+      "underlying_shipped": 56.29,
+      "underlying_jumbo": 51.91,
+      "adj_diff": 13.749999999999972
+    },
+    {
+      "index": "2008-10-28",
+      "adjusted_shipped": 141.27999999999997,
+      "adjusted_jumbo": 127.5500000000001,
+      "underlying_shipped": 42.77,
+      "underlying_jumbo": 39.2,
+      "adj_diff": 13.729999999999876
+    },
+    {
+      "index": "2008-12-03",
+      "adjusted_shipped": 156.43999999999994,
+      "adjusted_jumbo": 143.07000000000002,
+      "underlying_shipped": 55.21,
+      "underlying_jumbo": 51.21,
+      "adj_diff": 13.36999999999992
+    },
+    {
+      "index": "2008-10-27",
+      "adjusted_shipped": 143.39,
+      "adjusted_jumbo": 130.1300000000001,
+      "underlying_shipped": 44.88,
+      "underlying_jumbo": 41.78,
+      "adj_diff": 13.259999999999877
+    },
+    {
+      "index": "2008-10-31",
+      "adjusted_shipped": 143.44,
+      "adjusted_jumbo": 130.3200000000001,
+      "underlying_shipped": 44.93,
+      "underlying_jumbo": 41.97,
+      "adj_diff": 13.11999999999989
+    }
+  ],
+  "vix2__vix": [
+    {
+      "index": "2008-11-20",
+      "adjusted_shipped": 115.11999000000003,
+      "adjusted_jumbo": 148.12000000000003,
+      "underlying_shipped": 54.66999000000001,
+      "underlying_jumbo": 59.77,
+      "adj_diff": 33.00001
+    },
+    {
+      "index": "2008-11-19",
+      "adjusted_shipped": 112.71000000000001,
+      "adjusted_jumbo": 145.22,
+      "underlying_shipped": 52.26,
+      "underlying_jumbo": 56.87,
+      "adj_diff": 32.50999999999999
+    },
+    {
+      "index": "2009-06-17",
+      "adjusted_shipped": 101.96000000000004,
+      "adjusted_jumbo": 134.41000000000008,
+      "underlying_shipped": 32.0,
+      "underlying_jumbo": 32.1,
+      "adj_diff": 32.450000000000045
+    },
+    {
+      "index": "2009-06-18",
+      "adjusted_shipped": 101.86000000000001,
+      "adjusted_jumbo": 134.16000000000008,
+      "underlying_shipped": 31.9,
+      "underlying_jumbo": 31.85,
+      "adj_diff": 32.30000000000007
+    },
+    {
+      "index": "2009-06-22",
+      "adjusted_shipped": 102.56000000000003,
+      "adjusted_jumbo": 134.8600000000001,
+      "underlying_shipped": 32.6,
+      "underlying_jumbo": 32.55,
+      "adj_diff": 32.30000000000007
+    }
+  ],
+  "vix3__vix": [
+    {
+      "index": "2009-03-20",
+      "adjusted_shipped": 101.94499999999994,
+      "adjusted_jumbo": 144.91,
+      "underlying_shipped": 41.55,
+      "underlying_jumbo": 44.45,
+      "adj_diff": 42.96500000000006
+    },
+    {
+      "index": "2009-03-31",
+      "adjusted_shipped": 102.14499999999992,
+      "adjusted_jumbo": 144.51000000000002,
+      "underlying_shipped": 41.75,
+      "underlying_jumbo": 42.75,
+      "adj_diff": 42.365000000000094
+    },
+    {
+      "index": "2009-03-16",
+      "adjusted_shipped": 98.19499999999994,
+      "adjusted_jumbo": 140.56,
+      "underlying_shipped": 37.8,
+      "underlying_jumbo": 40.1,
+      "adj_diff": 42.365000000000066
+    },
+    {
+      "index": "2008-11-19",
+      "adjusted_shipped": 102.90499999999992,
+      "adjusted_jumbo": 145.22,
+      "underlying_shipped": 47.34,
+      "underlying_jumbo": 56.87,
+      "adj_diff": 42.31500000000008
+    },
+    {
+      "index": "2009-03-03",
+      "adjusted_shipped": 101.84499999999991,
+      "adjusted_jumbo": 144.16,
+      "underlying_shipped": 42.05,
+      "underlying_jumbo": 43.7,
+      "adj_diff": 42.31500000000008
+    }
+  ]
+}

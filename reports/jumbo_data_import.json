@@ -1,0 +1,12 @@
+{
+  "copied": 98,
+  "missing": 4,
+  "required": 102,
+  "missing_codes": [
+    "LIW",
+    "N1U",
+    "NIFTY",
+    "RY"
+  ],
+  "data_path": "private/jumbo_data/ (gitignored)"
+}
