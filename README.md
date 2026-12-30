@@ -7,7 +7,7 @@ Self-developed futures strategies.
 | Strategy | Folder | Result |
 | --- | --- | --- |
 | Risk target | `private/risk_target` | 1970-latest stitched expanding window, daily Sharpe 0.56 |
-| Position by risk in a portfolio | `private/portfolio_risk` | My portfolio, 1970 to latest, correlation weights, daily Sharpe 0.60 |
+| Position by risk in a portfolio | `private/portfolio_risk` | My portfolio, 1970 to latest, correlation weights, after-cost daily Sharpe 0.586456 |
 | Forecast strength | `private/forecast_strength` | My portfolio, stitched expanding window, daily Sharpe 0.90 |
 | Buffering | `private/buffering` | My portfolio, stitched expanding window, 10% buffer, daily Sharpe 0.89 |
 | Multiple moving averages | `private/multiple_moving_averages` | My portfolio, stitched expanding window, daily Sharpe 0.94 |
