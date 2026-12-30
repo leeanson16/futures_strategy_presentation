@@ -37,11 +37,13 @@ Self-developed futures strategies.
 | `*.csv` | Sample market and carry files loaded by the example modules |
 | `spreadsheets/` | Strategy spreadsheets |
 | `reports/` | Instrument, cost, and liquidity report snapshots |
+| `sysexecution/`, `sysbrokers/`, `sysproduction/`, `sysinit/`, and the other `sys*` packages | pysystemtrade execution code copied from the live trading repository. The default algorithm is original best execution. |
 
 ## Requirements
 
 - Python 3.9+ recommended
 - `pandas`, `numpy`, `matplotlib`, and `scipy`
+- The copied execution packages also import `ib_async`, `PyYAML`, `psutil`, `statsmodels`, `PyPDF2`, `pymongo`, and `pyarrow`
 
 ```bash
 python -m venv .venv
