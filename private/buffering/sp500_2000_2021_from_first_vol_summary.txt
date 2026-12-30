@@ -1,9 +1,0 @@
-Buffering, S&P 500 only
-========================
-Window 2000-01-01 through 2021-12-31. Position starts when the volatility estimate exists.
-Weight 100%. IDM 1. No volatility market, so the 5.4% class weight is not used.
-EWMAC(16, 64) forecast, capped at +/-20, times the position divided by 10, then a 10% no-trade buffer. Cost $0.875 per contract, scaled with volatility. Rolls excluded.
-Returns: 5622, 2000-01-03 -> 2021-12-31. Capital 1,000,000.
-With costs daily: Sharpe=0.0732, ann_mean=0.0153, ann_std=0.2085, skew=-1.0195, avg_drawdown=0.2270, max_drawdown=0.4744
-With costs monthly: Sharpe=0.0926, ann_mean=0.0152, ann_std=0.1646, avg_drawdown=0.1752, max_drawdown=0.4053
-Before costs daily: Sharpe=0.0760, ann_mean=0.0158, ann_std=0.2085

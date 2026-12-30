@@ -1,9 +1,0 @@
-Buffering, jumbo portfolio, grouped handcraft
-==============================================
-Window 1970-01-01 through 2022-09-30. Position starts after one calendar month.
-Volatility class weight 5.4000%. IDM 2.500 (raw 3.426, cap 2.5).
-EWMAC(16, 64) forecast, capped at +/-20, times the position divided by 10, then a 10% no-trade buffer. Costs included, rolls excluded. Ran 102 instruments.
-Returns: 14274, 1970-03-04 -> 2022-09-30. Capital 50,000,000.
-With costs daily: Sharpe=0.8213, ann_mean=0.0752, ann_std=0.0916, skew=0.0523, avg_drawdown=0.0501, max_drawdown=0.3344
-With costs monthly: Sharpe=0.7492, ann_mean=0.0798, ann_std=0.1065, avg_drawdown=0.0321, max_drawdown=0.2917
-Before costs daily: Sharpe=0.8449, ann_mean=0.0777, ann_std=0.0920
