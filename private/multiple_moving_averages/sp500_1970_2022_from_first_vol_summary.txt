@@ -1,9 +1,0 @@
-Multiple moving averages, S&P 500 only
-========================
-Window 1970-01-01 through 2022-09-30. Position starts when the volatility estimate exists.
-Weight 100%. IDM 1. No volatility market, so the 5.4% class weight is not used.
-EWMAC speeds 2 4 8 16 32 64. FDM 1.26. Cost $0.875 per contract, scaled with volatility. 10% buffer. Rolls excluded.
-Returns: 10186, 1982-09-16 -> 2022-09-30. Capital 1,000,000.
-With costs daily: Sharpe=-0.0941, ann_mean=-0.0189, ann_std=0.2008, skew=-0.5689, avg_drawdown=0.7653, max_drawdown=1.4363
-With costs monthly: Sharpe=-0.1097, ann_mean=-0.0187, ann_std=0.1709, avg_drawdown=0.6914, max_drawdown=1.3364
-Before costs daily: Sharpe=-0.0879, ann_mean=-0.0177, ann_std=0.2008

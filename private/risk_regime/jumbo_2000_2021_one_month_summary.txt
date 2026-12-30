@@ -1,9 +1,0 @@
-Risk regime, jumbo portfolio, grouped handcraft
-===============================================
-Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
-Volatility class weight 5.4000%. IDM 2.500 (raw 3.579, cap 2.5).
-60-day carry plus EWMAC 16, 32, and 64. EWMAC is scaled by the volatility regime. FDM 1.23, then a 10% buffer. Costs included, rolls excluded. Ran 102 instruments.
-Returns: 6464, 2000-01-03 -> 2021-12-31. Capital 50,000,000.
-With costs daily: Sharpe=0.9186, ann_mean=0.1063, ann_std=0.1158, skew=-0.6536, avg_drawdown=0.0741, max_drawdown=0.3390
-With costs monthly: Sharpe=0.9559, ann_mean=0.1221, ann_std=0.1277, avg_drawdown=0.0516, max_drawdown=0.2790
-Before costs daily: Sharpe=0.9380, ann_mean=0.1093, ann_std=0.1165

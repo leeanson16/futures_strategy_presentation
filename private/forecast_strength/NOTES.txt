@@ -1,4 +1,0 @@
-Forecast strength = forecast_strength.py: EWMAC(16, 64) forecast, scaled/capped ±20, position = forecast * avg_pos / 10.
-EWMAC(16, 64) is for forecast strength only.
-Demo: sp500+us10 50/50, IDM=1.5, capital=$1m, tau=0.2, with costs.
-Root forecast_strength.py left unchanged.

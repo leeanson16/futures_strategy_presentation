@@ -1,9 +1,0 @@
-Carry, S&P 500 only
-=========================
-Window 2000-01-01 through 2021-12-31. Position starts after one calendar month.
-Weight 100%. IDM 1. No volatility market, so the 5.4% class weight is not used.
-Carry smoothed over 5, 20, 60, and 120 days, FDM 1.04, then a 10% buffer. Cost $0.875 per contract, scaled with volatility. Rolls excluded.
-Returns: 5622, 2000-01-03 -> 2021-12-31. Capital 1,000,000.
-With costs daily: Sharpe=0.4987, ann_mean=0.0425, ann_std=0.0852, skew=0.6594, avg_drawdown=0.0389, max_drawdown=0.2547
-With costs monthly: Sharpe=0.6249, ann_mean=0.0424, ann_std=0.0678, avg_drawdown=0.0277, max_drawdown=0.2279
-Before costs daily: Sharpe=0.4990, ann_mean=0.0425, ann_std=0.0852
