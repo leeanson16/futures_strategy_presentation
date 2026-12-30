@@ -1,10 +1,10 @@
 # futures_strategy_presentation
 
-Presentation copy of the futures strategies kept from the systematic trading system notes.
+Self-developed futures strategies.
 
-## Kept strategies
+## Strategies
 
-| Presentation name | Folder | Result kept for the quoted Sharpe |
+| Strategy | Folder | Result |
 | --- | --- | --- |
 | Risk target | `private/risk_target` | 1970-latest stitched expanding window, daily Sharpe 0.56 |
 | Position by risk in a portfolio | `private/portfolio_risk` | My portfolio, 1970 to latest, correlation weights, daily Sharpe 0.586456 |
@@ -19,7 +19,7 @@ Presentation copy of the futures strategies kept from the systematic trading sys
 | Normalised price by asset class | `private/asset_class_normalised_price` | My portfolio, stitched expanding window, daily Sharpe 0.86 |
 | Carry compared with asset class | `private/asset_class_carry` | My portfolio, stitched expanding window, daily Sharpe 0.53 |
 | Breakout | `private/breakout` | My portfolio, stitched expanding window, daily Sharpe 1.08 |
-| Value | `private/value` | My portfolio value book is kept. The saved expanding Sharpe is -0.03. The quoted 1.15 matches the separate 60/35/5 trend, carry, and value book in the same folder. |
+| Value | `private/value` | My portfolio value book. The saved expanding Sharpe is -0.03. The quoted 1.15 matches the separate 60/35/5 trend, carry, and value book in the same folder. |
 | Acceleration | `private/acceleration` | My portfolio, stitched expanding window, daily Sharpe 0.63 |
 | Skew | `private/skew` | My portfolio, stitched expanding window, daily Sharpe 0.55 |
 | Dynamic optimisation | `private/dynamic_optimisation` | My portfolio, stitched expanding window, daily Sharpe 0.81 |
@@ -31,11 +31,11 @@ Presentation copy of the futures strategies kept from the systematic trading sys
 
 | Path | Contents |
 | --- | --- |
-| `private/<strategy name>/` | Code and saved results for the kept strategies |
+| `private/<strategy name>/` | Code and saved results for the strategies |
 | `private/my_portfolio`, `private/jumbo_data`, `private/market_data`, `private/merged_prices` | Prices, costs, and portfolio inputs used by those runs |
-| Example modules named for each kept strategy, plus `correlation_estimate.py` | Code still required by the kept strategies |
+| Example modules named for each strategy, plus `correlation_estimate.py` | Code used by the strategies |
 | `*.csv` | Sample market and carry files loaded by the example modules |
-| `spreadsheets/` | Spreadsheets for the kept strategies |
+| `spreadsheets/` | Spreadsheets for the strategies |
 | `reports/` | Instrument, cost, and liquidity report snapshots |
 
 ## Requirements
@@ -52,4 +52,4 @@ pip install pandas numpy matplotlib scipy
 ## Provenance
 
 - Code and CSV data are included with the example modules
-- Spreadsheets exported from the strategy Google Sheets
+- Spreadsheets are included for the strategies
