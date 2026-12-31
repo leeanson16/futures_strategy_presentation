@@ -32,6 +32,7 @@ Self-developed futures strategies.
 | Path | Contents |
 | --- | --- |
 | `private/<strategy name>/` | Run files and saved results |
+| `private/combined/strat_combined.py` | Live Strat: Combined trading script, including original best execution |
 | `private/my_portfolio`, `private/jumbo_data`, `private/market_data`, `private/merged_prices` | Prices, costs, and portfolio inputs used by those runs |
 | Example modules named for each strategy, plus `correlation_estimate.py` | Code still required by the runs |
 | `*.csv` | Sample market and carry files loaded by the example modules |
